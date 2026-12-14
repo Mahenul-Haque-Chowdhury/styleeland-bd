@@ -53,6 +53,7 @@ export default function CartPage() {
     const value = lines.reduce((sum, l) => sum + priceToNumber(l.product.price) * l.qty, 0);
     mpTrackDedup("InitiateCheckout", {
       content_ids: lines.map((l) => l.product.slot),
+      content_type: "product",
       num_items: lines.reduce((n, l) => n + l.qty, 0),
       value: Math.round(value),
       currency: "BDT",

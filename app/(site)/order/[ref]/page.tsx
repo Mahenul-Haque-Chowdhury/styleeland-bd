@@ -11,6 +11,7 @@ import { waLink } from "@/lib/whatsapp";
 type OrderDetail = {
   ref: string;
   productName: string;
+  productSlot?: string;
   size: string;
   qty: number;
   total: string;
@@ -64,7 +65,12 @@ function trackPurchaseOnce(order: OrderDetail, phoneDigits?: string, checkout?: 
     {
       content_name: order.productName,
       num_items: checkout?.num_items ?? order.qty,
-      ...(checkout ? { content_ids: checkout.content_ids } : {}),
+      content_type: "product",
+      ...(checkout
+        ? { content_ids: checkout.content_ids }
+        : order.productSlot
+          ? { content_ids: [order.productSlot] }
+          : {}),
       value: Math.round(value),
       currency: "BDT",
       order_id: purchaseRef,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
 import { mpTrack } from "@/lib/metaPixel";
@@ -19,8 +19,13 @@ import { mpTrack } from "@/lib/metaPixel";
  */
 export function MetaPixel({ pixelId }: { pixelId?: string }) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  // A stable string, not the URLSearchParams object, so one navigation can't
+  // fire the effect twice.
+  const search = useSearchParams().toString();
   const disabled = !pixelId || pathname.startsWith("/management");
+  // The URL a PageView was already sent for, so a single view never sends
+  // two (strict-mode double effect, re-mount, or the retry firing late).
+  const sentFor = useRef<string | null>(null);
 
   useEffect(() => {
     if (disabled) return;
@@ -32,19 +37,26 @@ export function MetaPixel({ pixelId }: { pixelId?: string }) {
     // Browser-only PageView (no CAPI relay): a server copy per page view was
     // one Vercel function call per view, the biggest share of our Hobby-plan
     // usage, for an event Meta barely uses for optimisation.
-    if (typeof window.fbq === "function") {
+    const url = `${pathname}?${search}`;
+    if (sentFor.current === url) return;
+    const fire = () => {
+      if (sentFor.current === url) return;
+      sentFor.current = url;
       mpTrack("PageView");
+    };
+    if (typeof window.fbq === "function") {
+      fire();
       return;
     }
     let tries = 0;
     const t = setInterval(() => {
       if (typeof window.fbq === "function" || tries++ > 20) {
         clearInterval(t);
-        mpTrack("PageView");
+        fire();
       }
     }, 150);
     return () => clearInterval(t);
-  }, [pathname, searchParams, disabled]);
+  }, [pathname, search, disabled]);
 
   if (disabled) return null;
 

@@ -63,13 +63,8 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
       setSizeWarn(true);
       return;
     }
-    mpTrackDedup("InitiateCheckout", {
-      content_ids: [product.slot],
-      content_name: product.name,
-      num_items: qty,
-      value: Math.round(priceToNumber(product.price) * qty),
-      currency: "BDT",
-    });
+    // InitiateCheckout is fired once by the cart page when it opens, so it is
+    // not fired here as well (that double-counted every Buy Now).
     addToCart(product, size, qty);
     router.push("/cart");
   }
