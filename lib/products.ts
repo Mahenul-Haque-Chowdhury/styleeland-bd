@@ -1,0 +1,216 @@
+import { unstable_cache } from "next/cache";
+import { prisma } from "./prisma";
+import type { Product as PrismaProduct } from "@prisma/client";
+
+export type Product = PrismaProduct;
+
+export const announcements = [
+  "Winter sale, up to 55% off",
+  "Free delivery over Tk 2,000",
+  "New arrivals just dropped",
+];
+
+export function slugify(name: string): string {
+  return name.toLowerCase().replace(/\s+/g, "-");
+}
+
+async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
+  try {
+    return await fn();
+  } catch {
+    return fallback;
+  }
+}
+
+const CACHE_TAGS = ["products"];
+// Product/category/group data changes only through the admin panel, which
+// invalidates the "products" tag on every mutation (see app/api/admin/*).
+// So the time-based fallback can be long -- it only matters if a tag
+// invalidation is ever missed. Kept at a day to match the page-level
+// `revalidate` and keep background regeneration (and its DB hits) rare.
+const REVALIDATE_SECONDS = 86400;
+
+export const getProductsByGroup = unstable_cache(
+  async (groupName: string): Promise<Product[]> =>
+    safe(
+      () => prisma.product.findMany({ where: { group: groupName, active: true }, orderBy: { sortOrder: "asc" } }),
+      []
+    ),
+  ["get-products-by-group"],
+  { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
+);
+
+export const getProductsGroupedByGroup = unstable_cache(
+  async (): Promise<{ name: string; products: Product[] }[]> => {
+    // One query for the groups + one for every active product, then group
+    // in memory. The previous version fired N parallel product queries
+    // (one per group) which, against the pgbouncer pool's small connection
+    // limit, could exhaust it during a build and time out (P2024).
+    const [groups, products] = await Promise.all([
+      safe(() => prisma.group.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] }), []),
+      safe(
+        () => prisma.product.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
+        [] as Product[]
+      ),
+    ]);
+    return groups
+      .map((g) => ({ name: g.name, products: products.filter((p) => p.group === g.name) }))
+      .filter((r) => r.products.length > 0);
+  },
+  ["get-products-grouped-by-group"],
+  { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
+);
+
+export const getAllProducts = unstable_cache(
+  async (): Promise<Product[]> =>
+    safe(
+      () => prisma.product.findMany({ where: { active: true }, orderBy: [{ group: "asc" }, { sortOrder: "asc" }] }),
+      []
+    ),
+  ["get-all-products"],
+  { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
+);
+
+export const getCategories = unstable_cache(
+  async (): Promise<{ slot: string; name: string; image: string | null }[]> => {
+    const categories = await safe(
+      () => prisma.category.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] }),
+      []
+    );
+    return categories.map((c) => ({ slot: `cat-${slugify(c.name)}`, name: c.name, image: c.image }));
+  },
+  ["get-categories"],
+  { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
+);
+
+const FRONTEND_CACHE_TAGS = ["frontend"];
+
+export type HeroSlideData = {
+  id: string;
+  image: string | null;
+  eyebrow: string;
+  title: string;
+  copy: string;
+  ctaLabel: string;
+  ctaHref: string;
+};
+
+export const getHeroSlides = unstable_cache(
+  // Deliberately NOT wrapped in safe(): a DB error here must throw, not
+  // return []. unstable_cache never stores a thrown error, and ISR keeps
+  // serving the last good page -- whereas a cached [] freezes an empty
+  // hero into the CDN until the next revalidate.
+  async (): Promise<HeroSlideData[]> => prisma.heroSlide.findMany({ orderBy: { sortOrder: "asc" } }),
+  ["get-hero-slides"],
+  { tags: FRONTEND_CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
+);
+
+export const getSiteSetting = unstable_cache(
+  async (key: string): Promise<string | null> => {
+    const row = await safe(() => prisma.siteSetting.findUnique({ where: { key } }), null);
+    return row?.value ?? null;
+  },
+  ["get-site-setting"],
+  { tags: FRONTEND_CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
+);
+
+export const getGroups = unstable_cache(
+  async (): Promise<string[]> => {
+    const groups = await safe(
+      () => prisma.group.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] }),
+      []
+    );
+    return groups.map((g) => g.name);
+  },
+  ["get-groups"],
+  { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
+);
+
+/**
+ * Slots of every active product flagged for free delivery. Used by the cart
+ * (a client component) which only knows its line items' slots -- see
+ * /api/free-delivery and lib/freeDeliveryClient.ts.
+ */
+export const getFreeDeliverySlots = unstable_cache(
+  async (): Promise<string[]> => {
+    const rows = await safe(
+      () => prisma.product.findMany({ where: { freeDelivery: true, active: true }, select: { slot: true } }),
+      []
+    );
+    return rows.map((r) => r.slot);
+  },
+  ["get-free-delivery-slots"],
+  { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
+);
+
+/** True when this product qualifies for free delivery. */
+export function productHasFreeDelivery(product: Product): boolean {
+  return product.freeDelivery;
+}
+
+/** True when this product should show the countdown strip. */
+export function productHasCountdown(product: Product): boolean {
+  return product.countdownStrip;
+}
+
+export async function getProductsByCategory(categorySlug: string): Promise<Product[]> {
+  const all = await getAllProducts();
+  return all.filter((p) => slugify(p.cat) === categorySlug);
+}
+
+export async function getRelatedProducts(product: Product, limit = 4): Promise<Product[]> {
+  const all = await getAllProducts();
+  const others = all.filter((p) => p.slot !== product.slot);
+  const sameCategory = others.filter((p) => p.cat === product.cat);
+  if (sameCategory.length >= limit) return sameCategory.slice(0, limit);
+
+  // Not enough products in the same category yet -- fill the rest with
+  // other active products so this section reliably shows something
+  // instead of only appearing once a category has several items.
+  const usedSlots = new Set(sameCategory.map((p) => p.slot));
+  const fallback = others.filter((p) => !usedSlots.has(p.slot));
+  return [...sameCategory, ...fallback].slice(0, limit);
+}
+
+/**
+ * Retry a transient DB failure (e.g. pgbouncer pool exhaustion under a burst
+ * of ad-click traffic) a couple of times before giving up. Prisma/pg don't
+ * retry connection acquisition themselves, and on Vercel bursty concurrent
+ * invocations can momentarily exceed the pool -- without a retry that shows
+ * up as an intermittent, self-healing 404 on paid ad landing pages.
+ */
+async function withRetry<T>(fn: () => Promise<T>, attempts = 3): Promise<T> {
+  let lastErr: unknown;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (i < attempts - 1) await new Promise((r) => setTimeout(r, 100 * (i + 1)));
+    }
+  }
+  throw lastErr;
+}
+
+export const findProductBySlot = unstable_cache(
+  // Deliberately NOT wrapped in safe(): this backs ad landing pages, and a
+  // transient DB error here must throw, not get cached as `null`. A cached
+  // `null` sends the next 24h (REVALIDATE_SECONDS) of paid ad traffic for
+  // that slot to notFound() -- exactly what happened before -- until some
+  // unrelated admin edit happens to bust the "products" tag. Genuine
+  // not-found is indistinguishable from a transient failure at this layer,
+  // so we let both throw (after retrying); the page's own error
+  // boundary/500 is far cheaper than silently 404ing an ad landing page.
+  async (slot: string): Promise<Product | null> =>
+    withRetry(() => prisma.product.findUnique({ where: { slot } })),
+  ["find-product-by-slot"],
+  { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
+);
+
+export function priceToNumber(p: string): number {
+  return parseInt(p.replace(/[^0-9]/g, ""), 10);
+}
+
+export function formatTk(n: number): string {
+  return "Tk " + n.toLocaleString("en-US");
+}

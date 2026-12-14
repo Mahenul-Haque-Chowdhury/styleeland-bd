@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f5fa;
+  --color-ink: #2e1a47; /* primary */
+  --color-ink-soft: #3a2459;
+  --color-accent: #ff0000;
+  --color-accent-tint: #ffb3b3;
+  --color-highlight: #8044ee;
+  --color-muted: #55555C;
+  --color-muted-2: #8B8B92;
+  --color-muted-3: #9A9AA1;
+  --color-hairline: #E4E1DA;
+  --color-hairline-2: #DDD9D1;
+  --color-card-line: #E9E6E0;
+  --color-placeholder: #EDEBE5;
+
+  --font-display: var(--font-big-shoulders);
+  --font-sans: var(--font-archivo);
+
+  --shadow-card: 0 1px 2px rgba(46,26,71,.05);
+  --shadow-card-hover: 0 18px 40px rgba(46,26,71,.13);
+  --shadow-menu: 0 24px 60px rgba(46,26,71,.14);
+
+  --radius-none: 0px;
+}
+
+@keyframes vs-marquee {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes vs-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.animate-vs-marquee { animation: vs-marquee .5s ease; }
+.animate-vs-rise { animation: vs-rise .18s ease; }
+.animate-vs-rise-slow { animation: vs-rise .25s ease; }
+.animate-vs-rise-nav { animation: vs-rise .2s ease; }
+
+/* ---------------------------------------------------------------------
+   Site-wide motion system. One scale, used everywhere, so pacing stays
+   consistent instead of every component inventing its own duration.
+   Entrances decelerate (ease-out), exits/holds use a soft standard curve.
+   All transitions target transform/opacity only -- never layout props.
+--------------------------------------------------------------------- */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+}
+
+@keyframes vs-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes vs-skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .55; }
+}
+
+@keyframes vs-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes vs-scale-in {
+  from { opacity: 0; transform: scale(.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Scroll-reveal: elements start hidden via [data-reveal], JS adds
+   .is-visible via IntersectionObserver (see lib/scrollReveal.ts). If JS
+   never runs (disabled, error), content must still be visible -- see the
+   no-js fallback below. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Per-item cascade: mark a grid/list [data-reveal-group] (it gets watched
+   by the same IntersectionObserver as [data-reveal]) and each direct child
+   starts hidden, then cascades in by index once the group enters view.
+   Delay is capped at 8 items so long grids don't feel slow to settle. */
+[data-reveal-group] > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * 55ms);
+}
+[data-reveal-group].is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal-group] > *:nth-child(1) { --reveal-i: 0; }
+[data-reveal-group] > *:nth-child(2) { --reveal-i: 1; }
+[data-reveal-group] > *:nth-child(3) { --reveal-i: 2; }
+[data-reveal-group] > *:nth-child(4) { --reveal-i: 3; }
+[data-reveal-group] > *:nth-child(5) { --reveal-i: 4; }
+[data-reveal-group] > *:nth-child(6) { --reveal-i: 5; }
+[data-reveal-group] > *:nth-child(7) { --reveal-i: 6; }
+[data-reveal-group] > *:nth-child(n+8) { --reveal-i: 7; }
+
+html:not(.js-ready) [data-reveal-group] > * {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.vs-fade-in { animation: vs-fade-in var(--dur-base) var(--ease-out); }
+.vs-scale-in { animation: vs-scale-in var(--dur-base) var(--ease-out); }
+
+/* Overlay backdrop + panel: fade/rise in on mount, reverse on .vs-closing
+   (paired with useAnimatedOpen, which keeps the overlay mounted long
+   enough for this exit transition to finish before removing it). */
+.vs-backdrop {
+  opacity: 1;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+.vs-backdrop.vs-closing {
+  opacity: 0;
+}
+
+.vs-modal-panel {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.vs-modal-panel.vs-closing {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Full-height side drawer (mobile nav). Slides in from the left on mount,
+   retreats on .vs-closing. Rows inside stagger via --drawer-i. Paired with
+   useAnimatedOpen so the exit transition finishes before unmount. */
+.vs-drawer {
+  transform: translateX(0);
+  transition: transform 260ms var(--ease-out);
+}
+.vs-drawer.vs-closing {
+  transform: translateX(-100%);
+}
+.vs-drawer-row {
+  opacity: 0;
+  transform: translateX(-12px);
+  animation: vs-drawer-row-in 360ms var(--ease-out) forwards;
+  animation-delay: calc(90ms + var(--drawer-i, 0) * 32ms);
+}
+.vs-drawer.vs-closing .vs-drawer-row {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  transition: opacity 120ms var(--ease-soft);
+}
+@keyframes vs-drawer-row-in {
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs-drawer, .vs-drawer.vs-closing { transition: none; }
+  .vs-drawer-row { animation: none; opacity: 1; transform: none; }
+}
+
+/* Tactile press feedback for buttons/cards -- small, fast, never on
+   disabled elements. */
+.vs-pressable {
+  transition: transform var(--dur-fast) var(--ease-soft);
+}
+.vs-pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Skeleton loading blocks: shape-matched placeholders, not spinners. */
+.vs-skeleton {
+  background: currentColor;
+  opacity: 0.08;
+  animation: vs-skeleton-pulse 1.4s ease-in-out infinite;
+  border-radius: inherit;
+}
+
+/* Image fade-in: pair with next/image's onLoad to swap this on once the
+   real photo has painted, instead of the image popping in abruptly. */
+.vs-img-fade {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+.vs-img-fade.is-loaded {
+  opacity: 1;
+}
+
+/* Slim top-of-page progress bar shown during route transitions (see
+   RouteProgress.tsx). Indeterminate sweep, not a real percentage. */
+@keyframes vs-progress-sweep {
+  0% { transform: translateX(-100%) scaleX(0.4); }
+  60% { transform: translateX(20%) scaleX(0.7); }
+  100% { transform: translateX(100%) scaleX(0.4); }
+}
+.vs-route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 200;
+  background: var(--color-accent);
+  transform-origin: left;
+  animation: vs-progress-sweep 900ms ease-in-out infinite;
+}
+
+/* Nav link underline sweep: line grows in from the left on hover, and
+   retreats to the right on hover-out (not a mirrored shrink-back). */
+.vs-underline {
+  position: relative;
+}
+.vs-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.vs-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Cart badge bump: replays whenever the badge's key changes (see
+   CartBadge usage) to draw the eye to a quantity change. */
+@keyframes vs-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.vs-bump {
+  animation: vs-bump 320ms var(--ease-soft);
+}
+
+/* --- Order confirmation sequence --- */
+
+/* Spinner shown while the order is being placed / fetched. */
+@keyframes vs-spin { to { transform: rotate(360deg); } }
+.vs-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--color-hairline);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: vs-spin 0.7s linear infinite;
+}
+
+/* Success badge: the ring scales in with a soft overshoot, then the tick
+   draws itself along its path. */
+@keyframes vs-badge-pop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+@keyframes vs-tick-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes vs-badge-ripple {
+  0% { transform: scale(0.6); opacity: 0.5; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.vs-success-badge {
+  animation: vs-badge-pop 480ms var(--ease-soft) both;
+}
+.vs-success-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--color-accent);
+  animation: vs-badge-ripple 900ms var(--ease-out) 260ms both;
+}
+.vs-tick-path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  animation: vs-tick-draw 320ms var(--ease-out) 340ms both;
+}
+
+/* Staggered rise for the confirmation content blocks. */
+.vs-confirm-step {
+  opacity: 0;
+  animation: vs-reveal 420ms var(--ease-out) both;
+  animation-delay: calc(480ms + var(--step, 0) * 90ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vs-success-badge,
+  .vs-success-badge::after,
+  .vs-tick-path,
+  .vs-confirm-step { animation: none !important; opacity: 1 !important; }
+  .vs-tick-path { stroke-dashoffset: 0 !important; }
+  .vs-success-badge { transform: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal],
+  [data-reveal-group] > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* If JavaScript never runs, [data-reveal] elements must not stay
+   invisible forever -- this is overridden the instant the app's script
+   loads and scrollReveal.ts adds .js-ready to <html>. */
+html:not(.js-ready) [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .vs-desk { display: none !important; }
+}
+@media (min-width: 901px) {
+  .vs-mob { display: none !important; }
+}
+
+/* ---------------------------------------------------------------------
+   Storefront soft corners. The storefront was authored with fully square
+   edges (no `rounded-*` class => 0 radius). This gives buttons, form
+   controls and bordered "card" boxes a small 4px radius so the edges read
+   as "slightly rounded" without changing the design's character.
+
+   Scoped to `.site-root` (see app/(site)/layout.tsx) so the admin panel
+   is untouched. Written with `:where()` for ZERO specificity, so any
+   explicit Tailwind radius on an element -- `rounded-full` pills,
+   `rounded-none`, `rounded-lg` -- overrides this with no `!important`
+   needed. `:not([class*="rounded"])` is a second safety net.
+
+   Deliberately NOT rounding: image tiles (`overflow-hidden` + an
+   `aspect-*`), and full-width strips (they use `border-b` / `border-t`
+   only, which the `border`-token match below doesn't catch).
+--------------------------------------------------------------------- */
+.site-root :where(button, input, textarea, select):not([class*="rounded"]):not([class*="border-none"]) {
+  border-radius: 4px;
+}
+/* Anchors styled as buttons: a solid fill or a full border. */
+.site-root :where(a[class~="bg-ink"], a[class~="bg-accent"], a[class~="border"]):not([class*="rounded"]) {
+  border-radius: 4px;
+}
+/* Card-like boxes: a full `border` (the bare `border` token, not
+   `border-b`/`border-t`/`border-x`), and not an image tile. */
+.site-root :where(div[class~="border"], section[class~="border"]):not([class*="rounded"]):not([class*="overflow-hidden"]) {
+  border-radius: 4px;
+}
+
+/* Product grids: tight gutter on mobile so the 2-up cards keep their
+   width (a wide gap here just squeezes each card and forces wrapping),
+   opening up on larger screens. */
+.product-grid { gap: 10px; }
+@media (min-width: 640px) {
+  .product-grid { gap: 20px; }
+}
+@media (min-width: 940px) {
+  .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

@@ -1,0 +1,57 @@
+import { NextRequest, NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
+import { prisma } from "@/lib/prisma";
+import { apiError } from "@/lib/apiError";
+import { sanitizeRichText } from "@/lib/richText";
+
+export async function GET() {
+  try {
+    const products = await prisma.product.findMany({ orderBy: [{ group: "asc" }, { sortOrder: "asc" }] });
+    return NextResponse.json({ products });
+  } catch (err) {
+    return apiError(err, "Could not load products");
+  }
+}
+
+export async function POST(req: NextRequest) {
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  }
+
+  const { slot, group, cat, name, price, was, off, sizes, description, lpHeadline, lpMeasurementImage, lpDetails, freeDelivery, countdownStrip } = body;
+
+  if (!slot || !cat || !name || !price || !was || !off || !Array.isArray(sizes)) {
+    return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+  }
+
+  const groupValue = typeof group === "string" && group.trim().length > 0 ? group.trim() : null;
+
+  try {
+    const product = await prisma.product.create({
+      data: {
+        slot: slot as string,
+        group: groupValue,
+        cat: cat as string,
+        name: name as string,
+        price: price as string,
+        was: was as string,
+        off: off as string,
+        description: typeof description === "string" ? sanitizeRichText(description) : "",
+        sizes,
+        lpHeadline: typeof lpHeadline === "string" ? lpHeadline : "",
+        lpMeasurementImage: typeof lpMeasurementImage === "string" ? lpMeasurementImage : "",
+        lpDetails: typeof lpDetails === "string" ? lpDetails : "",
+        freeDelivery: !!freeDelivery,
+        countdownStrip: !!countdownStrip,
+      },
+    });
+
+    revalidateTag("products", { expire: 0 });
+    return NextResponse.json({ product });
+  } catch (err) {
+    return apiError(err, "Could not create product");
+  }
+}

@@ -1,0 +1,138 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model Category {
+  id           String   @id @default(cuid())
+  name         String   @unique
+  image        String?
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model HeroSlide {
+  id          String   @id @default(cuid())
+  sortOrder   Int      @default(0)
+  image       String?
+  eyebrow     String   @default("")
+  title       String   @default("")
+  copy        String   @default("")
+  ctaLabel    String   @default("")
+  ctaHref     String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model Group {
+  id           String   @id @default(cuid())
+  name         String   @unique
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Product {
+  id        String   @id @default(cuid())
+  slot      String   @unique
+  group     String?
+  cat       String
+  name      String
+  price     String
+  was       String
+  off       String
+  description String  @default("")
+  sizes     String[]
+  outOfStockSizes String[] @default([])
+  image     String?
+  images    String[] @default([])
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+
+  // Per-product storefront toggles. freeDelivery waives the delivery fee for
+  // any order containing only free-delivery products; countdownStrip shows the
+  // urgency countdown strip on this product's page and its /lp landing page.
+  freeDelivery   Boolean @default(false)
+  countdownStrip Boolean @default(false)
+
+  // Landing page (/lp/[slot]) content, all optional. Empty => that section
+  // is hidden and the page falls back to the standard product fields.
+  lpHeadline         String @default("")
+  lpMeasurementImage String @default("")
+  lpDetails          String @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([cat])
+  @@index([group])
+}
+
+model RateLimitBucket {
+  key      String   @id
+  count    Int      @default(0)
+  resetAt  DateTime
+
+  @@index([resetAt])
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  ref           String      @unique
+  productSlot   String
+  productName   String
+  size          String
+  qty           Int
+  total         String
+  deliveryFee   Int         @default(0)
+  name          String
+  phone         String
+  addr          String
+  note          String?
+  status       OrderStatus @default(PENDING)
+  internalNote String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([phone])
+  @@index([createdAt, id])
+}
+
+// One record per checkout attempt; completed attempts stay closed so a late
+// autosave cannot recreate a failed order after a successful checkout.
+model IncompleteOrder {
+  id           String   @id
+  phone        String
+  name         String   @default("")
+  addr         String   @default("")
+  note         String   @default("")
+  source       String   @default("")
+  items        Json     @default("[]")
+  status       String   @default("OPEN")
+  internalNote String   @default("")
+  revision     Float    @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([phone])
+}

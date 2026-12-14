@@ -1,0 +1,54 @@
+/* Restrained section accents; this stylesheet is scoped to the admin shell. */
+.admin-theme {
+  --admin-strong: #1d4ed8;
+  --admin-accent: #3b82f6;
+  --admin-soft: #eff6ff;
+  --admin-line: #bfdbfe;
+  --admin-revenue: #059669;
+  background: #f6f8fc;
+}
+.admin-theme[data-admin-tone="blue"], .admin-theme [data-admin-tone="blue"] {
+  --admin-strong: #1d4ed8; --admin-accent: #3b82f6; --admin-soft: #eff6ff; --admin-line: #bfdbfe;
+}
+.admin-theme[data-admin-tone="green"], .admin-theme [data-admin-tone="green"] {
+  --admin-strong: #047857; --admin-accent: #10b981; --admin-soft: #ecfdf5; --admin-line: #a7f3d0;
+}
+.admin-theme[data-admin-tone="amber"], .admin-theme [data-admin-tone="amber"] {
+  --admin-strong: #92400e; --admin-accent: #f59e0b; --admin-soft: #fffbeb; --admin-line: #fde68a;
+}
+.admin-theme[data-admin-tone="violet"], .admin-theme [data-admin-tone="violet"] {
+  --admin-strong: #6d28d9; --admin-accent: #8b5cf6; --admin-soft: #f5f3ff; --admin-line: #ddd6fe;
+}
+.admin-theme[data-admin-tone="teal"], .admin-theme [data-admin-tone="teal"] {
+  --admin-strong: #0f766e; --admin-accent: #14b8a6; --admin-soft: #f0fdfa; --admin-line: #99f6e4;
+}
+.admin-theme[data-admin-tone="rose"], .admin-theme [data-admin-tone="rose"] {
+  --admin-strong: #be123c; --admin-accent: #f43f5e; --admin-soft: #fff1f2; --admin-line: #fecdd3;
+}
+.admin-theme main { min-width: 0; }
+.admin-theme main h1 { border-left: 4px solid var(--admin-accent); padding-left: 14px; }
+.admin-theme main thead { background: var(--admin-soft); }
+.admin-theme main th { color: var(--admin-strong); }
+.admin-theme main tbody tr:hover { background: var(--admin-soft); }
+.admin-theme main :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid var(--admin-strong); outline-offset: 3px;
+}
+.admin-theme .admin-nav-link {
+  border: 1px solid transparent; color: #475569; min-height: 48px;
+}
+.admin-theme .admin-nav-link:hover { background: var(--admin-soft); }
+.admin-theme .admin-nav-link[aria-current="page"] {
+  color: var(--admin-strong); background: var(--admin-soft); border-color: var(--admin-line);
+}
+.admin-theme .admin-nav-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px;
+  color: var(--admin-strong); background: var(--admin-soft);
+}
+.admin-theme .admin-stat-card {
+  border-top: 3px solid var(--admin-accent);
+  background: linear-gradient(155deg, var(--admin-soft), white 65%);
+}
+.admin-theme .admin-stat-icon { background: var(--admin-soft); color: var(--admin-strong); }
+.admin-theme .admin-stat-value { color: var(--admin-strong); }
+.admin-theme .admin-kpi { border-top: 3px solid var(--admin-accent); }
