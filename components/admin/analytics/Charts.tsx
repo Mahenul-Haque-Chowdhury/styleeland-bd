@@ -25,10 +25,10 @@ const AXIS = "rgba(0,0,0,0.45)";
 
 const tooltipStyle = {
   background: "#FFFFFF",
-  border: "1px solid #E4E4E7",
+  border: "1px solid #e3e8ef",
   borderRadius: 8,
   fontSize: 12,
-  color: "#18181B",
+  color: "#0c2747",
 } as const;
 
 function shortDate(d: string) {

@@ -292,7 +292,7 @@ export function LandingOrderForm({
           </label>
           <div
             className="flex flex-wrap gap-2.5 p-1"
-            style={touched && !size ? { outline: "2px solid #ff0000", outlineOffset: 2 } : undefined}
+            style={touched && !size ? { outline: "2px solid #1d63c9", outlineOffset: 2 } : undefined}
           >
             {product.sizes.map((s) => {
               const oos = outOfStock.has(s);
@@ -306,9 +306,9 @@ export function LandingOrderForm({
                   aria-pressed={active}
                   className="min-w-14 p-[13px_18px] text-lg font-extrabold transition-colors disabled:cursor-not-allowed disabled:opacity-40"
                   style={{
-                    border: `2px solid ${active ? "#2e1a47" : "#C9C4BA"}`,
-                    background: active ? "#2e1a47" : "#fff",
-                    color: active ? "#f7f5fa" : "#2e1a47",
+                    border: `2px solid ${active ? "#0c2747" : "#C9C4BA"}`,
+                    background: active ? "#0c2747" : "#fff",
+                    color: active ? "#f4f6f9" : "#0c2747",
                   }}
                 >
                   {s}
@@ -335,7 +335,7 @@ export function LandingOrderForm({
               <label
                 key={z}
                 className="flex cursor-pointer items-center justify-between gap-2 border p-[13px_14px]"
-                style={{ borderColor: on ? "#ff0000" : "#DDD9D1", background: on ? "#FCF3F2" : "#fff" }}
+                style={{ borderColor: on ? "#1d63c9" : "#d2d9e3", background: on ? "#eaf1fb" : "#fff" }}
               >
                 <span className="flex items-center gap-2.5">
                   <input
@@ -394,7 +394,7 @@ export function LandingOrderForm({
         onClick={handleSubmit}
         disabled={submitting}
         className="vs-pressable p-4.25 text-sm font-bold uppercase tracking-[.14em] text-paper transition-colors disabled:opacity-60"
-        style={{ background: "#ff0000" }}
+        style={{ background: "#1d63c9" }}
       >
         {submitting ? "অর্ডার হচ্ছে..." : `অর্ডার confirm করুন ${tk(grandTotal)}`}
       </button>

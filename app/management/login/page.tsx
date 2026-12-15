@@ -38,16 +38,16 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F4F4F5] px-4 text-[#18181B]">
-      <div className="w-full max-w-sm rounded-2xl border border-[#E4E4E7] bg-white p-8">
+    <div style={{ fontFamily: "var(--font-manrope), var(--font-bangla), sans-serif" }} className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0c2747] px-4 text-[#0c2747]"><div className="pointer-events-none absolute -left-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-[#1d63c9]/35 blur-3xl" /><div className="pointer-events-none absolute -bottom-40 -right-24 h-[26rem] w-[26rem] rounded-full bg-[#7fb0f5]/20 blur-3xl" />
+      <div className="relative w-full max-w-sm rounded-[28px] bg-white p-8 shadow-2xl">
         <div className="mb-8 flex flex-col items-center gap-3">
-          <Image src="/styleeland-logo.png" alt="Stylee Land" width={2172} height={724} className="h-9 w-auto" />
-          <span className="text-[10px] font-bold uppercase tracking-[.2em] text-[#71717A]">Admin Login</span>
+          <Image src="/styleeland-badge.png" alt="Stylee Land BD" width={400} height={400} className="h-20 w-20" /><span className="font-display text-[24px]">Welcome back</span>
+          <span className="text-[13px] text-[#6b7689]">Sign in to the Stylee Land admin · অ্যাডমিনে লগইন করুন</span>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div>
-            <label htmlFor="password" className="mb-1.5 block text-xs font-medium text-[#71717A]">
+            <label htmlFor="password" className="mb-1.5 block text-xs font-medium text-[#6b7689]">
               Password
             </label>
             <input
@@ -56,7 +56,7 @@ export default function AdminLoginPage() {
               autoFocus
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none focus:border-accent/60"
+              className="w-full rounded-xl border border-[#e3e8ef] bg-[#f7f9fc] px-4 py-3 text-sm text-[#0c2747] outline-none focus:border-accent/60"
               placeholder="••••••••"
             />
           </div>
@@ -66,7 +66,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading || !password}
-            className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-accent px-3.5 py-2.5 text-sm font-semibold text-white transition-opacity disabled:opacity-70"
+            className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#0c2747] px-4 py-3 hover:bg-[#1d63c9] text-sm font-semibold text-white transition-opacity disabled:opacity-70"
           >
             {loading && (
               <svg

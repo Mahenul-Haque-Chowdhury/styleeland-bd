@@ -1,54 +1,78 @@
-/* Restrained section accents; this stylesheet is scoped to the admin shell. */
+/* Stylee Land admin theme: one brand palette (logo navy + cobalt + silver),
+   scoped to the admin shell. Section tones were dropped in favour of a
+   single consistent accent. */
 .admin-theme {
-  --admin-strong: #1d4ed8;
-  --admin-accent: #3b82f6;
-  --admin-soft: #eff6ff;
-  --admin-line: #bfdbfe;
-  --admin-revenue: #059669;
-  background: #f6f8fc;
-}
-.admin-theme[data-admin-tone="blue"], .admin-theme [data-admin-tone="blue"] {
-  --admin-strong: #1d4ed8; --admin-accent: #3b82f6; --admin-soft: #eff6ff; --admin-line: #bfdbfe;
-}
-.admin-theme[data-admin-tone="green"], .admin-theme [data-admin-tone="green"] {
-  --admin-strong: #047857; --admin-accent: #10b981; --admin-soft: #ecfdf5; --admin-line: #a7f3d0;
-}
-.admin-theme[data-admin-tone="amber"], .admin-theme [data-admin-tone="amber"] {
-  --admin-strong: #92400e; --admin-accent: #f59e0b; --admin-soft: #fffbeb; --admin-line: #fde68a;
-}
-.admin-theme[data-admin-tone="violet"], .admin-theme [data-admin-tone="violet"] {
-  --admin-strong: #6d28d9; --admin-accent: #8b5cf6; --admin-soft: #f5f3ff; --admin-line: #ddd6fe;
-}
-.admin-theme[data-admin-tone="teal"], .admin-theme [data-admin-tone="teal"] {
-  --admin-strong: #0f766e; --admin-accent: #14b8a6; --admin-soft: #f0fdfa; --admin-line: #99f6e4;
-}
-.admin-theme[data-admin-tone="rose"], .admin-theme [data-admin-tone="rose"] {
-  --admin-strong: #be123c; --admin-accent: #f43f5e; --admin-soft: #fff1f2; --admin-line: #fecdd3;
+  --admin-navy: #0c2747;
+  --admin-navy-2: #003869;
+  --admin-strong: #1d63c9;
+  --admin-accent: #1d63c9;
+  --admin-soft: #eef3fb;
+  --admin-line: #d3def0;
+  --admin-revenue: #0f9b77;
+  background: #f3f5f9;
 }
 .admin-theme main { min-width: 0; }
-.admin-theme main h1 { border-left: 4px solid var(--admin-accent); padding-left: 14px; }
-.admin-theme main thead { background: var(--admin-soft); }
-.admin-theme main th { color: var(--admin-strong); }
+
+/* Serif page titles in sentence case, matching the storefront voice. */
+.admin-theme .font-display {
+  text-transform: none !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+}
+
+/* Cards: soft rounded panels with a faint shadow instead of flat borders. */
+.admin-theme main :where(.rounded-2xl.border) {
+  border-color: #e3e8ef;
+  box-shadow: 0 1px 2px rgba(12, 39, 71, .04), 0 8px 24px -16px rgba(12, 39, 71, .12);
+}
+
+.admin-theme main thead { background: #f7f9fc; }
+.admin-theme main th { color: #6b7689; font-weight: 600; }
+.admin-theme main tbody tr { transition: background-color .15s ease; }
 .admin-theme main tbody tr:hover { background: var(--admin-soft); }
 .admin-theme main :is(input, select, textarea, button, a):focus-visible {
   outline: 2px solid var(--admin-strong); outline-offset: 3px;
 }
-.admin-theme .admin-nav-link {
-  border: 1px solid transparent; color: #475569; min-height: 48px;
+
+/* Sidebar (dark navy). */
+.admin-theme .admin-sidebar {
+  background: linear-gradient(180deg, #0c2747 0%, #0a2040 100%);
+  color: #c9d4e5;
 }
-.admin-theme .admin-nav-link:hover { background: var(--admin-soft); }
+.admin-theme .admin-nav-link {
+  color: #b4c1d6; min-height: 42px; position: relative;
+}
+.admin-theme .admin-nav-link:hover { background: rgba(255, 255, 255, .06); color: #fff; }
 .admin-theme .admin-nav-link[aria-current="page"] {
-  color: var(--admin-strong); background: var(--admin-soft); border-color: var(--admin-line);
+  color: #fff; background: rgba(255, 255, 255, .1);
+}
+.admin-theme .admin-nav-link[aria-current="page"]::before {
+  content: ""; position: absolute; left: -16px; top: 9px; bottom: 9px; width: 3px;
+  border-radius: 0 3px 3px 0; background: #7fb0f5;
 }
 .admin-theme .admin-nav-icon {
   display: flex; align-items: center; justify-content: center;
-  width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px;
-  color: var(--admin-strong); background: var(--admin-soft);
+  width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px;
 }
-.admin-theme .admin-stat-card {
-  border-top: 3px solid var(--admin-accent);
-  background: linear-gradient(155deg, var(--admin-soft), white 65%);
-}
+.admin-theme .admin-nav-link[aria-current="page"] .admin-nav-icon { background: #1d63c9; color: #fff; }
+
+/* Stat cards. */
+.admin-theme .admin-stat-card { background: #fff; }
 .admin-theme .admin-stat-icon { background: var(--admin-soft); color: var(--admin-strong); }
-.admin-theme .admin-stat-value { color: var(--admin-strong); }
-.admin-theme .admin-kpi { border-top: 3px solid var(--admin-accent); }
+.admin-theme .admin-stat-card[data-admin-tone="green"] .admin-stat-icon { background: #e7f6f1; color: #0f9b77; }
+.admin-theme .admin-stat-card[data-admin-tone="amber"] .admin-stat-icon { background: #fdf3e2; color: #b7740b; }
+.admin-theme .admin-stat-card[data-admin-tone="violet"] .admin-stat-icon { background: #f0f2f6; color: #4e5768; }
+.admin-theme .admin-stat-value { color: var(--admin-navy); }
+.admin-theme .admin-kpi { border-top: 0; }
+
+/* Bilingual labels: English first, Bangla quietly alongside. */
+.admin-theme { font-family: var(--font-manrope), var(--font-bangla), sans-serif; }
+.admin-theme .bn, .admin-theme .bn-title, .admin-theme .bn-sub { font-family: var(--font-bangla), sans-serif; letter-spacing: 0; }
+.admin-theme .bn-title {
+  margin-left: .55em; font-size: .5em; font-weight: 500; color: #8b95a7;
+  vertical-align: .25em; text-transform: none;
+}
+.admin-theme .bn-sub {
+  display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: #8b95a7;
+  text-transform: none;
+}

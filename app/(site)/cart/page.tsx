@@ -265,7 +265,7 @@ export default function CartPage() {
                   <label
                     key={z}
                     className="flex cursor-pointer items-center justify-between gap-2 border p-[13px_14px] transition-colors duration-150"
-                    style={{ borderColor: zone === z ? "#2e1a47" : "#DDD9D1", background: zone === z ? "#2e1a47" : "#fff" }}
+                    style={{ borderColor: zone === z ? "#0c2747" : "#d2d9e3", background: zone === z ? "#0c2747" : "#fff" }}
                   >
                     <span className="flex items-center gap-2.5">
                       <input
@@ -277,14 +277,14 @@ export default function CartPage() {
                       />
                       <span
                         className="text-sm font-semibold"
-                        style={{ color: zone === z ? "#f7f5fa" : "#2e1a47" }}
+                        style={{ color: zone === z ? "#f4f6f9" : "#0c2747" }}
                       >
                         {z === "inside" ? "Inside Dhaka" : "Outside Dhaka"}
                       </span>
                     </span>
                     <span
                       className="text-sm font-bold"
-                      style={{ color: zone === z ? "#f7f5fa" : "#2e1a47" }}
+                      style={{ color: zone === z ? "#f4f6f9" : "#0c2747" }}
                     >
                       {formatTk(DELIVERY_FEES[z])}
                     </span>
@@ -341,7 +341,7 @@ export default function CartPage() {
             onClick={handleCheckout}
             disabled={submitting}
             className="vs-pressable p-4.25 text-xs font-bold uppercase tracking-[.2em] text-paper transition-colors disabled:opacity-60"
-            style={{ background: valid ? "#ff0000" : "#2e1a47" }}
+            style={{ background: valid ? "#1d63c9" : "#0c2747" }}
           >
             {submitting ? "Placing order…" : "Confirm order"}
           </button>

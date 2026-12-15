@@ -95,7 +95,7 @@ function PickerBody({
               <label className="text-sm font-extrabold uppercase tracking-[.14em] text-ink">Select size</label>
               <div
                 className="flex flex-wrap gap-2.5 p-1"
-                style={!size && sizeWarn ? { outline: "2px solid #ff0000", outlineOffset: 2 } : undefined}
+                style={!size && sizeWarn ? { outline: "2px solid #1d63c9", outlineOffset: 2 } : undefined}
               >
                 {product.sizes.map((s) => {
                   const disabled = outOfStock.has(s);
@@ -107,9 +107,9 @@ function PickerBody({
                       title={disabled ? "Out of stock" : undefined}
                       className="vs-pressable min-w-13 p-[12px_12px] text-base font-extrabold transition-colors duration-150 disabled:cursor-not-allowed"
                       style={{
-                        border: `2px solid ${disabled ? "#EEEBE4" : size === s ? "#2e1a47" : "#DDD9D1"}`,
-                        background: disabled ? "#F5F3EE" : size === s ? "#2e1a47" : "#fff",
-                        color: disabled ? "#B8B3A8" : size === s ? "#f7f5fa" : "#2e1a47",
+                        border: `2px solid ${disabled ? "#EEEBE4" : size === s ? "#0c2747" : "#d2d9e3"}`,
+                        background: disabled ? "#F5F3EE" : size === s ? "#0c2747" : "#fff",
+                        color: disabled ? "#B8B3A8" : size === s ? "#f4f6f9" : "#0c2747",
                         textDecoration: disabled ? "line-through" : undefined,
                       }}
                     >

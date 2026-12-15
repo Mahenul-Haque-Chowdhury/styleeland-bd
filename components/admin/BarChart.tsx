@@ -57,7 +57,7 @@ export function BarChart({
           return (
             <div
               key={i}
-              className="absolute text-center text-[9px] font-semibold tabular-nums text-[#52525B]"
+              className="absolute text-center text-[9px] font-semibold tabular-nums text-[#4e5768]"
               style={{
                 left: `${i * barWidthPct}%`,
                 width: `${barWidthPct}%`,
@@ -70,7 +70,7 @@ export function BarChart({
         })}
       </div>
 
-      <div className="mt-1.5 flex text-[9px] text-[#A1A1AA]">
+      <div className="mt-1.5 flex text-[9px] text-[#9aa4b4]">
         {data.map((d, i) => (
           <div
             key={i}

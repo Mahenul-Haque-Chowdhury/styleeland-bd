@@ -195,8 +195,8 @@ export default function OrdersManagementPage() {
     <div className="p-4 sm:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#18181B]">Orders</h1>
-          <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#71717A]">
+          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#0c2747]">Orders<span className="bn-title">অর্ডার</span></h1>
+          <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#6b7689]">
             <span>{total} total orders</span>
             <span className="text-emerald-700" title="Unique phone numbers with two or more orders, across all statuses">
               {totalReturningCustomers} total returning customers
@@ -211,8 +211,8 @@ export default function OrdersManagementPage() {
                     key={s}
                     onClick={() => { setLoading(true); setStatusFilter(active ? "ALL" : s); setPage(1); }}
                     className={`rounded-full border px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[.08em] transition-colors ${
-                      STATUS_SELECT_STYLE[s] ?? "border-[#E4E4E7] text-[#52525B]"
-                    } ${active ? "ring-1 ring-[#A1A1AA]" : "opacity-80 hover:opacity-100"}`}
+                      STATUS_SELECT_STYLE[s] ?? "border-[#e3e8ef] text-[#4e5768]"
+                    } ${active ? "ring-1 ring-[#9aa4b4]" : "opacity-80 hover:opacity-100"}`}
                   >
                     {statusCounts[s]} {s.toLowerCase()}
                   </button>
@@ -222,18 +222,18 @@ export default function OrdersManagementPage() {
           )}
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <button onClick={() => window.dispatchEvent(new Event("admin-orders-refresh"))} className="rounded-lg border border-[#D4D4D8] px-4 py-2.5 text-sm font-semibold text-[#3F3F46] hover:bg-[#F4F4F5]">Refresh</button>
+          <button onClick={() => window.dispatchEvent(new Event("admin-orders-refresh"))} className="rounded-lg border border-[#D4D4D8] px-4 py-2.5 text-sm font-semibold text-[#33405a] hover:bg-[#f1f4f8]">Refresh</button>
           <input
             value={query}
             onChange={(e) => { setLoading(true); setQuery(e.target.value); setPage(1); }}
             placeholder="Search ref, name, phone, product…"
-            className="w-full sm:w-64 rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none placeholder:text-[#A1A1AA] focus:border-accent"
+            className="w-full sm:w-64 rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none placeholder:text-[#9aa4b4] focus:border-accent"
           />
           <select
             value={statusFilter}
             aria-label="Order status filter"
             onChange={(e) => { setLoading(true); setStatusFilter(e.target.value); setPage(1); }}
-            className="rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none focus:border-accent"
+            className="rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
           >
             <option value="ALL">All statuses</option>
             {STATUSES.map((s) => (
@@ -255,7 +255,7 @@ export default function OrdersManagementPage() {
 
       {error && <ErrorBanner message={error} />}
 
-      <div className="rounded-xl border border-[#E4E4E7] bg-white">
+      <div className="rounded-2xl border border-[#e3e8ef] bg-white">
         {loading ? (
           <TableSkeleton rows={6} cols={7} />
         ) : orders.length === 0 ? (
@@ -273,7 +273,7 @@ export default function OrdersManagementPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[860px] border-collapse text-sm">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-[.1em] text-[#71717A]">
+                <tr className="text-left text-[11px] uppercase tracking-[.1em] text-[#6b7689]">
                   <th className="px-5 py-3 font-semibold">Ref</th>
                   <th className="px-5 py-3 font-semibold">Customer</th>
                   <th className="px-5 py-3 font-semibold">Product</th>
@@ -288,7 +288,7 @@ export default function OrdersManagementPage() {
                 {orders.map((o) => (
                   <tr
                     key={o.id}
-                    className={`cursor-pointer border-t border-l-[3px] border-[#E4E4E7] hover:bg-[#F4F4F5] ${
+                    className={`cursor-pointer border-t border-l-[3px] border-[#e3e8ef] hover:bg-[#f1f4f8] ${
                       STATUS_ROW_ACCENT[o.status] ?? "border-l-transparent"
                     }`}
                     onClick={() => openOrder(o)}
@@ -296,22 +296,22 @@ export default function OrdersManagementPage() {
                     <td className="px-5 py-3.5 font-semibold text-accent">
                       {o.ref}
                       {o.internalNote && (
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="ml-1.5 inline-block align-middle text-[#A1A1AA]">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="ml-1.5 inline-block align-middle text-[#9aa4b4]">
                           <path d="M4 4h16v12H8l-4 4V4Z" />
                         </svg>
                       )}
                     </td>
-                    <td className="px-5 py-3.5 text-[#3F3F46]">
+                    <td className="px-5 py-3.5 text-[#33405a]">
                       <div className="flex flex-wrap items-center gap-2">
                         <span>{o.name}</span>
                         {o.isReturningCustomer && <ReturningBadge />}
                       </div>
                     </td>
-                    <td className="px-5 py-3.5 text-[#52525B]">{o.productName} ({o.size})</td>
-                    <td className="px-5 py-3.5 text-[#52525B]">{o.qty}</td>
+                    <td className="px-5 py-3.5 text-[#4e5768]">{o.productName} ({o.size})</td>
+                    <td className="px-5 py-3.5 text-[#4e5768]">{o.qty}</td>
                     <td className="px-5 py-3.5">
-                      <span className="font-semibold text-[#18181B]">{o.total}</span>
-                      <span className="ml-1.5 text-[10.5px] font-semibold text-[#A1A1AA]">
+                      <span className="font-semibold text-[#0c2747]">{o.total}</span>
+                      <span className="ml-1.5 text-[10.5px] font-semibold text-[#9aa4b4]">
                         {o.deliveryFee > 0 ? `+${o.deliveryFee}` : "free ship"}
                       </span>
                     </td>
@@ -322,17 +322,17 @@ export default function OrdersManagementPage() {
                         disabled={savingStatuses.has(o.id)}
                         onChange={(e) => updateStatus(o.id, e.target.value)}
                         className={`rounded-md border px-2 py-1 text-xs font-bold uppercase tracking-[.06em] outline-none transition-colors focus:border-accent ${
-                          STATUS_SELECT_STYLE[o.status] ?? "border-[#E4E4E7] bg-[#F4F4F5] text-[#18181B]"
+                          STATUS_SELECT_STYLE[o.status] ?? "border-[#e3e8ef] bg-[#f1f4f8] text-[#0c2747]"
                         }`}
                       >
                         {STATUSES.map((s) => (
-                          <option key={s} value={s} className="bg-[#F4F4F5] text-[#18181B]">
+                          <option key={s} value={s} className="bg-[#f1f4f8] text-[#0c2747]">
                             {s}
                           </option>
                         ))}
                       </select>
                     </td>
-                    <td className="px-5 py-3.5 text-[#71717A]">{new Date(o.createdAt).toLocaleDateString()}</td>
+                    <td className="px-5 py-3.5 text-[#6b7689]">{new Date(o.createdAt).toLocaleDateString()}</td>
                     <td className="px-5 py-3.5">
                       <button
                         onClick={(e) => {
@@ -358,57 +358,57 @@ export default function OrdersManagementPage() {
         <div className="fixed inset-0 z-90 flex items-center justify-end bg-black/60" onClick={() => setSelected(null)}>
           <div
             onClick={(e) => e.stopPropagation()}
-            className="h-full w-full max-w-[420px] overflow-y-auto border-l border-[#E4E4E7] bg-white p-6"
+            className="h-full w-full max-w-[420px] overflow-y-auto border-l border-[#e3e8ef] bg-white p-6"
           >
             <div className="mb-5 flex items-center justify-between">
-              <span className="text-lg font-bold text-[#18181B]">{selected.ref}</span>
-              <button onClick={() => setSelected(null)} className="border-none bg-none text-2xl leading-none text-[#71717A]" aria-label="Close">
+              <span className="text-lg font-bold text-[#0c2747]">{selected.ref}</span>
+              <button onClick={() => setSelected(null)} className="border-none bg-none text-2xl leading-none text-[#6b7689]" aria-label="Close">
                 ×
               </button>
             </div>
             <div className="mb-5"><StatusBadge status={selected.status} /></div>
             <div className="flex flex-col gap-4 text-sm">
               <div>
-                <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#71717A]">Product</div>
-                <div className="text-[#18181B]">{selected.productName}</div>
-                <div className="text-[#71717A]">
+                <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#6b7689]">Product</div>
+                <div className="text-[#0c2747]">{selected.productName}</div>
+                <div className="text-[#6b7689]">
                   Size {selected.size} · Qty {selected.qty} · {selected.total}
                   {selected.deliveryFee > 0 && ` + Tk ${selected.deliveryFee} delivery`}
                 </div>
               </div>
               <div>
-                <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#71717A]">Customer</div>
-                <div className="flex flex-wrap items-center gap-2 text-[#18181B]">
+                <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#6b7689]">Customer</div>
+                <div className="flex flex-wrap items-center gap-2 text-[#0c2747]">
                   <span>{selected.name}</span>
                   {selected.isReturningCustomer && <ReturningBadge />}
                 </div>
-                <div className="text-[#71717A]">{selected.phone}</div>
+                <div className="text-[#6b7689]">{selected.phone}</div>
               </div>
               <div>
-                <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#71717A]">Delivery address</div>
-                <div className="text-[#52525B]">{selected.addr}</div>
+                <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#6b7689]">Delivery address</div>
+                <div className="text-[#4e5768]">{selected.addr}</div>
               </div>
               {selected.note && (
                 <div>
-                  <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#71717A]">
+                  <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#6b7689]">
                     Customer&apos;s special note
                   </div>
-                  <div className="text-[#52525B]">{selected.note}</div>
+                  <div className="text-[#4e5768]">{selected.note}</div>
                 </div>
               )}
               <div>
-                <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#71717A]">Placed</div>
-                <div className="text-[#52525B]">{new Date(selected.createdAt).toLocaleString()}</div>
+                <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#6b7689]">Placed</div>
+                <div className="text-[#4e5768]">{new Date(selected.createdAt).toLocaleString()}</div>
               </div>
               <div>
-                <div className="mb-2 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#71717A]">Update status</div>
+                <div className="mb-2 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#6b7689]">Update status</div>
                 <div className="flex flex-wrap gap-2">
                   {STATUSES.map((s) => (
                     <button
                       key={s}
                       disabled={savingStatuses.has(selected.id)}
                       onClick={() => updateStatus(selected.id, s)}
-                      className="rounded-full border border-[#E4E4E7] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.08em] text-[#52525B] hover:border-accent hover:text-accent"
+                      className="rounded-full border border-[#e3e8ef] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.08em] text-[#4e5768] hover:border-accent hover:text-accent"
                       style={selected.status === s ? { borderColor: "#ff0000", color: "#ff0000" } : undefined}
                     >
                       {s}
@@ -417,19 +417,19 @@ export default function OrdersManagementPage() {
                 </div>
               </div>
               <div>
-                <div className="mb-2 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#71717A]">Internal note</div>
+                <div className="mb-2 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#6b7689]">Internal note</div>
                 <textarea
                   value={noteDraft}
                   onChange={(e) => setNoteDraft(e.target.value)}
                   placeholder="e.g. Called customer, confirmed address…"
                   rows={3}
                   maxLength={2000}
-                  className="w-full resize-none rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none focus:border-accent"
+                  className="w-full resize-none rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
                 />
                 <button
                   onClick={() => saveNote(selected.id)}
                   disabled={savingNote || noteDraft === (selected.internalNote ?? "")}
-                  className="mt-2 rounded-lg border border-[#D4D4D8] px-4 py-2 text-xs font-bold uppercase tracking-[.12em] text-[#3F3F46] hover:bg-[#F4F4F5] disabled:opacity-40"
+                  className="mt-2 rounded-lg border border-[#D4D4D8] px-4 py-2 text-xs font-bold uppercase tracking-[.12em] text-[#33405a] hover:bg-[#f1f4f8] disabled:opacity-40"
                 >
                   {savingNote ? "Saving…" : "Save note"}
                 </button>

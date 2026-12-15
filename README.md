@@ -59,8 +59,8 @@ All variables are listed with comments in `.env.example`.
 | `DIRECT_URL` | Supabase direct connection (port 5432), used for migrations |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, `R2_PUBLIC_URL` | Product image storage |
 | `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` | Admin panel login and session signing |
-| `GA_MEASUREMENT_ID` | GA4 tag, Stylee Land uses `G-8J82GNN658` |
-| `META_PIXEL_ID` | Meta Pixel, Stylee Land uses `2377384689757496` |
+| `GA_MEASUREMENT_ID` | GA4 measurement ID (G-XXXXXXX), leave empty to disable |
+| `META_PIXEL_ID` | Meta Pixel ID, leave empty to disable |
 | `META_CAPI_ACCESS_TOKEN`, `META_TEST_EVENT_CODE` | Meta Conversions API (optional) |
 | `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`, `GA4_PROPERTY_ID`, `SEARCH_CONSOLE_SITE_URL` | Analytics dashboard data (optional) |
 | `META_AD_ACCOUNT_ID`, `META_SYSTEM_USER_TOKEN` | Ad spend on the analytics dashboard (optional) |

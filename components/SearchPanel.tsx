@@ -83,7 +83,7 @@ export function SearchPanel({ open, onClose }: { open: boolean; onClose: () => v
     <div className="vs-fade-in absolute inset-x-0 top-full z-50 border-b border-white/10 bg-ink shadow-menu">
       <div ref={panelRef} className="mx-auto max-w-[1600px] px-5 py-4">
         <form onSubmit={handleSubmit} className="flex items-center gap-3">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f7f5fa" strokeWidth="1.7" className="flex-none opacity-60">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f4f6f9" strokeWidth="1.7" className="flex-none opacity-60">
             <circle cx="11" cy="11" r="7" />
             <path d="M16.5 16.5 21 21" />
           </svg>

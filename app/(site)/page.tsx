@@ -26,55 +26,36 @@ export default async function Home() {
       <CategoryRail />
 
       {groupedSections.map((section, i) => {
-        const dark = i % 2 === 1;
         const key = section.name.trim().toLowerCase();
         const isCombo = key === "combo offers";
         const viewAllHref = isCombo ? "/combo" : "/shop";
-        const viewAllLabel = isCombo ? "View all combo" : key === "best seller" ? "Shop all" : "View all";
+        const viewAllLabel = isCombo ? "All combos" : key === "best seller" ? "Shop all" : "View all";
         return (
-          <section
-            key={section.name}
-            className={dark ? "bg-ink px-5 py-16 text-paper" : "mx-auto max-w-[1600px] px-5 pb-15 pt-10"}
-          >
-            <div className={dark ? "mx-auto max-w-[1600px]" : undefined}>
-              <div
-                data-reveal
-                className={`mb-7.5 flex items-end justify-between gap-5 border-b-2 pb-4 ${
-                  dark ? "border-paper/22" : "border-ink"
-                }`}
+          <section key={section.name} className="mx-auto max-w-[1600px] px-5 pb-6 pt-16">
+            <div data-reveal className="mb-8 flex items-end justify-between gap-5">
+              <div>
+                <div className="eyebrow mb-2">{String(i + 1).padStart(2, "0")} / Collection</div>
+                <h2 className="m-0 font-display text-ink" style={{ fontSize: "clamp(30px,3.6vw,48px)", lineHeight: 1 }}>
+                  {section.name}
+                </h2>
+              </div>
+              <Link
+                href={viewAllHref}
+                prefetch={false}
+                className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[13px] font-semibold text-ink"
               >
-                <div>
-                  <h2
-                    className={`m-0 font-display font-extrabold uppercase tracking-[.01em] ${dark ? "text-paper" : ""}`}
-                    style={{ fontSize: "clamp(28px,4vw,46px)", lineHeight: 1 }}
-                  >
-                    {section.name}
-                  </h2>
-                </div>
-                <Link
-                  href={viewAllHref}
-                  prefetch={false}
-                  className={`vs-pressable inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.16em] transition-colors sm:px-4 sm:py-2.5 sm:text-[11.5px] ${
-                    dark
-                      ? "border-paper/70 text-paper hover:bg-paper hover:text-ink"
-                      : "border-ink text-ink hover:bg-ink hover:text-paper"
-                  }`}
-                >
-                  {viewAllLabel}
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
+                <span className="vs-underline">{viewAllLabel}</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-hairline-2 transition-colors group-hover:bg-ink group-hover:text-paper group-hover:ring-ink">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </Link>
-              </div>
-              <div
-                data-reveal-group
-                className={dark ? "grid gap-3 sm:gap-5" : "product-grid grid grid-cols-2 sm:grid-cols-3"}
-                style={dark ? { gridTemplateColumns: "repeat(auto-fill,minmax(240px,1fr))" } : undefined}
-              >
-                {section.products.map((p) => (
-                  <ProductCard key={p.slot} product={p} dark={dark} />
-                ))}
-              </div>
+                </span>
+              </Link>
+            </div>
+            <div data-reveal-group className="product-grid grid grid-cols-2 sm:grid-cols-3">
+              {section.products.map((p) => (
+                <ProductCard key={p.slot} product={p} />
+              ))}
             </div>
           </section>
         );

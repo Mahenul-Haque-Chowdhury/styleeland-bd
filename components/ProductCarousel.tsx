@@ -26,7 +26,7 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
                 aria-label={`View image ${i + 1}`}
                 aria-current={i === index}
                 className="vs-pressable relative h-16 w-16 overflow-hidden border bg-placeholder transition-colors"
-                style={{ borderColor: i === index ? "#2e1a47" : "#DDD9D1" }}
+                style={{ borderColor: i === index ? "#0c2747" : "#d2d9e3" }}
               >
                 <Image src={src} alt="" fill sizes="64px" className="object-cover" />
                 {i === index && <span className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink" />}
@@ -96,7 +96,7 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
               aria-label={`View image ${i + 1}`}
               aria-current={i === index}
               className="vs-pressable relative h-16 w-16 shrink-0 overflow-hidden border bg-placeholder transition-colors"
-              style={{ borderColor: i === index ? "#2e1a47" : "#DDD9D1" }}
+              style={{ borderColor: i === index ? "#0c2747" : "#d2d9e3" }}
             >
               <Image src={src} alt="" fill sizes="64px" className="object-cover" />
             </button>

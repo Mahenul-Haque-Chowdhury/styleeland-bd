@@ -322,18 +322,18 @@ export function ProductForm({
     <div className="p-4 sm:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <Link href="/management/products" className="mb-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#71717A] hover:text-[#52525B]">
+          <Link href="/management/products" className="mb-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#6b7689] hover:text-[#4e5768]">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M15 6 9 12l6 6" /></svg>
             Back to products
           </Link>
-          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#18181B]">
+          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#0c2747]">
             {mode === "create" ? "New product" : product?.name}
           </h1>
         </div>
         {mode === "edit" && (
           <button
             onClick={handleCopyLink}
-            className="flex items-center gap-2 rounded-lg border border-[#D4D4D8] px-4 py-2.5 text-sm font-bold uppercase tracking-[.1em] text-[#3F3F46] hover:bg-[#F4F4F5]"
+            className="flex items-center gap-2 rounded-lg border border-[#D4D4D8] px-4 py-2.5 text-sm font-bold uppercase tracking-[.1em] text-[#33405a] hover:bg-[#f1f4f8]"
           >
             Copy product link
           </button>
@@ -342,8 +342,8 @@ export function ProductForm({
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[380px_1fr]">
         <div className="flex flex-col gap-4">
-          <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
-            <label className="mb-3 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#71717A]">Images</label>
+          <div className="rounded-2xl border border-[#e3e8ef] bg-white p-5">
+            <label className="mb-3 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">Images</label>
 
             <div
               onDragOver={(e) => {
@@ -356,14 +356,14 @@ export function ProductForm({
                 setDragActive(false);
                 if (e.dataTransfer.files.length) handleUpload(e.dataTransfer.files);
               }}
-              className={`relative mb-3 aspect-square overflow-hidden rounded-lg border-2 border-dashed bg-[#F4F4F5] transition-colors ${
-                dragActive ? "border-accent" : "border-[#E4E4E7]"
+              className={`relative mb-3 aspect-square overflow-hidden rounded-lg border-2 border-dashed bg-[#f1f4f8] transition-colors ${
+                dragActive ? "border-accent" : "border-[#e3e8ef]"
               }`}
             >
               {draft.images.length > 0 ? (
                 <Image src={draft.images[activeImageIndex]} alt="" fill className="object-cover" />
               ) : (
-                <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center text-xs uppercase tracking-[.1em] text-[#A1A1AA]">
+                <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center text-xs uppercase tracking-[.1em] text-[#9aa4b4]">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M4 16l4.5-4.5a2 2 0 0 1 2.8 0L16 16M14 14l1.5-1.5a2 2 0 0 1 2.8 0L20 14M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" />
                   </svg>
@@ -371,7 +371,7 @@ export function ProductForm({
                 </div>
               )}
               {uploading && (
-                <div className="absolute inset-0 flex items-center justify-center bg-black/60 text-xs font-bold uppercase tracking-[.1em] text-[#18181B]">
+                <div className="absolute inset-0 flex items-center justify-center bg-black/60 text-xs font-bold uppercase tracking-[.1em] text-[#0c2747]">
                   Uploading…
                 </div>
               )}
@@ -384,12 +384,12 @@ export function ProductForm({
                     <button
                       onClick={() => setActiveImageIndex(i)}
                       className={`relative h-14 w-14 overflow-hidden rounded-md border-2 ${
-                        i === activeImageIndex ? "border-accent" : "border-[#E4E4E7]"
+                        i === activeImageIndex ? "border-accent" : "border-[#e3e8ef]"
                       }`}
                     >
                       <Image src={url} alt="" fill className="object-cover" />
                       {i === 0 && (
-                        <span className="absolute bottom-0 left-0 right-0 bg-black/70 text-center text-[7px] font-bold uppercase text-[#18181B]">
+                        <span className="absolute bottom-0 left-0 right-0 bg-black/70 text-center text-[7px] font-bold uppercase text-[#0c2747]">
                           Cover
                         </span>
                       )}
@@ -399,7 +399,7 @@ export function ProductForm({
                         <button
                           onClick={() => makeCover(i)}
                           title="Make cover image"
-                          className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-accent text-[9px] text-[#18181B]"
+                          className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-accent text-[9px] text-[#0c2747]"
                         >
                           ★
                         </button>
@@ -407,7 +407,7 @@ export function ProductForm({
                       <button
                         onClick={() => removeImage(i)}
                         title="Remove image"
-                        className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-rose-600 text-[9px] text-[#18181B]"
+                        className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-rose-600 text-[9px] text-[#0c2747]"
                       >
                         ×
                       </button>
@@ -431,18 +431,18 @@ export function ProductForm({
             <button
               onClick={() => fileInputRef.current?.click()}
               disabled={uploading}
-              className="w-full rounded-lg border border-[#D4D4D8] bg-[#F4F4F5] px-3.5 py-2.5 text-xs font-bold uppercase tracking-[.1em] text-[#3F3F46] hover:border-accent disabled:opacity-50"
+              className="w-full rounded-lg border border-[#D4D4D8] bg-[#f1f4f8] px-3.5 py-2.5 text-xs font-bold uppercase tracking-[.1em] text-[#33405a] hover:border-accent disabled:opacity-50"
             >
               {uploading ? "Uploading…" : "Add image(s)"}
             </button>
-            <p className="mt-2 text-[11px] text-[#A1A1AA]">
+            <p className="mt-2 text-[11px] text-[#9aa4b4]">
               First image is the cover shown in listings. Drag &amp; drop or select multiple files at once.
             </p>
           </div>
         </div>
 
         <div className="flex flex-col gap-6">
-          <div className="rounded-xl border border-[#E4E4E7] bg-white p-6">
+          <div className="rounded-2xl border border-[#e3e8ef] bg-white p-6">
             <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Slot (unique id, e.g. p9)" error={fieldErrors.slot}>
                 <input
@@ -506,8 +506,8 @@ export function ProductForm({
 
             <div className="mb-5">
               <div className="mb-1.5 flex items-center justify-between">
-                <label className="text-[10.5px] font-bold uppercase tracking-[.14em] text-[#71717A]">Sizes</label>
-                <label className="flex items-center gap-2 text-xs text-[#71717A]">
+                <label className="text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">Sizes</label>
+                <label className="flex items-center gap-2 text-xs text-[#6b7689]">
                   <input
                     type="checkbox"
                     checked={noSizes}
@@ -527,7 +527,7 @@ export function ProductForm({
                           <div
                             key={s}
                             className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-bold ${
-                              outOfStock ? "border-[#E4E4E7] bg-[#F4F4F5] text-[#A1A1AA]" : "border-[#D4D4D8] bg-[#F4F4F5] text-[#18181B]"
+                              outOfStock ? "border-[#e3e8ef] bg-[#f1f4f8] text-[#9aa4b4]" : "border-[#D4D4D8] bg-[#f1f4f8] text-[#0c2747]"
                             }`}
                           >
                             <span>{s}</span>
@@ -536,7 +536,7 @@ export function ProductForm({
                               onClick={() => toggleSizeStock(s)}
                               title={outOfStock ? "Mark back in stock" : "Mark out of stock"}
                               className={`rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[.06em] ${
-                                outOfStock ? "bg-[#E4E4E7] text-[#71717A]" : "bg-emerald-50 text-emerald-700"
+                                outOfStock ? "bg-[#e3e8ef] text-[#6b7689]" : "bg-emerald-50 text-emerald-700"
                               }`}
                             >
                               {outOfStock ? "Out of stock" : "In stock"}
@@ -545,7 +545,7 @@ export function ProductForm({
                               type="button"
                               onClick={() => removeSize(s)}
                               aria-label={`Remove size ${s}`}
-                              className="ml-0.5 text-[#71717A] hover:text-rose-600"
+                              className="ml-0.5 text-[#6b7689] hover:text-rose-600"
                             >
                               ×
                             </button>
@@ -570,13 +570,13 @@ export function ProductForm({
                     <button
                       type="button"
                       onClick={addSize}
-                      className="flex-none rounded-lg border border-[#D4D4D8] px-4 text-xs font-bold uppercase tracking-[.1em] text-[#3F3F46] hover:bg-[#F4F4F5]"
+                      className="flex-none rounded-lg border border-[#D4D4D8] px-4 text-xs font-bold uppercase tracking-[.1em] text-[#33405a] hover:bg-[#f1f4f8]"
                     >
                       Add
                     </button>
                   </div>
                   {fieldErrors.sizes && <span className="text-xs text-rose-600">{fieldErrors.sizes}</span>}
-                  <p className="text-[11px] text-[#A1A1AA]">
+                  <p className="text-[11px] text-[#9aa4b4]">
                     Click a size&apos;s stock label to toggle it in/out of stock. Customers see out-of-stock sizes greyed
                     out and can&apos;t select them.
                   </p>
@@ -585,19 +585,19 @@ export function ProductForm({
             </div>
 
             <div className="mb-5">
-              <label className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#71717A]">
+              <label className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
                 Product Description
               </label>
               <RichTextEditor
                 value={draft.description}
                 onChange={(html) => setDraft((d) => ({ ...d, description: html }))}
               />
-              <p className="mt-1.5 text-[11px] text-[#A1A1AA]">
+              <p className="mt-1.5 text-[11px] text-[#9aa4b4]">
                 Shown on the product page under &ldquo;Product Description&rdquo;. Only bold and italic are supported.
               </p>
             </div>
 
-            <label className="flex items-center gap-2.5 text-sm text-[#52525B]">
+            <label className="flex items-center gap-2.5 text-sm text-[#4e5768]">
               <input
                 type="checkbox"
                 checked={draft.active}
@@ -607,7 +607,7 @@ export function ProductForm({
               Active (visible on storefront)
             </label>
 
-            <div className="mt-5 flex flex-col gap-3 border-t border-[#E4E4E7] pt-5">
+            <div className="mt-5 flex flex-col gap-3 border-t border-[#e3e8ef] pt-5">
               <ToggleRow
                 label="Free delivery"
                 hint="Waives the delivery fee when a cart holds only free-delivery products."
@@ -624,15 +624,15 @@ export function ProductForm({
           </div>
 
           {/* Landing page (/lp/[slot]) content */}
-          <div className="rounded-xl border border-[#E4E4E7] bg-white p-6">
-            <div className="mb-1 text-sm font-bold uppercase tracking-[.14em] text-[#18181B]">Landing page (বাংলা)</div>
-            <p className="mb-5 text-[11px] text-[#A1A1AA]">
-              Shown on <span className="text-[#71717A]">/lp/{draft.slot || "[slot]"}</span>, the ad landing page. All
+          <div className="rounded-2xl border border-[#e3e8ef] bg-white p-6">
+            <div className="mb-1 text-sm font-bold uppercase tracking-[.14em] text-[#0c2747]">Landing page (বাংলা)</div>
+            <p className="mb-5 text-[11px] text-[#9aa4b4]">
+              Shown on <span className="text-[#6b7689]">/lp/{draft.slot || "[slot]"}</span>, the ad landing page. All
               optional; empty sections are hidden.
             </p>
 
             <div className="mb-5">
-              <label className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#71717A]">
+              <label className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
                 Headline (Bangla)
               </label>
               <textarea
@@ -642,16 +642,16 @@ export function ProductForm({
                 placeholder="মাত্র ১৩৯৯ টাকায় ২পিস এক্সপোর্ট কোয়ালিটির কার্গো প্যান্ট কম্বো অফারে!"
                 className={inputClass(false)}
               />
-              <p className="mt-1.5 text-[11px] text-[#A1A1AA]">Empty = product name is used.</p>
+              <p className="mt-1.5 text-[11px] text-[#9aa4b4]">Empty = product name is used.</p>
             </div>
 
             <div className="mb-5">
-              <label className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#71717A]">
+              <label className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
                 Measurements image
               </label>
               {draft.lpMeasurementImage ? (
                 <div className="mb-2 flex items-start gap-3">
-                  <div className="relative h-24 w-32 flex-none overflow-hidden rounded-md border border-[#E4E4E7] bg-[#F4F4F5]">
+                  <div className="relative h-24 w-32 flex-none overflow-hidden rounded-md border border-[#e3e8ef] bg-[#f1f4f8]">
                     <Image src={draft.lpMeasurementImage} alt="" fill className="object-contain" />
                   </div>
                   <button
@@ -678,15 +678,15 @@ export function ProductForm({
                 type="button"
                 onClick={() => measureInputRef.current?.click()}
                 disabled={uploadingMeasure}
-                className="rounded-lg border border-[#D4D4D8] bg-[#F4F4F5] px-3.5 py-2.5 text-xs font-bold uppercase tracking-[.1em] text-[#3F3F46] hover:border-accent disabled:opacity-50"
+                className="rounded-lg border border-[#D4D4D8] bg-[#f1f4f8] px-3.5 py-2.5 text-xs font-bold uppercase tracking-[.1em] text-[#33405a] hover:border-accent disabled:opacity-50"
               >
                 {uploadingMeasure ? "Uploading…" : draft.lpMeasurementImage ? "Replace image" : "Upload image"}
               </button>
-              <p className="mt-1.5 text-[11px] text-[#A1A1AA]">The size chart photo shown under &ldquo;Measurements&rdquo;.</p>
+              <p className="mt-1.5 text-[11px] text-[#9aa4b4]">The size chart photo shown under &ldquo;Measurements&rdquo;.</p>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#71717A]">
+              <label className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
                 Product Details bullets
               </label>
               <textarea
@@ -698,8 +698,8 @@ export function ProductForm({
                 }
                 className={inputClass(false)}
               />
-              <p className="mt-1.5 text-[11px] text-[#A1A1AA]">
-                One bullet per line, format: <span className="text-[#71717A]">Bold title | description</span>. Empty = the
+              <p className="mt-1.5 text-[11px] text-[#9aa4b4]">
+                One bullet per line, format: <span className="text-[#6b7689]">Bold title | description</span>. Empty = the
                 Product Description above is used instead.
               </p>
             </div>
@@ -709,13 +709,13 @@ export function ProductForm({
             <button
               onClick={handleSave}
               disabled={saving}
-              className="rounded-lg bg-accent px-6 py-3 text-xs font-bold uppercase tracking-[.14em] text-[#18181B] hover:bg-accent/85 disabled:opacity-60"
+              className="rounded-lg bg-accent px-6 py-3 text-xs font-bold uppercase tracking-[.14em] text-[#0c2747] hover:bg-accent/85 disabled:opacity-60"
             >
               {saving ? "Saving…" : "Save product"}
             </button>
             <Link
               href="/management/products"
-              className="flex items-center rounded-lg border border-[#D4D4D8] px-6 py-3 text-xs font-bold uppercase tracking-[.14em] text-[#52525B] hover:bg-[#F4F4F5]"
+              className="flex items-center rounded-lg border border-[#D4D4D8] px-6 py-3 text-xs font-bold uppercase tracking-[.14em] text-[#4e5768] hover:bg-[#f1f4f8]"
             >
               Cancel
             </Link>
@@ -796,7 +796,7 @@ function ComboBox({
             setAdding(false);
             setNewValue("");
           }}
-          className="rounded-lg border border-[#D4D4D8] px-3 text-xs font-bold text-[#52525B] hover:bg-[#F4F4F5]"
+          className="rounded-lg border border-[#D4D4D8] px-3 text-xs font-bold text-[#4e5768] hover:bg-[#f1f4f8]"
         >
           Add
         </button>
@@ -806,7 +806,7 @@ function ComboBox({
             setAdding(false);
             setNewValue("");
           }}
-          className="rounded-lg border border-[#D4D4D8] px-3 text-xs font-bold text-[#71717A] hover:bg-[#F4F4F5]"
+          className="rounded-lg border border-[#D4D4D8] px-3 text-xs font-bold text-[#6b7689] hover:bg-[#f1f4f8]"
         >
           ×
         </button>
@@ -850,8 +850,8 @@ function ToggleRow({
   return (
     <div className="flex items-start justify-between gap-4">
       <div>
-        <div className="text-sm font-semibold text-[#18181B]">{label}</div>
-        <p className="mt-0.5 text-[11px] text-[#A1A1AA]">{hint}</p>
+        <div className="text-sm font-semibold text-[#0c2747]">{label}</div>
+        <p className="mt-0.5 text-[11px] text-[#9aa4b4]">{hint}</p>
       </div>
       <button
         type="button"
@@ -874,15 +874,15 @@ function ToggleRow({
 }
 
 function inputClass(hasError: boolean) {
-  return `w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none ${
-    hasError ? "border-rose-400/60 focus:border-rose-400" : "border-[#E4E4E7] focus:border-accent"
+  return `w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none ${
+    hasError ? "border-rose-400/60 focus:border-rose-400" : "border-[#e3e8ef] focus:border-accent"
   }`;
 }
 
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-[10.5px] font-bold uppercase tracking-[.14em] text-[#71717A]">{label}</label>
+      <label className="text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">{label}</label>
       {children}
       {error && <span className="text-xs text-rose-600">{error}</span>}
     </div>
@@ -910,11 +910,11 @@ function RichTextEditor({ value, onChange }: { value: string; onChange: (html: s
   }
 
   const btn =
-    "flex h-8 w-8 items-center justify-center rounded border border-[#D4D4D8] text-sm text-[#3F3F46] hover:bg-[#E4E4E7]";
+    "flex h-8 w-8 items-center justify-center rounded border border-[#D4D4D8] text-sm text-[#33405a] hover:bg-[#e3e8ef]";
 
   return (
-    <div className="rounded-lg border border-[#E4E4E7] bg-white">
-      <div className="flex gap-1.5 border-b border-[#E4E4E7] bg-[#F4F4F5] p-1.5">
+    <div className="rounded-lg border border-[#e3e8ef] bg-white">
+      <div className="flex gap-1.5 border-b border-[#e3e8ef] bg-[#f1f4f8] p-1.5">
         <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => exec("bold")} className={btn} title="Bold" aria-label="Bold">
           <span className="font-bold">B</span>
         </button>
@@ -937,7 +937,7 @@ function RichTextEditor({ value, onChange }: { value: string; onChange: (html: s
           const text = e.clipboardData.getData("text/plain");
           document.execCommand("insertText", false, text);
         }}
-        className="min-h-35 max-h-90 overflow-y-auto px-3.5 py-2.5 text-sm leading-relaxed text-[#18181B] outline-none [&_b]:font-bold [&_strong]:font-bold [&_i]:italic [&_em]:italic"
+        className="min-h-35 max-h-90 overflow-y-auto px-3.5 py-2.5 text-sm leading-relaxed text-[#0c2747] outline-none [&_b]:font-bold [&_strong]:font-bold [&_i]:italic [&_em]:italic"
       />
     </div>
   );

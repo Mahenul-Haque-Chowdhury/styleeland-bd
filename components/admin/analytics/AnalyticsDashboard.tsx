@@ -13,16 +13,16 @@ const money = (n: number, ccy = "USD") =>
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-xl border border-[#E4E4E7] bg-white ${className}`}>{children}</div>
+    <div className={`rounded-2xl border border-[#e3e8ef] bg-white ${className}`}>{children}</div>
   );
 }
 
 function Kpi({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <Card className="admin-kpi p-5">
-      <div className="text-[11px] font-semibold uppercase tracking-[.14em] text-[#71717A]">{label}</div>
-      <div className="mt-2 font-display text-[26px] font-extrabold text-[#18181B]">{value}</div>
-      {sub && <div className="mt-1 text-xs text-[#71717A]">{sub}</div>}
+      <div className="text-[11px] font-semibold uppercase tracking-[.14em] text-[#6b7689]">{label}</div>
+      <div className="mt-2 font-display text-[26px] font-extrabold text-[#0c2747]">{value}</div>
+      {sub && <div className="mt-1 text-xs text-[#6b7689]">{sub}</div>}
     </Card>
   );
 }
@@ -30,8 +30,8 @@ function Kpi({ label, value, sub }: { label: string; value: string; sub?: string
 function NotConfigured({ source, hint }: { source: string; hint: string }) {
   return (
     <Card className="p-5">
-      <div className="text-sm font-bold text-[#18181B]">{source} not connected</div>
-      <p className="mt-1.5 text-xs leading-relaxed text-[#71717A]">{hint}</p>
+      <div className="text-sm font-bold text-[#0c2747]">{source} not connected</div>
+      <p className="mt-1.5 text-xs leading-relaxed text-[#6b7689]">{hint}</p>
     </Card>
   );
 }
@@ -49,17 +49,17 @@ function RankedList({ title, items, hint }: { title: string; items: NamedCount[]
   return (
     <Card className="p-5">
       <div className="flex items-baseline justify-between">
-        <h3 className="m-0 text-sm font-bold uppercase tracking-[.14em] text-[#18181B]">{title}</h3>
-        {hint && <span className="text-[11px] text-[#A1A1AA]">{hint}</span>}
+        <h3 className="m-0 text-sm font-bold uppercase tracking-[.14em] text-[#0c2747]">{title}</h3>
+        {hint && <span className="text-[11px] text-[#9aa4b4]">{hint}</span>}
       </div>
       <ul className="mt-4 flex flex-col gap-2.5">
-        {items.length === 0 && <li className="text-xs text-[#71717A]">No data for this range.</li>}
+        {items.length === 0 && <li className="text-xs text-[#6b7689]">No data for this range.</li>}
         {items.map((it, i) => (
           <li key={i} className="flex items-center justify-between gap-3 text-sm">
-            <span className="min-w-0 truncate text-[#52525B]">{it.name}</span>
+            <span className="min-w-0 truncate text-[#4e5768]">{it.name}</span>
             <span className="flex shrink-0 items-center gap-2">
-              {it.extra && <span className="text-[11px] text-[#A1A1AA]">{it.extra}</span>}
-              <span className="font-semibold tabular-nums text-[#18181B]">{nf.format(it.count)}</span>
+              {it.extra && <span className="text-[11px] text-[#9aa4b4]">{it.extra}</span>}
+              <span className="font-semibold tabular-nums text-[#0c2747]">{nf.format(it.count)}</span>
             </span>
           </li>
         ))}
@@ -126,21 +126,21 @@ export function AnalyticsDashboard() {
     <div className="p-4 sm:p-8">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#18181B]">
+          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#0c2747]">
             Analytics
           </h1>
-          <p className="mt-1 text-sm text-[#71717A]">
+          <p className="mt-1 text-sm text-[#6b7689]">
             GA4, Meta Ads and Search Console, cached for 20 minutes
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex overflow-hidden rounded-lg border border-[#E4E4E7]">
+          <div className="flex overflow-hidden rounded-lg border border-[#e3e8ef]">
             {RANGES.map((r) => (
               <button
                 key={r}
                 onClick={() => setDays(r)}
                 className={`px-3 py-2 text-xs font-semibold transition-colors ${
-                  days === r ? "bg-accent/15 text-accent" : "text-[#71717A] hover:bg-[#F4F4F5] hover:text-[#18181B]"
+                  days === r ? "bg-accent/15 text-accent" : "text-[#6b7689] hover:bg-[#f1f4f8] hover:text-[#0c2747]"
                 }`}
               >
                 {r}d
@@ -150,7 +150,7 @@ export function AnalyticsDashboard() {
           <button
             onClick={() => setReloadKey((k) => k + 1)}
             disabled={refreshing}
-            className="rounded-lg border border-[#E4E4E7] px-3 py-2 text-xs font-semibold text-[#52525B] transition-colors hover:bg-[#F4F4F5] hover:text-[#18181B] disabled:opacity-50"
+            className="rounded-lg border border-[#e3e8ef] px-3 py-2 text-xs font-semibold text-[#4e5768] transition-colors hover:bg-[#f1f4f8] hover:text-[#0c2747] disabled:opacity-50"
           >
             {refreshing ? "Refreshing…" : "Refresh"}
           </button>
@@ -158,13 +158,13 @@ export function AnalyticsDashboard() {
       </div>
 
       {fetchError && (
-        <div className="mb-6 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-700">
+        <div className="mb-6 rounded-2xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-700">
           {fetchError}
         </div>
       )}
 
       {loading && !data && (
-        <div className="rounded-xl border border-[#E4E4E7] bg-white p-10 text-center text-sm text-[#71717A]">
+        <div className="rounded-2xl border border-[#e3e8ef] bg-white p-10 text-center text-sm text-[#6b7689]">
           Loading analytics…
         </div>
       )}
@@ -293,6 +293,6 @@ export function AnalyticsDashboard() {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-3 text-sm font-bold uppercase tracking-[.14em] text-[#18181B]">{children}</h2>
+    <h2 className="mb-3 text-sm font-bold uppercase tracking-[.14em] text-[#0c2747]">{children}</h2>
   );
 }

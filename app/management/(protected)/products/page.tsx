@@ -333,8 +333,8 @@ export default function ProductsPage() {
     <div className="p-4 sm:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#18181B]">Products</h1>
-          <p className="mt-1 text-sm text-[#71717A]">
+          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#0c2747]">Products<span className="bn-title">প্রোডাক্ট</span></h1>
+          <p className="mt-1 text-sm text-[#6b7689]">
             {products.length} product{products.length === 1 ? "" : "s"}
           </p>
         </div>
@@ -342,7 +342,7 @@ export default function ProductsPage() {
           <button
             onClick={exportCsv}
             disabled={sorted.length === 0}
-            className="flex items-center gap-2 rounded-lg border border-[#D4D4D8] px-4 py-2.5 text-sm font-bold uppercase tracking-[.1em] text-[#3F3F46] hover:bg-[#F4F4F5] disabled:opacity-40"
+            className="flex items-center gap-2 rounded-lg border border-[#D4D4D8] px-4 py-2.5 text-sm font-bold uppercase tracking-[.1em] text-[#33405a] hover:bg-[#f1f4f8] disabled:opacity-40"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />
@@ -351,7 +351,7 @@ export default function ProductsPage() {
           </button>
           <Link
             href="/management/products/new"
-            className="flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-bold uppercase tracking-[.1em] text-[#18181B] hover:bg-accent/85"
+            className="flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-bold uppercase tracking-[.1em] text-[#0c2747] hover:bg-accent/85"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M12 5v14M5 12h14" />
@@ -368,12 +368,12 @@ export default function ProductsPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search name, slot, category…"
-          className="w-full sm:w-64 rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none placeholder:text-[#A1A1AA] focus:border-accent"
+          className="w-full sm:w-64 rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none placeholder:text-[#9aa4b4] focus:border-accent"
         />
         <select
           value={catFilter}
           onChange={(e) => setCatFilter(e.target.value)}
-          className="rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none focus:border-accent"
+          className="rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
         >
           <option value="ALL">All categories</option>
           {categories.map((c) => (
@@ -383,7 +383,7 @@ export default function ProductsPage() {
         <select
           value={groupFilter}
           onChange={(e) => setGroupFilter(e.target.value)}
-          className="rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none focus:border-accent"
+          className="rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
         >
           <option value="ALL">All groups</option>
           <option value="NONE">No group</option>
@@ -394,13 +394,13 @@ export default function ProductsPage() {
         <select
           value={visibilityFilter}
           onChange={(e) => setVisibilityFilter(e.target.value as typeof visibilityFilter)}
-          className="rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none focus:border-accent"
+          className="rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
         >
           <option value="ALL">All visibility</option>
           <option value="ACTIVE">Active only</option>
           <option value="HIDDEN">Hidden only</option>
         </select>
-        <label className="flex items-center gap-2 text-xs font-semibold text-[#52525B]">
+        <label className="flex items-center gap-2 text-xs font-semibold text-[#4e5768]">
           <input
             type="checkbox"
             checked={groupByCategory}
@@ -419,7 +419,7 @@ export default function ProductsPage() {
               setVisibilityFilter("ALL");
               setSortKey(null);
             }}
-            className="text-xs font-semibold text-[#71717A] hover:text-[#52525B]"
+            className="text-xs font-semibold text-[#6b7689] hover:text-[#4e5768]"
           >
             Clear filters
           </button>
@@ -428,17 +428,17 @@ export default function ProductsPage() {
 
       {selectedCount > 0 && (
         <div className="mb-4 flex items-center gap-3 rounded-lg border border-accent/30 bg-accent/10 px-4 py-3">
-          <span className="text-sm font-semibold text-[#18181B]">{selectedCount} selected</span>
+          <span className="text-sm font-semibold text-[#0c2747]">{selectedCount} selected</span>
           <div className="ml-auto flex gap-2">
             <button
               onClick={() => setActiveMany(Array.from(selectedIds), true)}
-              className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold uppercase tracking-[.08em] text-[#3F3F46] hover:bg-[#F4F4F5]"
+              className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold uppercase tracking-[.08em] text-[#33405a] hover:bg-[#f1f4f8]"
             >
               Activate
             </button>
             <button
               onClick={() => setActiveMany(Array.from(selectedIds), false)}
-              className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold uppercase tracking-[.08em] text-[#3F3F46] hover:bg-[#F4F4F5]"
+              className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold uppercase tracking-[.08em] text-[#33405a] hover:bg-[#f1f4f8]"
             >
               Hide
             </button>
@@ -454,7 +454,7 @@ export default function ProductsPage() {
         </div>
       )}
 
-      <div className="rounded-xl border border-[#E4E4E7] bg-white">
+      <div className="rounded-2xl border border-[#e3e8ef] bg-white">
         {loading ? (
           <TableSkeleton rows={6} cols={8} />
         ) : sorted.length === 0 ? (
@@ -471,7 +471,7 @@ export default function ProductsPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[980px] border-collapse text-sm">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-[.1em] text-[#71717A]">
+                <tr className="text-left text-[11px] uppercase tracking-[.1em] text-[#6b7689]">
                   <th className="w-11 px-5 py-3">
                     <input
                       type="checkbox"
@@ -494,9 +494,9 @@ export default function ProductsPage() {
                 {groupedByCategory
                   ? groupedByCategory.map(([cat, rows]) => (
                       <Fragment key={`cat-${cat}`}>
-                        <tr className="border-t border-[#E4E4E7] bg-[#F4F4F5]">
-                          <td colSpan={9} className="px-5 py-2 text-[10.5px] font-bold uppercase tracking-[.14em] text-[#71717A]">
-                            {cat} <span className="font-normal text-[#A1A1AA]">({rows.length})</span>
+                        <tr className="border-t border-[#e3e8ef] bg-[#f1f4f8]">
+                          <td colSpan={9} className="px-5 py-2 text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
+                            {cat} <span className="font-normal text-[#9aa4b4]">({rows.length})</span>
                           </td>
                         </tr>
                         {rows.map((p) => (
@@ -544,22 +544,22 @@ export default function ProductsPage() {
           </div>
         )}
         {!loading && sorted.length > PAGE_SIZE && (
-          <div className="flex items-center justify-between border-t border-[#E4E4E7] px-5 py-3.5">
-            <span className="text-xs text-[#71717A]">
+          <div className="flex items-center justify-between border-t border-[#e3e8ef] px-5 py-3.5">
+            <span className="text-xs text-[#6b7689]">
               Page {pageClamped} of {totalPages} · {sorted.length} products
             </span>
             <div className="flex gap-2">
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={pageClamped <= 1}
-                className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold text-[#52525B] hover:bg-[#F4F4F5] disabled:opacity-30"
+                className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold text-[#4e5768] hover:bg-[#f1f4f8] disabled:opacity-30"
               >
                 Previous
               </button>
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={pageClamped >= totalPages}
-                className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold text-[#52525B] hover:bg-[#F4F4F5] disabled:opacity-30"
+                className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold text-[#4e5768] hover:bg-[#f1f4f8] disabled:opacity-30"
               >
                 Next
               </button>
@@ -612,7 +612,7 @@ function FlagToggle({
       className={`flex h-7 w-7 items-center justify-center rounded-md border text-[13px] leading-none transition-colors ${
         on
           ? "border-emerald-300 bg-emerald-50"
-          : "border-[#E4E4E7] bg-[#F4F4F5] opacity-45 hover:opacity-70"
+          : "border-[#e3e8ef] bg-[#f1f4f8] opacity-45 hover:opacity-70"
       }`}
     >
       <span aria-hidden>{glyph}</span>
@@ -641,7 +641,7 @@ function SortableHeader({
       <button
         onClick={() => onClick(sortKey)}
         className={`flex items-center gap-1 border-none bg-transparent p-0 font-semibold uppercase tracking-[.1em] ${
-          active ? "text-accent" : "text-[#71717A] hover:text-[#52525B]"
+          active ? "text-accent" : "text-[#6b7689] hover:text-[#4e5768]"
         }`}
       >
         {label}
@@ -683,33 +683,33 @@ function ProductRow({
   onCancelPriceEdit: () => void;
 }) {
   return (
-    <tr className="border-t border-[#E4E4E7] hover:bg-[#F4F4F5]">
+    <tr className="border-t border-[#e3e8ef] hover:bg-[#f1f4f8]">
       <td className="px-5 py-3" onClick={(e) => e.stopPropagation()}>
         <input type="checkbox" checked={selected} onChange={() => onToggleSelect(p.id)} className="h-4 w-4 accent-accent" />
       </td>
       <td className="cursor-pointer px-2 py-2.5" onClick={() => onOpenEdit(p.id)}>
         <div className="flex items-center gap-3">
-          <div className="relative h-11 w-11 flex-none overflow-hidden rounded-md bg-[#F4F4F5]">
+          <div className="relative h-11 w-11 flex-none overflow-hidden rounded-md bg-[#f1f4f8]">
             {p.image ? (
               <Image src={p.image} alt={p.name} fill sizes="44px" className="object-cover" />
             ) : (
-              <div className="flex h-full items-center justify-center text-[8px] uppercase text-[#A1A1AA]">No img</div>
+              <div className="flex h-full items-center justify-center text-[8px] uppercase text-[#9aa4b4]">No img</div>
             )}
           </div>
           <div className="min-w-0">
-            <div className="truncate font-medium text-[#18181B]">{p.name}</div>
-            <div className="truncate text-xs text-[#71717A]">{p.slot}</div>
+            <div className="truncate font-medium text-[#0c2747]">{p.name}</div>
+            <div className="truncate text-xs text-[#6b7689]">{p.slot}</div>
           </div>
         </div>
       </td>
-      <td className="cursor-pointer px-5 py-2.5 text-[#52525B]" onClick={() => onOpenEdit(p.id)}>{p.cat}</td>
+      <td className="cursor-pointer px-5 py-2.5 text-[#4e5768]" onClick={() => onOpenEdit(p.id)}>{p.cat}</td>
       <td className="cursor-pointer px-5 py-2.5" onClick={() => onOpenEdit(p.id)}>
         {p.group ? (
-          <span className="rounded-full bg-white/8 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[.08em] text-[#52525B]">
+          <span className="rounded-full bg-white/8 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[.08em] text-[#4e5768]">
             {p.group}
           </span>
         ) : (
-          <span className="text-xs text-[#A1A1AA]">-</span>
+          <span className="text-xs text-[#9aa4b4]">-</span>
         )}
       </td>
       <td className="px-5 py-2.5" onClick={(e) => e.stopPropagation()}>
@@ -723,30 +723,30 @@ function ProductRow({
                 if (e.key === "Enter") onSavePrice(p.id);
                 if (e.key === "Escape") onCancelPriceEdit();
               }}
-              className="w-24 rounded-md border border-accent/60 bg-white px-2 py-1 text-xs text-[#18181B] outline-none"
+              className="w-24 rounded-md border border-accent/60 bg-white px-2 py-1 text-xs text-[#0c2747] outline-none"
             />
             <button onClick={() => onSavePrice(p.id)} className="text-emerald-700" aria-label="Save price">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6 9 17l-5-5" /></svg>
             </button>
-            <button onClick={onCancelPriceEdit} className="text-[#71717A]" aria-label="Cancel">
+            <button onClick={onCancelPriceEdit} className="text-[#6b7689]" aria-label="Cancel">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6 6 18M6 6l12 12" /></svg>
             </button>
           </div>
         ) : (
           <button onClick={() => onStartPriceEdit(p)} className="text-left hover:opacity-80" title="Click to edit price">
-            <span className="font-semibold text-[#18181B]">{p.price}</span>
-            <span className="ml-1.5 text-xs text-[#A1A1AA] line-through">{p.was}</span>
+            <span className="font-semibold text-[#0c2747]">{p.price}</span>
+            <span className="ml-1.5 text-xs text-[#9aa4b4] line-through">{p.was}</span>
           </button>
         )}
       </td>
-      <td className="cursor-pointer px-5 py-2.5 text-[#71717A]" onClick={() => onOpenEdit(p.id)}>
-        {p.sizes.length > 0 ? p.sizes.join(", ") : <span className="text-[#A1A1AA]">-</span>}
+      <td className="cursor-pointer px-5 py-2.5 text-[#6b7689]" onClick={() => onOpenEdit(p.id)}>
+        {p.sizes.length > 0 ? p.sizes.join(", ") : <span className="text-[#9aa4b4]">-</span>}
       </td>
       <td className="px-5 py-2.5" onClick={(e) => e.stopPropagation()}>
         <button
           onClick={() => onToggleActive(p)}
           className={`inline-flex items-center rounded-full px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[.08em] ${
-            p.active ? "bg-emerald-50 text-emerald-700" : "bg-white/8 text-[#71717A]"
+            p.active ? "bg-emerald-50 text-emerald-700" : "bg-white/8 text-[#6b7689]"
           }`}
         >
           {p.active ? "Active" : "Hidden"}
@@ -774,7 +774,7 @@ function ProductRow({
         <div className="flex justify-end gap-1">
           <button
             onClick={() => onCopyLink(p.slot)}
-            className="rounded-md border-none bg-transparent px-2 py-1 text-xs font-semibold text-[#71717A] hover:bg-[#F4F4F5]"
+            className="rounded-md border-none bg-transparent px-2 py-1 text-xs font-semibold text-[#6b7689] hover:bg-[#f1f4f8]"
             title="Copy product page link"
           >
             Copy link

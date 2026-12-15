@@ -73,29 +73,29 @@ export default function FailedOrdersPage() {
 
   return (
     <div className="p-4 sm:p-8">
-      <h1 className="font-display text-3xl font-extrabold uppercase text-[#18181B]">Failed Order Tracking</h1>
-      <p className="mt-1 text-sm text-[#71717A]">{total} {status === "ACTIVE" ? "incomplete checkouts to follow up" : "matching checkouts"}</p>
-      <p className="mt-2 max-w-2xl text-sm text-[#71717A]">Saved when a valid 11-digit phone number is entered. A customer may still be filling out the form. Completed checkouts leave the follow-up list automatically.</p>
+      <h1 className="font-display text-3xl font-extrabold uppercase text-[#0c2747]">Failed Order Tracking<span className="bn-title">অসম্পূর্ণ অর্ডার</span></h1>
+      <p className="mt-1 text-sm text-[#6b7689]">{total} {status === "ACTIVE" ? "incomplete checkouts to follow up" : "matching checkouts"}</p>
+      <p className="mt-2 max-w-2xl text-sm text-[#6b7689]">Saved when a valid 11-digit phone number is entered. A customer may still be filling out the form. Completed checkouts leave the follow-up list automatically.</p>
       <div className="my-6 flex flex-wrap gap-3">
-        <input aria-label="Search incomplete orders" placeholder="Search phone or name…" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} className="w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm sm:w-64" />
-        <select aria-label="Follow-up status" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} className="rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm">
+        <input aria-label="Search incomplete orders" placeholder="Search phone or name…" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} className="w-full rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm sm:w-64" />
+        <select aria-label="Follow-up status" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} className="rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm">
           <option value="ACTIVE">Active follow-ups</option>
           {Object.entries(statusLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
         <button onClick={reload} className="rounded-lg border border-[#D4D4D8] px-4 py-2 text-sm font-semibold">Refresh</button>
       </div>
       {error && <ErrorBanner message={error} />}
-      <div className="overflow-x-auto rounded-xl border border-[#E4E4E7] bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-[#e3e8ef] bg-white">
         {loading ? <TableSkeleton rows={5} cols={5} /> : !entries.length ? <EmptyState title="No incomplete orders found" description="Phone numbers and partial order details will appear here." /> : (
           <table className="w-full min-w-[800px] text-left text-sm">
-            <thead className="text-[11px] uppercase tracking-[.1em] text-[#71717A]"><tr>{["Customer", "Phone", "Products", "Status", "Last activity"].map((label) => <th key={label} className="px-5 py-3 font-semibold">{label}</th>)}</tr></thead>
+            <thead className="text-[11px] uppercase tracking-[.1em] text-[#6b7689]"><tr>{["Customer", "Phone", "Products", "Status", "Last activity"].map((label) => <th key={label} className="px-5 py-3 font-semibold">{label}</th>)}</tr></thead>
             <tbody>{entries.map((entry) => (
-              <tr key={entry.id} className="border-t border-[#E4E4E7] hover:bg-[#FAFAFA]">
-                <td className="px-5 py-3.5"><button onClick={() => setSelected(entry)} className="text-left font-semibold text-accent underline-offset-4 hover:underline">{entry.name || "Name not provided"}</button><div className="mt-1 text-xs text-[#71717A]">{entry.source}</div></td>
+              <tr key={entry.id} className="border-t border-[#e3e8ef] hover:bg-[#f7f9fc]">
+                <td className="px-5 py-3.5"><button onClick={() => setSelected(entry)} className="text-left font-semibold text-accent underline-offset-4 hover:underline">{entry.name || "Name not provided"}</button><div className="mt-1 text-xs text-[#6b7689]">{entry.source}</div></td>
                 <td className="px-5 py-3.5"><a href={`tel:${entry.phone}`} className="font-medium underline underline-offset-4">{entry.phone}</a></td>
                 <td className="max-w-80 px-5 py-3.5">{entry.items.map((item, i) => <div key={i}>{item.productName} · {item.size || "Size not selected"} · Qty {item.qty}</div>)}</td>
-                <td className="px-5 py-3.5"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${entry.status === "OPEN" ? "bg-amber-50 text-amber-700" : "bg-[#F4F4F5] text-[#52525B]"}`}>{statusLabels[entry.status]}</span></td>
-                <td className="px-5 py-3.5 text-[#71717A]">{new Date(entry.updatedAt).toLocaleString()}</td>
+                <td className="px-5 py-3.5"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${entry.status === "OPEN" ? "bg-amber-50 text-amber-700" : "bg-[#f1f4f8] text-[#4e5768]"}`}>{statusLabels[entry.status]}</span></td>
+                <td className="px-5 py-3.5 text-[#6b7689]">{new Date(entry.updatedAt).toLocaleString()}</td>
               </tr>
             ))}</tbody>
           </table>
@@ -112,7 +112,7 @@ export default function FailedOrdersPage() {
               <p className="whitespace-pre-wrap">{selected.addr || "Address not provided"}</p>
               {selected.note && <p>Customer note: {selected.note}</p>}
               {selected.items.map((item, i) => <p key={i}>{item.productName} · {item.size || "Size not selected"} · Qty {item.qty}</p>)}
-              <p className="text-xs text-[#71717A]">First saved: {new Date(selected.createdAt).toLocaleString()}</p>
+              <p className="text-xs text-[#6b7689]">First saved: {new Date(selected.createdAt).toLocaleString()}</p>
               <label className="block font-semibold">Status<select aria-label="Status" disabled={selected.status === "CONVERTED"} value={selected.status} onChange={(e) => setSelected({ ...selected, status: e.target.value })} className="mt-2 block w-full rounded-lg border p-2.5">{Object.entries(statusLabels).map(([key, label]) => <option key={key} value={key} disabled={key === "CONVERTED"}>{label}</option>)}</select></label>
               <label className="block font-semibold">Internal note<textarea disabled={selected.status === "CONVERTED"} value={selected.internalNote} maxLength={2000} onChange={(e) => setSelected({ ...selected, internalNote: e.target.value })} rows={4} placeholder="Call outcome, follow-up time…" className="mt-2 block w-full rounded-lg border p-3 font-normal" /></label>
               <button onClick={save} disabled={saving || selected.status === "CONVERTED"} className="w-full rounded-lg bg-accent px-4 py-3 font-semibold text-white disabled:opacity-40">{saving ? "Saving…" : "Save follow-up"}</button>

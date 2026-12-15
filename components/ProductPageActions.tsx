@@ -81,7 +81,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
           </div>
           <div
             className="flex flex-wrap gap-2.5 p-1"
-            style={needSize && sizeWarn ? { outline: "2px solid #ff0000", outlineOffset: 2 } : undefined}
+            style={needSize && sizeWarn ? { outline: "2px solid #1d63c9", outlineOffset: 2 } : undefined}
           >
             {product.sizes.map((s) => {
               const oos = outOfStock.has(s);

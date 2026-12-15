@@ -1,0 +1,134 @@
+[
+ {
+  "name": "Men",
+  "parent": null,
+  "image": "/categories/men.jpg",
+  "sortOrder": 0
+ },
+ {
+  "name": "Denim",
+  "parent": "Men",
+  "image": "/categories/men-denim.jpg",
+  "sortOrder": 1
+ },
+ {
+  "name": "Half Pant",
+  "parent": "Men",
+  "image": "/categories/men-half-pant.jpg",
+  "sortOrder": 2
+ },
+ {
+  "name": "Joggers",
+  "parent": "Men",
+  "image": "/categories/men-joggers.jpg",
+  "sortOrder": 3
+ },
+ {
+  "name": "Lungi",
+  "parent": "Men",
+  "image": "/categories/men-lungi.jpg",
+  "sortOrder": 4
+ },
+ {
+  "name": "Polo",
+  "parent": "Men",
+  "image": "/categories/men-polo.jpg",
+  "sortOrder": 5
+ },
+ {
+  "name": "Socks",
+  "parent": "Men",
+  "image": "/categories/men-socks.jpg",
+  "sortOrder": 6
+ },
+ {
+  "name": "Tee Shirt",
+  "parent": "Men",
+  "image": "/categories/men-tee-shirt.jpg",
+  "sortOrder": 7
+ },
+ {
+  "name": "Towel",
+  "parent": "Men",
+  "image": "/categories/men-towel.jpg",
+  "sortOrder": 8
+ },
+ {
+  "name": "Women",
+  "parent": null,
+  "image": "/categories/women.jpg",
+  "sortOrder": 9
+ },
+ {
+  "name": "Women's Tank Top",
+  "parent": "Women",
+  "image": "/categories/women-tanks.jpg",
+  "sortOrder": 10
+ },
+ {
+  "name": "Sleeping Wear",
+  "parent": "Women",
+  "image": "/categories/women-dresses.jpg",
+  "sortOrder": 11
+ },
+ {
+  "name": "Women's Shorts",
+  "parent": "Women",
+  "image": "/categories/women-shorts.jpg",
+  "sortOrder": 12
+ },
+ {
+  "name": "Women's Denim",
+  "parent": "Women",
+  "image": "/categories/women-jeans-denim.jpg",
+  "sortOrder": 13
+ },
+ {
+  "name": "Women's Tee Shirt",
+  "parent": "Women",
+  "image": "/categories/women-tshirt.jpg",
+  "sortOrder": 14
+ },
+ {
+  "name": "Women's Formal",
+  "parent": "Women",
+  "image": "/categories/women-formal.jpg",
+  "sortOrder": 15
+ },
+ {
+  "name": "Women's Blazer",
+  "parent": "Women",
+  "image": "/categories/women-blazer.jpg",
+  "sortOrder": 16
+ },
+ {
+  "name": "Ladies Tank Top",
+  "parent": "Women",
+  "image": "/categories/women-tank-top.jpg",
+  "sortOrder": 17
+ },
+ {
+  "name": "Kids",
+  "parent": null,
+  "image": "/categories/kids.jpg",
+  "sortOrder": 18
+ },
+ {
+  "name": "Boys",
+  "parent": "Kids",
+  "image": null,
+  "sortOrder": 19
+ },
+ {
+  "name": "Girls",
+  "parent": "Kids",
+  "image": null,
+  "sortOrder": 20
+ },
+ {
+  "name": "Home & LifeStyle Accessories",
+  "parent": null,
+  "image": "/categories/home-lifestyle-acces.jpg",
+  "sortOrder": 21
+ }
+]

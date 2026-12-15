@@ -146,8 +146,8 @@ export default function GroupsPage() {
     <div className="p-4 sm:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#18181B]">Groups</h1>
-          <p className="mt-1 text-sm text-[#71717A]">
+          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#0c2747]">Groups<span className="bn-title">গ্রুপ</span></h1>
+          <p className="mt-1 text-sm text-[#6b7689]">
             {groups.length} group{groups.length === 1 ? "" : "s"} - used to feature products (Best Seller, Combo Offers, etc.)
           </p>
         </div>
@@ -155,8 +155,8 @@ export default function GroupsPage() {
 
       {error && <ErrorBanner message={error} />}
 
-      <div className="mb-6 rounded-xl border border-[#E4E4E7] bg-white p-5">
-        <label className="mb-2 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#71717A]">Add a new group</label>
+      <div className="mb-6 rounded-2xl border border-[#e3e8ef] bg-white p-5">
+        <label className="mb-2 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">Add a new group</label>
         <div className="flex gap-3">
           <input
             value={newName}
@@ -165,23 +165,23 @@ export default function GroupsPage() {
               if (e.key === "Enter") handleCreate();
             }}
             placeholder="e.g. New Arrivals"
-            className="flex-1 rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none focus:border-accent"
+            className="flex-1 rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
           />
           <button
             onClick={handleCreate}
             disabled={creating || !newName.trim()}
-            className="rounded-lg bg-accent px-5 py-2.5 text-xs font-bold uppercase tracking-[.12em] text-[#18181B] hover:bg-accent/85 disabled:opacity-50"
+            className="rounded-lg bg-accent px-5 py-2.5 text-xs font-bold uppercase tracking-[.12em] text-[#0c2747] hover:bg-accent/85 disabled:opacity-50"
           >
             {creating ? "Adding…" : "Add group"}
           </button>
         </div>
-        <p className="mt-2 text-xs text-[#A1A1AA]">
+        <p className="mt-2 text-xs text-[#9aa4b4]">
           Assign products to a group from the Products page. Renaming a group here (e.g. &quot;Winter Combo&quot; to &quot;Summer
           Sale&quot;) updates every product already using it.
         </p>
       </div>
 
-      <div className="rounded-xl border border-[#E4E4E7] bg-white">
+      <div className="rounded-2xl border border-[#e3e8ef] bg-white">
         {loading ? (
           <TableSkeleton rows={4} cols={3} />
         ) : groups.length === 0 ? (
@@ -197,7 +197,7 @@ export default function GroupsPage() {
         ) : (
           <table className="w-full border-collapse text-sm">
             <thead>
-              <tr className="text-left text-[11px] uppercase tracking-[.1em] text-[#71717A]">
+              <tr className="text-left text-[11px] uppercase tracking-[.1em] text-[#6b7689]">
                 <th className="px-5 py-3 font-semibold">Name</th>
                 <th className="px-5 py-3 font-semibold">Products</th>
                 <th className="px-5 py-3 font-semibold"></th>
@@ -205,7 +205,7 @@ export default function GroupsPage() {
             </thead>
             <tbody>
               {groups.map((g) => (
-                <tr key={g.id} className="border-t border-[#E4E4E7] hover:bg-[#F4F4F5]">
+                <tr key={g.id} className="border-t border-[#e3e8ef] hover:bg-[#f1f4f8]">
                   <td className="px-5 py-3">
                     {editingId === g.id ? (
                       <input
@@ -216,13 +216,13 @@ export default function GroupsPage() {
                           if (e.key === "Enter") saveEdit(g.id);
                           if (e.key === "Escape") setEditingId(null);
                         }}
-                        className="w-full max-w-xs rounded-md border border-accent/60 bg-white px-2.5 py-1.5 text-sm text-[#18181B] outline-none"
+                        className="w-full max-w-xs rounded-md border border-accent/60 bg-white px-2.5 py-1.5 text-sm text-[#0c2747] outline-none"
                       />
                     ) : (
-                      <span className="font-medium text-[#18181B]">{g.name}</span>
+                      <span className="font-medium text-[#0c2747]">{g.name}</span>
                     )}
                   </td>
-                  <td className="px-5 py-3 text-[#52525B]">{counts[g.name] ?? 0}</td>
+                  <td className="px-5 py-3 text-[#4e5768]">{counts[g.name] ?? 0}</td>
                   <td className="px-5 py-3">
                     <div className="flex justify-end gap-2">
                       {editingId === g.id ? (
@@ -230,13 +230,13 @@ export default function GroupsPage() {
                           <button
                             onClick={() => saveEdit(g.id)}
                             disabled={savingEdit}
-                            className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold text-[#3F3F46] hover:bg-[#F4F4F5] disabled:opacity-50"
+                            className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold text-[#33405a] hover:bg-[#f1f4f8] disabled:opacity-50"
                           >
                             Save
                           </button>
                           <button
                             onClick={() => setEditingId(null)}
-                            className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold text-[#71717A] hover:bg-[#F4F4F5]"
+                            className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold text-[#6b7689] hover:bg-[#f1f4f8]"
                           >
                             Cancel
                           </button>
@@ -245,7 +245,7 @@ export default function GroupsPage() {
                         <>
                           <button
                             onClick={() => startEdit(g)}
-                            className="rounded-md border-none bg-transparent px-2 py-1 text-xs font-semibold text-[#52525B] hover:bg-[#F4F4F5]"
+                            className="rounded-md border-none bg-transparent px-2 py-1 text-xs font-semibold text-[#4e5768] hover:bg-[#f1f4f8]"
                           >
                             Rename
                           </button>

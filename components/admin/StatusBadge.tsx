@@ -8,7 +8,7 @@ const styles: Record<string, string> = {
 
 export function StatusBadge({ status }: { status: string }) {
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[.1em] ${styles[status] ?? "bg-[#E4E4E7] text-[#52525B]"}`}>
+    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[.1em] ${styles[status] ?? "bg-[#e3e8ef] text-[#4e5768]"}`}>
       {status}
     </span>
   );

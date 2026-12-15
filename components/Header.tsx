@@ -66,19 +66,21 @@ export function Header({
   categories,
   menuFeatureImage,
 }: {
-  categories: { slot: string; name: string }[];
+  categories: { slot: string; name: string; image?: string | null; parent?: string | null }[];
   menuFeatureImage?: string | null;
 }) {
-  const [mega, setMega] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [nav, setNav] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const { count } = useCart();
 
   const navPanel = useAnimatedOpen(nav, 260);
   const pathname = usePathname();
-  const half = Math.ceil(categories.length / 2);
-  const colA = categories.slice(0, half);
-  const colB = categories.slice(half);
+  // Top-level categories become header items; their children fill each dropdown.
+  const groups = categories
+    .filter((c) => !c.parent)
+    .map((g) => ({ ...g, children: categories.filter((c) => c.parent === g.name) }));
+  const shortName = (n: string) => n.replace(/\s*accessories$/i, "").replace("LifeStyle", "Lifestyle");
 
   // Close the drawer when the route changes. The prev-pathname lives in state
   // so this stays a render-time reset (React's documented pattern) rather than
@@ -119,70 +121,88 @@ export function Header({
 
         <Link href="/" prefetch={false} className="flex flex-none items-center">
           <Image
-            src="/styleeland-logo.png"
-            alt="Stylee Land"
-            width={2172}
-            height={724}
-            className="h-16 w-auto"
+            src="/styleeland-badge.png"
+            alt="Stylee Land BD"
+            width={400}
+            height={400}
+            className="h-[54px] w-[54px] drop-shadow-[0_2px_6px_rgba(0,0,0,.35)]"
             priority
           />
         </Link>
 
-        <nav className="vs-desk ml-7 flex items-center gap-6.5">
-          <div
-            onMouseEnter={() => setMega(true)}
-            onMouseLeave={() => setMega(false)}
-            className="relative flex h-17 items-center"
-          >
-            <span className="vs-underline flex cursor-pointer items-center gap-1.5 whitespace-nowrap text-[12.5px] font-semibold uppercase leading-none tracking-[.14em] text-paper">
-              Shop <span className="text-[9px] opacity-50">▼</span>
-            </span>
-            {mega && categories.length > 0 && (
-              <div className="animate-vs-rise absolute left-[-24px] top-full grid w-[640px] grid-cols-[1fr_1fr_200px] gap-6.5 border border-hairline bg-white p-[26px_28px] shadow-menu">
-                <div className="flex flex-col gap-3">
-                  <div className="text-[10.5px] font-bold uppercase tracking-[.2em] text-muted-2">Categories</div>
-                  {colA.map((c) => (
-                    <Link key={c.slot} href={`/shop/${slugify(c.name)}`} prefetch={false} className="text-sm">
-                      {c.name}
-                    </Link>
-                  ))}
-                </div>
-                <div className="flex flex-col gap-3">
-                  <div className="text-[10.5px] font-bold uppercase tracking-[.2em] text-muted-2 min-[901px]:opacity-0">&nbsp;</div>
-                  {colB.map((c) => (
-                    <Link key={c.slot} href={`/shop/${slugify(c.name)}`} prefetch={false} className="text-sm">
-                      {c.name}
-                    </Link>
-                  ))}
-                  <Link href="/combo" prefetch={false} className="text-sm font-semibold text-accent">
-                    Combo Offers
-                  </Link>
-                  <Link
-                    href="/shop"
-                    prefetch={false}
-                    className="mt-2.5 whitespace-nowrap bg-ink p-[12px_14px] text-center text-[10.5px] font-bold uppercase tracking-[.18em] text-paper hover:bg-accent"
-                  >
-                    Shop all
-                  </Link>
-                </div>
-                <Link href="/combo" prefetch={false} className="relative block overflow-hidden bg-ink">
-                  {menuFeatureImage ? (
-                    <Image src={menuFeatureImage} alt="" fill className="object-cover" />
-                  ) : (
-                    <ImagePlaceholder label="Menu feature image" />
-                  )}
-                  <span className="pointer-events-none absolute bottom-3.5 left-3.5 font-display text-[15px] font-extrabold uppercase tracking-[.12em] text-paper">
-                    Winter &apos;26
-                  </span>
-                </Link>
-              </div>
-            )}
-          </div>
-          <Link href="/combo" prefetch={false} className="vs-underline flex h-17 items-center whitespace-nowrap text-[12.5px] font-semibold uppercase leading-none tracking-[.14em] text-paper">
-            Combo
+        <nav className="vs-desk ml-6 flex items-center gap-1" onMouseLeave={() => setOpenGroup(null)}>
+          <Link href="/shop" prefetch={false} className="flex h-16 items-center px-3 text-[14px] font-medium text-paper">
+            <span className="vs-underline">Shop all</span>
           </Link>
-          <Link href="/track-order" prefetch={false} className="vs-underline flex h-17 items-center whitespace-nowrap text-[12.5px] font-semibold uppercase leading-none tracking-[.14em] text-paper">
-            Track Order
+          {groups.map((g) => (
+            <div key={g.slot} className="relative flex h-16 items-center" onMouseEnter={() => setOpenGroup(g.slot)}>
+              <Link
+                href={`/shop/${slugify(g.name)}`}
+                prefetch={false}
+                aria-expanded={openGroup === g.slot}
+                onFocus={() => setOpenGroup(g.slot)}
+                className="flex items-center gap-1.5 whitespace-nowrap px-3 text-[14px] font-medium leading-none text-paper"
+              >
+                <span className="vs-underline">{shortName(g.name)}</span>
+                {g.children.length > 0 && (
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className={`opacity-60 transition-transform duration-200 ${openGroup === g.slot ? "rotate-180" : ""}`} aria-hidden>
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                )}
+              </Link>
+              {openGroup === g.slot && g.children.length > 0 && (
+                <div className="animate-vs-rise absolute left-0 top-full pt-2">
+                  <div className="grid w-[560px] grid-cols-[1fr_190px] gap-6 rounded-[22px] bg-white p-6 shadow-menu ring-1 ring-hairline">
+                    <div>
+                      <div className="eyebrow mb-3">{shortName(g.name)}</div>
+                      <div className="grid grid-cols-2 gap-x-4 gap-y-1">
+                        {g.children.map((c) => (
+                          <Link
+                            key={c.slot}
+                            href={`/shop/${slugify(c.name)}`}
+                            prefetch={false}
+                            onClick={() => setOpenGroup(null)}
+                            className="group/item flex items-center gap-2.5 rounded-xl p-1.5 text-[14px] text-ink transition-colors hover:bg-paper"
+                          >
+                            <span className="relative h-9 w-9 flex-none overflow-hidden rounded-full bg-placeholder">
+                              {c.image && <Image src={c.image} alt="" fill sizes="36px" className="object-cover" />}
+                            </span>
+                            <span className="group-hover/item:text-accent">{c.name.replace(/^Women's\s+/, "")}</span>
+                          </Link>
+                        ))}
+                      </div>
+                      <Link
+                        href={`/shop/${slugify(g.name)}`}
+                        prefetch={false}
+                        onClick={() => setOpenGroup(null)}
+                        className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent"
+                      >
+                        Shop all {shortName(g.name)} →
+                      </Link>
+                    </div>
+                    <Link
+                      href={`/shop/${slugify(g.name)}`}
+                      prefetch={false}
+                      onClick={() => setOpenGroup(null)}
+                      className="relative block min-h-[220px] overflow-hidden rounded-2xl bg-ink"
+                    >
+                      {(g.image || menuFeatureImage) ? (
+                        <Image src={(g.image || menuFeatureImage)!} alt="" fill sizes="190px" className="object-cover" />
+                      ) : (
+                        <ImagePlaceholder label={g.name} />
+                      )}
+                      <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
+                      <span className="pointer-events-none absolute bottom-3.5 left-3.5 font-display text-[20px] text-paper">
+                        {shortName(g.name)}
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+          <Link href="/combo" prefetch={false} className="flex h-16 items-center px-3 text-[14px] font-medium text-paper">
+            <span className="vs-underline">Combo</span>
           </Link>
         </nav>
 
@@ -190,9 +210,9 @@ export function Header({
           type="button"
           onClick={() => setSearchOpen(true)}
           aria-label="Search"
-          className="vs-desk ml-auto flex h-9 w-[275px] items-center gap-2.5 rounded-full border border-white/15 bg-ink-soft px-4 text-left hover:border-white/40"
+          className="vs-desk ml-auto flex h-9 w-[220px] min-[1300px]:w-[275px] items-center gap-2.5 rounded-full border border-white/15 bg-ink-soft px-4 text-left hover:border-white/40"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f7f5fa" strokeWidth="1.7" className="flex-none opacity-70">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4f6f9" strokeWidth="1.7" className="flex-none opacity-70">
             <circle cx="11" cy="11" r="7" />
             <path d="M16.5 16.5 21 21" />
           </svg>
@@ -201,12 +221,12 @@ export function Header({
 
         <div className="ml-auto flex flex-none items-center gap-4.5 min-[901px]:ml-3.5">
           <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className="vs-mob border-none bg-none p-0">
-            <svg className="cursor-pointer" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f7f5fa" strokeWidth="1.7">
+            <svg className="cursor-pointer" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f4f6f9" strokeWidth="1.7">
               <circle cx="11" cy="11" r="7" />
               <path d="M16.5 16.5 21 21" />
             </svg>
           </button>
-          <svg className="vs-desk cursor-pointer" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f7f5fa" strokeWidth="1.7">
+          <svg className="vs-desk cursor-pointer" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f4f6f9" strokeWidth="1.7">
             <circle cx="12" cy="8" r="4" />
             <path d="M4.5 20c1.6-3.6 4.2-5.4 7.5-5.4s5.9 1.8 7.5 5.4" />
           </svg>
@@ -218,7 +238,7 @@ export function Header({
             >
               {count}
             </span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f7f5fa" strokeWidth="1.7" className="block">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4f6f9" strokeWidth="1.7" className="block">
               <path d="M4 7h16l-1.4 13H5.4L4 7Z" />
               <path d="M9 7V5.5a3 3 0 0 1 6 0V7" />
             </svg>
@@ -244,7 +264,7 @@ export function Header({
           >
             {/* Header row */}
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-              <Image src="/styleeland-logo.png" alt="Stylee Land" width={2172} height={724} className="h-11 w-auto" />
+              <Image src="/styleeland-badge.png" alt="Stylee Land BD" width={400} height={400} className="h-14 w-14" />
               <button
                 onClick={() => setNav(false)}
                 aria-label="Close menu"
@@ -265,7 +285,7 @@ export function Header({
                 }}
                 className="vs-pressable flex w-full items-center gap-2.5 rounded-full border border-white/15 bg-ink px-4 py-2.5 text-left"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f7f5fa" strokeWidth="1.7" className="flex-none opacity-70">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4f6f9" strokeWidth="1.7" className="flex-none opacity-70">
                   <circle cx="11" cy="11" r="7" />
                   <path d="M16.5 16.5 21 21" />
                 </svg>
@@ -279,35 +299,30 @@ export function Header({
                 Shop by category
               </div>
               <nav>
-                {categories.map((c, i) => (
-                  <Link
-                    key={c.slot}
-                    href={`/shop/${slugify(c.name)}`}
-                    prefetch={false}
-                    style={{ "--drawer-i": i } as React.CSSProperties}
-                    className="vs-drawer-row group flex items-center justify-between border-b border-white/8 px-5 py-3.5 text-[15px] font-semibold text-paper transition-colors active:bg-white/5"
-                  >
-                    <span className="flex items-baseline gap-2.5">
-                      <span className="font-display text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</span>
-                      {c.name}
-                    </span>
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      className="flex-none text-paper/35 transition-transform group-active:translate-x-0.5"
-                    >
-                      <path d="M9 6l6 6-6 6" />
-                    </svg>
-                  </Link>
+                {groups.map((g, gi) => (
+                  <details key={g.slot} className="vs-drawer-row group/d border-b border-white/8" style={{ "--drawer-i": gi } as React.CSSProperties}>
+                    <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-[15px] font-semibold text-paper active:bg-white/5 [&::-webkit-details-marker]:hidden">
+                      {shortName(g.name)}
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-none text-paper/45 transition-transform group-open/d:rotate-90">
+                        <path d="M9 6l6 6-6 6" />
+                      </svg>
+                    </summary>
+                    <div className="flex flex-col pb-2">
+                      <Link href={`/shop/${slugify(g.name)}`} prefetch={false} className="px-8 py-2.5 text-[14px] font-semibold text-accent-tint">
+                        All {shortName(g.name)}
+                      </Link>
+                      {g.children.map((c) => (
+                        <Link key={c.slot} href={`/shop/${slugify(c.name)}`} prefetch={false} className="px-8 py-2.5 text-[14px] text-paper/80 active:bg-white/5">
+                          {c.name.replace(/^Women's\s+/, "")}
+                        </Link>
+                      ))}
+                    </div>
+                  </details>
                 ))}
                 <Link
                   href="/combo"
                   prefetch={false}
-                  style={{ "--drawer-i": categories.length } as React.CSSProperties}
+                  style={{ "--drawer-i": groups.length } as React.CSSProperties}
                   className="vs-drawer-row flex items-center justify-between border-b border-white/8 px-5 py-3.5 text-[15px] font-semibold text-accent active:bg-white/5"
                 >
                   Combo Offers

@@ -46,15 +46,17 @@ const items = [
 
 export function TrustRow() {
   return (
-    <section data-reveal className="border-b border-hairline bg-paper">
-      <div className="mx-auto grid max-w-[1600px] gap-8 p-[44px_20px]" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))" }}>
+    <section data-reveal className="mx-auto max-w-[1600px] px-5 py-16">
+      <div className="grid gap-px overflow-hidden rounded-[24px] bg-hairline ring-1 ring-hairline sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
-          <div key={item.title} className="flex items-start gap-3.5">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff0000" strokeWidth="1.6" className="flex-none">
-              {item.icon}
-            </svg>
+          <div key={item.title} className="flex flex-col gap-4 bg-paper p-7">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/10">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d63c9" strokeWidth="1.6" strokeLinejoin="round">
+                {item.icon}
+              </svg>
+            </span>
             <div>
-              <div className="mb-1.5 text-[12.5px] font-bold uppercase tracking-[.16em]">{item.title}</div>
+              <div className="mb-1.5 font-display text-[21px] leading-tight text-ink">{item.title}</div>
               <p className="m-0 text-[13.5px] leading-relaxed text-muted">{item.text}</p>
             </div>
           </div>

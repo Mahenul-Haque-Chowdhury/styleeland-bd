@@ -65,11 +65,11 @@ export function Footer() {
       >
         <div className="flex flex-col items-start gap-3.5">
           <Image
-            src="/styleeland-logo.png"
-            alt="Stylee Land"
-            width={2172}
-            height={724}
-            className="-ml-3 h-16 w-auto"
+            src="/styleeland-badge.png"
+            alt="Stylee Land BD"
+            width={400}
+            height={400}
+            className="h-24 w-24"
           />
           <p className="m-0 max-w-62.5 text-[13.5px] leading-relaxed">
             Menswear built for Bangladeshi weather and Bangladeshi budgets. Made to last past the season.

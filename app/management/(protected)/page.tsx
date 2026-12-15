@@ -88,21 +88,39 @@ export default async function AdminDashboard() {
   }));
 
   return (
-    <div className="p-4 sm:p-8">
-      <div className="mb-8 flex items-center justify-between">
-        <div>
-          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#18181B]">Dashboard</h1>
-          <p className="mt-1 text-sm text-[#71717A]">Overview of orders and customers</p>
+    <div className="p-4 sm:p-8 sm:pt-6">
+      <div className="relative mb-6 overflow-hidden rounded-[24px] bg-[#0c2747] p-6 text-white sm:p-8">
+        <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-[#1d63c9]/40 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-28 right-40 h-60 w-60 rounded-full bg-[#7fb0f5]/20 blur-3xl" />
+        <div className="relative flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-[.2em] text-[#8fa3c2]">Dashboard</div>
+            <h1 className="m-0 mt-2 font-display text-[34px] leading-tight text-white sm:text-[40px]">Welcome back<span className="bn-title !text-[#8fa3c2]">স্বাগতম</span></h1>
+            <p className="m-0 mt-1.5 text-[14px] text-[#b4c1d6]">Here&apos;s how Stylee Land is doing this week · এই সপ্তাহের হিসাব</p>
+          </div>
+          <div className="flex gap-3">
+            <div className="rounded-2xl bg-white/8 px-5 py-3.5 ring-1 ring-white/10">
+              <div className="text-[11px] text-[#8fa3c2]">Orders, 7 days · <span className="bn">৭ দিনের অর্ডার</span></div>
+              <div className="mt-1 text-[22px] font-bold tabular-nums">{ordersThisWeek}</div>
+            </div>
+            <div className="rounded-2xl bg-white/8 px-5 py-3.5 ring-1 ring-white/10">
+              <div className="text-[11px] text-[#8fa3c2]">Revenue, 7 days · <span className="bn">৭ দিনের বিক্রি</span></div>
+              <div className="mt-1 text-[22px] font-bold tabular-nums">{formatTk(revenueThisWeek)}</div>
+            </div>
+            <a href="/management/orders" className="hidden items-center gap-2 self-center rounded-full bg-white px-5 py-3 text-[13px] font-semibold text-[#0c2747] no-underline transition-colors hover:bg-[#dbe7fa] sm:flex">
+              View orders · অর্ডার দেখুন →
+            </a>
+          </div>
         </div>
       </div>
 
       {error && (
-        <div className="mb-6 rounded-xl border border-amber-400/25 bg-amber-50 p-4 text-sm text-amber-700">{error}</div>
+        <div className="mb-6 rounded-2xl border border-amber-400/25 bg-amber-50 p-4 text-sm text-amber-700">{error}</div>
       )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          label="Total orders"
+          label="Total orders · মোট অর্ডার"
           value={String(summary.totalOrders)}
           delta={ordersThisWeek > 0 ? `+${ordersThisWeek} this week` : undefined}
           icon={
@@ -113,7 +131,7 @@ export default async function AdminDashboard() {
           }
         />
         <StatCard
-          label="Revenue"
+          label="Revenue · মোট বিক্রি"
           tone="green"
           value={formatTk(revenue)}
           delta={revenueThisWeek > 0 ? `+${formatTk(revenueThisWeek)} this week` : undefined}
@@ -124,7 +142,7 @@ export default async function AdminDashboard() {
           }
         />
         <StatCard
-          label="Pending orders"
+          label="Pending orders · পেন্ডিং অর্ডার"
           tone="amber"
           value={String(pending)}
           icon={
@@ -135,7 +153,7 @@ export default async function AdminDashboard() {
           }
         />
         <StatCard
-          label="Customers"
+          label="Customers · কাস্টমার"
           tone="violet"
           value={String(uniqueCustomers)}
           icon={
@@ -148,12 +166,12 @@ export default async function AdminDashboard() {
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
-          <h2 className="m-0 mb-4 text-sm font-bold uppercase tracking-[.14em] text-[#18181B]">Orders - last {DAYS_TO_SHOW} days</h2>
+        <div className="rounded-2xl border border-[#e3e8ef] bg-white p-5">
+          <h2 className="m-0 mb-4 font-display text-[19px] text-[#0c2747]">Orders, last {DAYS_TO_SHOW} days<span className="bn-sub">গত ১৪ দিনের অর্ডার</span></h2>
           <BarChart data={chartData.map((d) => ({ label: d.label, value: d.orders }))} />
         </div>
-        <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
-          <h2 className="m-0 mb-4 text-sm font-bold uppercase tracking-[.14em] text-[#18181B]">Revenue - last {DAYS_TO_SHOW} days</h2>
+        <div className="rounded-2xl border border-[#e3e8ef] bg-white p-5">
+          <h2 className="m-0 mb-4 font-display text-[19px] text-[#0c2747]">Revenue, last {DAYS_TO_SHOW} days<span className="bn-sub">গত ১৪ দিনের বিক্রি</span></h2>
           <BarChart
             color="var(--admin-revenue)"
             data={chartData.map((d) => ({ label: d.label, value: d.revenue }))}
@@ -163,14 +181,14 @@ export default async function AdminDashboard() {
         </div>
       </div>
 
-      <div className="mt-8 rounded-xl border border-[#E4E4E7] bg-white">
-        <div className="flex items-center justify-between border-b border-[#E4E4E7] p-5">
-          <h2 className="m-0 text-sm font-bold uppercase tracking-[.14em] text-[#18181B]">Recent orders</h2>
-          <a href="/management/orders" className="text-xs font-semibold text-accent hover:underline">View all</a>
+      <div className="mt-8 rounded-2xl border border-[#e3e8ef] bg-white">
+        <div className="flex items-center justify-between border-b border-[#e3e8ef] p-5">
+          <h2 className="m-0 font-display text-[19px] text-[#0c2747]">Recent orders<span className="bn-sub">সাম্প্রতিক অর্ডার</span></h2>
+          <a href="/management/orders" className="text-xs font-semibold text-accent hover:underline">View all · সব দেখুন</a>
         </div>
         {recent.length === 0 ? (
           <EmptyState
-            title="No orders yet"
+            title="No orders yet · এখনো কোনো অর্ডার নেই"
             description="Orders placed on the storefront will show up here."
             icon={
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -183,7 +201,7 @@ export default async function AdminDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-sm">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-[.1em] text-[#71717A]">
+                <tr className="text-left text-[11px] uppercase tracking-[.1em] text-[#6b7689]">
                   <th className="px-5 py-3 font-semibold">Ref</th>
                   <th className="px-5 py-3 font-semibold">Customer</th>
                   <th className="px-5 py-3 font-semibold">Product</th>
@@ -193,11 +211,11 @@ export default async function AdminDashboard() {
               </thead>
               <tbody>
                 {recent.map((o) => (
-                  <tr key={o.id} className="border-t border-[#E4E4E7]">
+                  <tr key={o.id} className="border-t border-[#e3e8ef]">
                     <td className="px-5 py-3.5 font-semibold text-accent">{o.ref}</td>
-                    <td className="px-5 py-3.5 text-[#3F3F46]">{o.name}</td>
-                    <td className="px-5 py-3.5 text-[#52525B]">{o.productName}</td>
-                    <td className="px-5 py-3.5 font-semibold text-[#18181B]">{o.total}</td>
+                    <td className="px-5 py-3.5 text-[#33405a]">{o.name}</td>
+                    <td className="px-5 py-3.5 text-[#4e5768]">{o.productName}</td>
+                    <td className="px-5 py-3.5 font-semibold text-[#0c2747]">{o.total}</td>
                     <td className="px-5 py-3.5"><StatusBadge status={o.status} /></td>
                   </tr>
                 ))}

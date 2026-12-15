@@ -1,29 +1,31 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Big_Shoulders, Archivo } from "next/font/google";
+import { Fraunces, Manrope, Hind_Siliguri } from "next/font/google";
 import { ScrollRevealInit } from "@/components/ScrollRevealInit";
 import { RouteProgress } from "@/components/RouteProgress";
 import { Analytics } from "@/components/Analytics";
 import { MetaPixel } from "@/components/MetaPixel";
 import "./globals.css";
 
-// `adjustFontFallback: false` is intentional: Next's precalculated metrics
-// table still keys this family as "Big Shoulders Display" (its old Google Fonts
-// name), so the auto fallback-metric lookup misses and logs a harmless
-// "Failed to find font override values for font `Big Shoulders`" build warning.
-// Opting out of the adjustment silences the behavior; the warning itself is
-// emitted before the flag is checked and can't be suppressed from here.
-const bigShoulders = Big_Shoulders({
+// Display: Fraunces, a soft high-contrast serif (optical-size axis on).
+// Body: Manrope, a clean geometric sans.
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["600", "800"],
-  variable: "--font-big-shoulders",
-  adjustFontFallback: false,
+  axes: ["opsz", "SOFT"],
+  variable: "--font-fraunces",
 });
 
-const archivo = Archivo({
+const manrope = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-archivo",
+  variable: "--font-manrope",
+});
+
+// Bangla: Hind Siliguri, used for the bilingual admin labels.
+const hindSiliguri = Hind_Siliguri({
+  subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-bangla",
 });
 
 const siteUrl = "https://styleeland.com";
@@ -66,8 +68,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${bigShoulders.variable} ${archivo.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${fraunces.variable} ${manrope.variable} ${hindSiliguri.variable}`}>
+      <body suppressHydrationWarning>
         <Suspense fallback={null}>
           <RouteProgress />
           <Analytics gaId={process.env.GA_MEASUREMENT_ID} />

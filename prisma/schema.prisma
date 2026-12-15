@@ -20,6 +20,7 @@ model Category {
   id           String   @id @default(cuid())
   name         String   @unique
   image        String?
+  parent       String?  // name of the parent category (null = top level)
   sortOrder    Int      @default(0)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
@@ -110,10 +111,17 @@ model Order {
   note          String?
   status       OrderStatus @default(PENDING)
   internalNote String?
+  // Steadfast courier
+  courierConsignmentId String?
+  courierTrackingCode  String?
+  courierStatus        String?
+  courierSentAt        DateTime?
+  courierCheckedAt     DateTime?
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
 
   @@index([phone])
+  @@index([courierSentAt])
   @@index([createdAt, id])
 }
 

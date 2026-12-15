@@ -12,13 +12,15 @@ export function StatCard({
   tone?: "blue" | "green" | "amber" | "violet";
 }) {
   return (
-    <div data-admin-tone={tone} className="admin-stat-card rounded-xl border border-[#E4E4E7] bg-white p-5">
-      <div className="flex items-center justify-between">
-        <span className="text-[11px] font-semibold uppercase tracking-[.14em] text-[#71717A]">{label}</span>
-        <div className="admin-stat-icon flex h-9 w-9 items-center justify-center rounded-lg">{icon}</div>
+    <div data-admin-tone={tone} className="admin-stat-card rounded-2xl border border-[#e3e8ef] p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="admin-stat-icon flex h-10 w-10 items-center justify-center rounded-xl">{icon}</div>
+        {delta && (
+          <span className="rounded-full bg-[#e7f6f1] px-2.5 py-1 text-[11px] font-semibold text-[#0f7d61]">{delta}</span>
+        )}
       </div>
-      <div className="admin-stat-value mt-3 font-display text-[28px] font-extrabold tabular-nums">{value}</div>
-      {delta && <div className="mt-1 text-xs font-medium text-emerald-700">{delta}</div>}
+      <div className="admin-stat-value mt-5 text-[28px] font-bold leading-none tracking-[-0.01em] tabular-nums">{value}</div>
+      <div className="mt-1.5 text-[13px] text-[#6b7689]">{label}</div>
     </div>
   );
 }

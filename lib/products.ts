@@ -72,12 +72,17 @@ export const getAllProducts = unstable_cache(
 );
 
 export const getCategories = unstable_cache(
-  async (): Promise<{ slot: string; name: string; image: string | null }[]> => {
+  async (): Promise<{ slot: string; name: string; image: string | null; parent: string | null }[]> => {
     const categories = await safe(
       () => prisma.category.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] }),
       []
     );
-    return categories.map((c) => ({ slot: `cat-${slugify(c.name)}`, name: c.name, image: c.image }));
+    return categories.map((c) => ({
+      slot: `cat-${slugify(c.name)}`,
+      name: c.name,
+      image: c.image,
+      parent: c.parent ?? null,
+    }));
   },
   ["get-categories"],
   { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }

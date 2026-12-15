@@ -148,7 +148,7 @@ export function LandingGallery({ images, alt }: { images: string[]; alt: string 
             <span
               key={i}
               className="h-1.5 w-1.5 rounded-full transition-colors duration-200"
-              style={{ background: i === index ? "#2e1a47" : "rgba(46,26,71,.28)" }}
+              style={{ background: i === index ? "#0c2747" : "rgba(12,39,71,.28)" }}
             />
           ))}
         </div>
@@ -165,7 +165,7 @@ export function LandingGallery({ images, alt }: { images: string[]; alt: string 
             aria-label={`${i + 1} নম্বর ছবি দেখুন`}
             aria-current={i === index}
             className="relative aspect-square w-14 flex-none overflow-hidden border bg-placeholder transition-colors"
-            style={{ borderColor: i === index ? "#2e1a47" : "#DDD9D1" }}
+            style={{ borderColor: i === index ? "#0c2747" : "#d2d9e3" }}
           >
             <ProductImage src={src} alt={`${alt} thumbnail ${i + 1}`} label="" />
           </button>

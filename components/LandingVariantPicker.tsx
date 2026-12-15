@@ -81,8 +81,8 @@ export function LandingVariantPicker({
               aria-pressed={active}
               className="flex items-center gap-3 border p-2.5 text-left transition-colors"
               style={{
-                borderColor: active ? "#ff0000" : "#DDD9D1",
-                background: active ? "#FCF3F2" : "#fff",
+                borderColor: active ? "#1d63c9" : "#d2d9e3",
+                background: active ? "#eaf1fb" : "#fff",
               }}
             >
               <div className="relative h-14 w-14 flex-none overflow-hidden border border-hairline bg-placeholder">
@@ -99,8 +99,8 @@ export function LandingVariantPicker({
               <span
                 className="flex h-5 w-5 flex-none items-center justify-center rounded-full border"
                 style={{
-                  borderColor: active ? "#ff0000" : "#DDD9D1",
-                  background: active ? "#ff0000" : "#fff",
+                  borderColor: active ? "#1d63c9" : "#d2d9e3",
+                  background: active ? "#1d63c9" : "#fff",
                 }}
               >
                 {active && (

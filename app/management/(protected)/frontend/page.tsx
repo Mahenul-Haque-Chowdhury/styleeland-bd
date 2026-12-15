@@ -176,21 +176,21 @@ export default function FrontendPage() {
   return (
     <div className="p-4 sm:p-8">
       <div className="mb-6">
-        <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#18181B]">Frontend</h1>
-        <p className="mt-1 text-sm text-[#71717A]">Edit the home page hero banner, its text, and the shop menu feature image</p>
+        <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#0c2747]">Frontend<span className="bn-title">ওয়েবসাইট সেটিং</span></h1>
+        <p className="mt-1 text-sm text-[#6b7689]">Edit the home page hero banner, its text, and the shop menu feature image</p>
       </div>
 
       {error && <ErrorBanner message={error} />}
 
       <div className="mb-8">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="m-0 text-sm font-bold uppercase tracking-[.14em] text-[#18181B]">
+          <h2 className="m-0 text-sm font-bold uppercase tracking-[.14em] text-[#0c2747]">
             Home hero banner ({slides.length}/3)
           </h2>
           <button
             onClick={addSlide}
             disabled={slides.length >= 3}
-            className="rounded-lg border border-[#D4D4D8] px-3.5 py-2 text-xs font-bold uppercase tracking-[.1em] text-[#3F3F46] hover:bg-[#F4F4F5] disabled:opacity-40"
+            className="rounded-lg border border-[#D4D4D8] px-3.5 py-2 text-xs font-bold uppercase tracking-[.1em] text-[#33405a] hover:bg-[#f1f4f8] disabled:opacity-40"
           >
             + Add slide
           </button>
@@ -208,7 +208,7 @@ export default function FrontendPage() {
             />
           ))}
           {slides.length === 0 && (
-            <div className="rounded-xl border border-[#E4E4E7] bg-white p-8 text-center text-sm text-[#71717A]">
+            <div className="rounded-2xl border border-[#e3e8ef] bg-white p-8 text-center text-sm text-[#6b7689]">
               No hero slides yet. Add up to 3 to show a rotating banner on the home page.
             </div>
           )}
@@ -216,13 +216,13 @@ export default function FrontendPage() {
       </div>
 
       <div>
-        <h2 className="mb-4 text-sm font-bold uppercase tracking-[.14em] text-[#18181B]">Shop menu feature image</h2>
-        <div className="max-w-xs rounded-xl border border-[#E4E4E7] bg-white p-5">
-          <div className="relative mb-3 aspect-[3/2] overflow-hidden rounded-lg bg-[#F4F4F5]">
+        <h2 className="mb-4 text-sm font-bold uppercase tracking-[.14em] text-[#0c2747]">Shop menu feature image</h2>
+        <div className="max-w-xs rounded-2xl border border-[#e3e8ef] bg-white p-5">
+          <div className="relative mb-3 aspect-[3/2] overflow-hidden rounded-lg bg-[#f1f4f8]">
             {menuFeatureImage ? (
               <Image src={menuFeatureImage} alt="" fill className="object-cover" />
             ) : (
-              <div className="flex h-full items-center justify-center text-xs uppercase tracking-[.1em] text-[#A1A1AA]">
+              <div className="flex h-full items-center justify-center text-xs uppercase tracking-[.1em] text-[#9aa4b4]">
                 No image
               </div>
             )}
@@ -241,20 +241,20 @@ export default function FrontendPage() {
           <button
             onClick={() => menuFileRef.current?.click()}
             disabled={uploadingMenuImage || savingSettings}
-            className="w-full rounded-lg border border-[#D4D4D8] bg-[#F4F4F5] px-3.5 py-2.5 text-xs font-bold uppercase tracking-[.1em] text-[#3F3F46] hover:border-accent disabled:opacity-50"
+            className="w-full rounded-lg border border-[#D4D4D8] bg-[#f1f4f8] px-3.5 py-2.5 text-xs font-bold uppercase tracking-[.1em] text-[#33405a] hover:border-accent disabled:opacity-50"
           >
             {uploadingMenuImage ? "Uploading…" : "Replace image"}
           </button>
-          <p className="mt-2 text-[11px] text-[#A1A1AA]">
+          <p className="mt-2 text-[11px] text-[#9aa4b4]">
             Shown in the &quot;Shop&quot; dropdown menu in the site header, next to the category list.
           </p>
         </div>
       </div>
 
       <div className="mt-8">
-        <h2 className="mb-4 text-sm font-bold uppercase tracking-[.14em] text-[#18181B]">WhatsApp ordering</h2>
-        <div className="max-w-md rounded-xl border border-[#E4E4E7] bg-white p-5">
-          <label className="text-[10.5px] font-bold uppercase tracking-[.14em] text-[#71717A]">
+        <h2 className="mb-4 text-sm font-bold uppercase tracking-[.14em] text-[#0c2747]">WhatsApp ordering</h2>
+        <div className="max-w-md rounded-2xl border border-[#e3e8ef] bg-white p-5">
+          <label className="text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
             WhatsApp Business number
           </label>
           <input
@@ -263,9 +263,9 @@ export default function FrontendPage() {
             onBlur={() => saveSettings({ whatsappNumber: whatsappNumber.trim() })}
             placeholder="01577184053"
             inputMode="numeric"
-            className="mt-1.5 w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none focus:border-accent"
+            className="mt-1.5 w-full rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
           />
-          <p className="mt-2 text-[11px] text-[#A1A1AA]">
+          <p className="mt-2 text-[11px] text-[#9aa4b4]">
             Used by the floating WhatsApp button and the &quot;WhatsApp-এ অর্ডার করুন&quot; button on every product
             page. Local format (01…) is fine, the country code is added automatically.
           </p>
@@ -305,9 +305,9 @@ function HeroSlideEditor({
   const [dragActive, setDragActive] = useState(false);
 
   return (
-    <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
+    <div className="rounded-2xl border border-[#e3e8ef] bg-white p-5">
       <div className="mb-4 flex items-center justify-between">
-        <span className="text-sm font-bold text-[#18181B]">Slide {index + 1}</span>
+        <span className="text-sm font-bold text-[#0c2747]">Slide {index + 1}</span>
         <button
           onClick={onDelete}
           className="rounded-md border-none bg-transparent px-2 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50"
@@ -330,14 +330,14 @@ function HeroSlideEditor({
               const file = e.dataTransfer.files?.[0];
               if (file) onUploadImage(file);
             }}
-            className={`relative mb-3 aspect-[16/7] overflow-hidden rounded-lg border-2 border-dashed bg-[#F4F4F5] transition-colors ${
-              dragActive ? "border-accent" : "border-[#E4E4E7]"
+            className={`relative mb-3 aspect-[16/7] overflow-hidden rounded-lg border-2 border-dashed bg-[#f1f4f8] transition-colors ${
+              dragActive ? "border-accent" : "border-[#e3e8ef]"
             }`}
           >
             {slide.image ? (
               <Image src={slide.image} alt="" fill className="object-cover" />
             ) : (
-              <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center text-xs uppercase tracking-[.1em] text-[#A1A1AA]">
+              <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center text-xs uppercase tracking-[.1em] text-[#9aa4b4]">
                 Drag image here
               </div>
             )}
@@ -355,11 +355,11 @@ function HeroSlideEditor({
           />
           <button
             onClick={() => fileRef.current?.click()}
-            className="w-full rounded-lg border border-[#D4D4D8] bg-[#F4F4F5] px-3.5 py-2.5 text-xs font-bold uppercase tracking-[.1em] text-[#3F3F46] hover:border-accent"
+            className="w-full rounded-lg border border-[#D4D4D8] bg-[#f1f4f8] px-3.5 py-2.5 text-xs font-bold uppercase tracking-[.1em] text-[#33405a] hover:border-accent"
           >
             {slide.image ? "Replace image" : "Upload image"}
           </button>
-          <p className="mt-2 text-[11px] text-[#A1A1AA]">Recommended 1920x840</p>
+          <p className="mt-2 text-[11px] text-[#9aa4b4]">Recommended 1920x840</p>
         </div>
 
         <div className="flex flex-col gap-3">
@@ -414,7 +414,7 @@ function DebouncedInput({
         if (local !== value) onCommit(local);
       }}
       placeholder={placeholder}
-      className="w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none focus:border-accent"
+      className="w-full rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
     />
   );
 }
@@ -440,7 +440,7 @@ function DebouncedTextarea({
       }}
       placeholder={placeholder}
       rows={rows}
-      className="w-full resize-none rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none focus:border-accent"
+      className="w-full resize-none rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
     />
   );
 }
@@ -448,7 +448,7 @@ function DebouncedTextarea({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-[10.5px] font-bold uppercase tracking-[.14em] text-[#71717A]">{label}</label>
+      <label className="text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">{label}</label>
       {children}
     </div>
   );

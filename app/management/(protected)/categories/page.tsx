@@ -184,8 +184,8 @@ export default function CategoriesPage() {
     <div className="p-4 sm:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#18181B]">Categories</h1>
-          <p className="mt-1 text-sm text-[#71717A]">
+          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#0c2747]">Categories<span className="bn-title">ক্যাটাগরি</span></h1>
+          <p className="mt-1 text-sm text-[#6b7689]">
             {categories.length} categor{categories.length === 1 ? "y" : "ies"} - shown in the storefront navbar
           </p>
         </div>
@@ -193,8 +193,8 @@ export default function CategoriesPage() {
 
       {error && <ErrorBanner message={error} />}
 
-      <div className="mb-6 rounded-xl border border-[#E4E4E7] bg-white p-5">
-        <label className="mb-2 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#71717A]">Add a new category</label>
+      <div className="mb-6 rounded-2xl border border-[#e3e8ef] bg-white p-5">
+        <label className="mb-2 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">Add a new category</label>
         <div className="flex gap-3">
           <input
             value={newName}
@@ -203,23 +203,23 @@ export default function CategoriesPage() {
               if (e.key === "Enter") handleCreate();
             }}
             placeholder="e.g. Hoodies"
-            className="flex-1 rounded-lg border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-sm text-[#18181B] outline-none focus:border-accent"
+            className="flex-1 rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
           />
           <button
             onClick={handleCreate}
             disabled={creating || !newName.trim()}
-            className="rounded-lg bg-accent px-5 py-2.5 text-xs font-bold uppercase tracking-[.12em] text-[#18181B] hover:bg-accent/85 disabled:opacity-50"
+            className="rounded-lg bg-accent px-5 py-2.5 text-xs font-bold uppercase tracking-[.12em] text-[#0c2747] hover:bg-accent/85 disabled:opacity-50"
           >
             {creating ? "Adding…" : "Add category"}
           </button>
         </div>
-        <p className="mt-2 text-xs text-[#A1A1AA]">
+        <p className="mt-2 text-xs text-[#9aa4b4]">
           A category appears in the storefront navbar as soon as it&apos;s added here - it doesn&apos;t need a product yet.
           Add an image below to have it show under the home page hero banner.
         </p>
       </div>
 
-      <div className="rounded-xl border border-[#E4E4E7] bg-white">
+      <div className="rounded-2xl border border-[#e3e8ef] bg-white">
         {loading ? (
           <TableSkeleton rows={5} cols={4} />
         ) : categories.length === 0 ? (
@@ -235,7 +235,7 @@ export default function CategoriesPage() {
         ) : (
           <table className="w-full border-collapse text-sm">
             <thead>
-              <tr className="text-left text-[11px] uppercase tracking-[.1em] text-[#71717A]">
+              <tr className="text-left text-[11px] uppercase tracking-[.1em] text-[#6b7689]">
                 <th className="w-16 px-5 py-3 font-semibold">Image</th>
                 <th className="px-5 py-3 font-semibold">Name</th>
                 <th className="px-5 py-3 font-semibold">Products</th>
@@ -244,18 +244,18 @@ export default function CategoriesPage() {
             </thead>
             <tbody>
               {categories.map((c) => (
-                <tr key={c.id} className="border-t border-[#E4E4E7] hover:bg-[#F4F4F5]">
+                <tr key={c.id} className="border-t border-[#e3e8ef] hover:bg-[#f1f4f8]">
                   <td className="px-5 py-3">
                     <button
                       onClick={() => fileInputRefs.current[c.id]?.click()}
                       disabled={uploadingId === c.id}
-                      className="relative h-11 w-11 flex-none overflow-hidden rounded-md border border-[#E4E4E7] bg-[#F4F4F5] disabled:opacity-50"
+                      className="relative h-11 w-11 flex-none overflow-hidden rounded-md border border-[#e3e8ef] bg-[#f1f4f8] disabled:opacity-50"
                       title="Click to upload image"
                     >
                       {c.image ? (
                         <Image src={c.image} alt={c.name} fill sizes="44px" className="object-cover" />
                       ) : (
-                        <span className="flex h-full items-center justify-center text-[8px] uppercase text-[#A1A1AA]">
+                        <span className="flex h-full items-center justify-center text-[8px] uppercase text-[#9aa4b4]">
                           {uploadingId === c.id ? "…" : "+"}
                         </span>
                       )}
@@ -284,13 +284,13 @@ export default function CategoriesPage() {
                           if (e.key === "Enter") saveEdit(c.id);
                           if (e.key === "Escape") setEditingId(null);
                         }}
-                        className="w-full max-w-xs rounded-md border border-accent/60 bg-white px-2.5 py-1.5 text-sm text-[#18181B] outline-none"
+                        className="w-full max-w-xs rounded-md border border-accent/60 bg-white px-2.5 py-1.5 text-sm text-[#0c2747] outline-none"
                       />
                     ) : (
-                      <span className="font-medium text-[#18181B]">{c.name}</span>
+                      <span className="font-medium text-[#0c2747]">{c.name}</span>
                     )}
                   </td>
-                  <td className="px-5 py-3 text-[#52525B]">{counts[c.name] ?? 0}</td>
+                  <td className="px-5 py-3 text-[#4e5768]">{counts[c.name] ?? 0}</td>
                   <td className="px-5 py-3">
                     <div className="flex justify-end gap-2">
                       {editingId === c.id ? (
@@ -298,13 +298,13 @@ export default function CategoriesPage() {
                           <button
                             onClick={() => saveEdit(c.id)}
                             disabled={savingEdit}
-                            className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold text-[#3F3F46] hover:bg-[#F4F4F5] disabled:opacity-50"
+                            className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold text-[#33405a] hover:bg-[#f1f4f8] disabled:opacity-50"
                           >
                             Save
                           </button>
                           <button
                             onClick={() => setEditingId(null)}
-                            className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold text-[#71717A] hover:bg-[#F4F4F5]"
+                            className="rounded-md border border-[#D4D4D8] px-3 py-1.5 text-xs font-bold text-[#6b7689] hover:bg-[#f1f4f8]"
                           >
                             Cancel
                           </button>
@@ -313,7 +313,7 @@ export default function CategoriesPage() {
                         <>
                           <button
                             onClick={() => startEdit(c)}
-                            className="rounded-md border-none bg-transparent px-2 py-1 text-xs font-semibold text-[#52525B] hover:bg-[#F4F4F5]"
+                            className="rounded-md border-none bg-transparent px-2 py-1 text-xs font-semibold text-[#4e5768] hover:bg-[#f1f4f8]"
                           >
                             Rename
                           </button>
