@@ -39,9 +39,9 @@ The old site will be taken down once this upgrade is complete.
 
 ## To do
 
-### 1. Restyle the remaining pages (still use the Menz Look square/uppercase layout)
-- [ ] Shop, category pages, product page, cart, search, combo, track order, order confirmation
-- [ ] Add-to-cart picker modal, landing page (`/lp`) order form and variant picker, `SimplePage`
+### 1. Restyle the remaining pages (done 2026-12-17)
+- [x] Shop, category pages, product page, cart, search, combo, track order, order confirmation
+- [x] Add-to-cart picker modal, landing page (`/lp`) order form and variant picker, `SimplePage`
 
 ### 2. Content
 - [x] Import the 16 products from the export, without images (`scripts/import-products.mjs`). New photos to be added in the admin
