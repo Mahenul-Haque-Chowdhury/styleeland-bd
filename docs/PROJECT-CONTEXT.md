@@ -46,7 +46,7 @@ The old site will be taken down once this upgrade is complete.
 ### 2. Content
 - [x] Import the 16 products from the export, without images (`scripts/import-products.mjs`). New photos to be added in the admin
 - [ ] Add hero banner slides
-- [ ] Real text for About, Privacy, Terms and Returns (Bangla + English)
+- [x] Real text for About, Privacy, Terms and Returns (Bangla + English) (adapted from Menz Look)
 - [x] Footer categories read from the DB (departments + Combo + Shop all)
 - [x] Admin Categories: choose a parent department when adding, move categories between departments
 - [x] New order refs start with `SL-` (numbering continues after the old `ML-` refs)
