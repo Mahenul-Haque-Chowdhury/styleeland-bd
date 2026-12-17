@@ -10,13 +10,16 @@ import { priceToNumber, formatTk } from "@/lib/products";
  * admin's hero slides or, when none are set, a badge + product showcase.
  */
 export function HomeHero({ slides, featured }: { slides: HeroSlideData[]; featured: Product[] }) {
+  // Admin slides, when set, take the whole hero.
+  if (slides.length > 0) return <HeroCarousel slides={slides} />;
+
   const picks = featured.filter((p) => p.image).slice(0, 2);
 
   return (
     <section className="px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="mx-auto grid max-w-[1600px] gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-4">
+      <div className="mx-auto max-w-[1600px]">
         {/* Brand panel */}
-        <div className="relative flex min-h-[460px] flex-col justify-between overflow-hidden rounded-[28px] bg-ink p-7 text-paper sm:p-10 lg:min-h-[600px] lg:p-12">
+        <div className="relative grid min-h-[520px] overflow-hidden rounded-[32px] bg-ink p-7 text-paper sm:p-10 lg:min-h-[600px] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:p-14">
           <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-accent/45 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-ink-soft blur-3xl" />
           <div
@@ -28,7 +31,8 @@ export function HomeHero({ slides, featured }: { slides: HeroSlideData[]; featur
             }}
           />
 
-          <div className="relative">
+          <div className="relative z-[1] flex flex-col justify-between">
+          <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-paper/10 px-3.5 py-1.5 text-[12px] font-semibold text-paper/85 ring-1 ring-paper/15">
               <span className="h-1.5 w-1.5 rounded-full bg-accent-tint" />
               Stylee Land BD · Since 2018
@@ -77,29 +81,26 @@ export function HomeHero({ slides, featured }: { slides: HeroSlideData[]; featur
               </div>
             ))}
           </dl>
-        </div>
-
-        {/* Visual panel */}
-        {slides.length > 0 ? (
-          <div className="min-h-[420px] lg:min-h-[600px]">
-            <HeroCarousel slides={slides} compact />
           </div>
-        ) : (
-          <div className="relative min-h-[420px] overflow-hidden rounded-[28px] bg-gradient-to-br from-accent via-ink-soft to-ink lg:min-h-[600px]">
-            <div aria-hidden className="pointer-events-none absolute right-[-10%] top-[-20%] h-[70%] w-[70%] rounded-full bg-accent-tint/30 blur-3xl" />
-            <div className="absolute left-1/2 top-1/2 w-[46%] max-w-[300px] -translate-x-1/2 -translate-y-1/2 drop-shadow-2xl">
+
+          {/* Badge + product showcase, inside the same panel */}
+          <div className="relative mt-10 hidden min-h-[420px] lg:mt-0 lg:block">
+            <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/30 blur-3xl" />
+            <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-paper/10" />
+            <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[66%] -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-paper/15" />
+            <div className="absolute left-1/2 top-1/2 w-[48%] max-w-[300px] -translate-x-1/2 -translate-y-1/2 drop-shadow-2xl">
               <Image src="/styleeland-badge.png" alt="" width={600} height={600} priority className="h-auto w-full" />
             </div>
             {picks.map((p, i) => (
               <Link
                 key={p.slot}
                 href={`/product/${p.slot}`}
-                className={`group absolute flex w-[42%] max-w-[230px] flex-col overflow-hidden rounded-[22px] bg-white shadow-menu transition-transform duration-500 hover:-translate-y-1 ${
-                  i === 0 ? "bottom-6 left-6 -rotate-3 sm:bottom-10 sm:left-10" : "right-6 top-6 rotate-3 sm:right-10 sm:top-10"
+                className={`group absolute flex w-[40%] max-w-[210px] flex-col overflow-hidden rounded-[22px] bg-white shadow-menu transition-transform duration-500 hover:-translate-y-1 ${
+                  i === 0 ? "bottom-0 left-0 -rotate-3" : "right-0 top-0 rotate-3"
                 }`}
               >
                 <span className="relative block aspect-[4/5] bg-paper">
-                  <Image src={p.image as string} alt={p.name} fill sizes="230px" className="object-contain" />
+                  <Image src={p.image as string} alt={p.name} fill sizes="210px" className="object-contain" />
                 </span>
                 <span className="flex items-center justify-between gap-2 px-3.5 py-2.5">
                   <span className="truncate text-[12.5px] font-semibold text-ink">{p.name}</span>
@@ -108,7 +109,7 @@ export function HomeHero({ slides, featured }: { slides: HeroSlideData[]; featur
               </Link>
             ))}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
