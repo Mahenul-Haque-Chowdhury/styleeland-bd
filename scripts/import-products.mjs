@@ -26,6 +26,9 @@ const GROUPS = ["Best Seller", "New Arrival", "Combo Offers"];
 // data/legacy-product-slots.json, which next.config.ts uses for redirects.
 const SLOTS = JSON.parse(fs.readFileSync("data/legacy-product-slots.json", "utf8"));
 const bestsellers = new Set(data.bestsellers?.ids ?? []);
+// The old site's copy uses em/en dashes ("Socks — 1 Box"); the new site uses
+// commas instead. Line breaks are kept.
+const clean = (t) => (t ?? "").replace(/[ \t]*[\u2014\u2013][ \t]*/g, ", ").replace(/,\s*,/g, ",").trim();
 const tk = (n) => "Tk " + Number(n).toLocaleString("en-US");
 
 const known = new Set((await prisma.category.findMany({ select: { name: true } })).map((c) => c.name));
@@ -48,11 +51,11 @@ for (const [i, p] of data.products.entries()) {
   const fields = {
     group,
     cat,
-    name: p.name.trim(),
+    name: clean(p.name),
     price: tk(price),
     was: tk(was),
     off,
-    description: (p.desc ?? "").trim(),
+    description: clean(p.desc),
     sizes,
     outOfStockSizes,
     active: p.inStock !== false,
