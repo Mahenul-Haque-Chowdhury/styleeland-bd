@@ -30,9 +30,9 @@ const hindSiliguri = Hind_Siliguri({
 
 const siteUrl = "https://styleeland.com";
 // TODO(styleeland): review title, description and /og.jpg placeholder for the final brand copy.
-const title = "Stylee Land: Menswear, Cash on Delivery";
+const title = "Stylee Land BD: Elegance, Hung With Care";
 const description =
-  "Direct-order menswear storefront for Bangladesh. Heavyweight tees, polos, joggers, denim, cash on delivery, nationwide.";
+  "Hand-picked fashion for men, women and kids from Gazipur since 2018. Cash on delivery all over Bangladesh.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

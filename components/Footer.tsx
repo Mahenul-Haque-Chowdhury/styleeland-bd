@@ -70,7 +70,7 @@ export function Footer() {
             className="h-24 w-24"
           />
           <p className="m-0 max-w-62.5 text-[13.5px] leading-relaxed">
-            Menswear built for Bangladeshi weather and Bangladeshi budgets. Made to last past the season.
+            Hand-picked fashion for the whole family, from Gazipur since 2018. Every piece checked by hand.
           </p>
           <div className="mt-1.5 flex gap-2.5">
             {social.map((s) => (

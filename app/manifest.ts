@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Stylee Land",
     short_name: "Stylee Land",
-    description: "Direct-order menswear storefront for Bangladesh. Cash on delivery, nationwide.",
+    description: "Hand-picked fashion for the whole family since 2018. Cash on delivery all over Bangladesh.",
     start_url: "/",
     display: "standalone",
     background_color: "#f4f6f9",
