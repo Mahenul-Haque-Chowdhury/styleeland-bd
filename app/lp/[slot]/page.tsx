@@ -147,12 +147,6 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
             </>
           )}
         </div>
-        <ul className="m-0 mt-4 flex list-none flex-wrap items-center justify-center gap-x-5 gap-y-1.5 p-0 text-[12px] font-semibold text-muted">
-          <li>✓ ক্যাশ অন ডেলিভারি</li>
-          <li>✓ সারা বাংলাদেশে ডেলিভারি</li>
-          <li>✓ সহজ রিটার্ন</li>
-        </ul>
-
         <div className="mt-5">{cta}</div>
 
         {/* Product images: a single image renders static, 2+ become a
