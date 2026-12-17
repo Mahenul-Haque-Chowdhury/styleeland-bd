@@ -470,3 +470,6 @@ body {
   outline: 2px solid var(--color-accent-tint);
   outline-offset: 1px;
 }
+
+/* Landing page: keep the order form clear of the sticky header when jumped to. */
+#order { scroll-margin-top: 112px; }

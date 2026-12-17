@@ -7,6 +7,7 @@ import { LandingGallery } from "@/components/LandingGallery";
 import { LandingOrderForm } from "@/components/LandingOrderForm";
 import { LandingVariantPicker } from "@/components/LandingVariantPicker";
 import { FreeDeliveryBar } from "@/components/FreeDeliveryBar";
+import { waLink } from "@/lib/whatsapp";
 
 // Rendered on demand (ad traffic), then cached. Data is tag-invalidated on
 // admin edits.
@@ -80,10 +81,46 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
 
   return (
     <div className="site-root min-h-screen bg-paper pb-24">
-      <header className="flex h-16 items-center justify-center bg-ink">
-        <Link href="/" aria-label="Stylee Land">
-          <Image src="/styleeland-logo.png" alt="Stylee Land" width={2172} height={724} className="h-7 w-auto" priority />
-        </Link>
+      {/* Focused header for ad traffic: brand, contact, order. No full menu. */}
+      <header className="sticky top-0 z-50 bg-ink/95 shadow-[0_8px_30px_-12px_rgba(6,22,44,.6)] backdrop-blur-md">
+        <div className="mx-auto flex h-[64px] max-w-[760px] items-center gap-3 px-4">
+          <Link href="/" aria-label="Stylee Land BD, home" className="flex min-w-0 items-center gap-2.5">
+            <Image src="/styleeland-badge.png" alt="" width={400} height={400} className="h-11 w-11 flex-none" priority />
+            <span className="flex min-w-0 flex-col leading-none">
+              <span className="truncate font-display text-[19px] text-paper">Stylee Land</span>
+              <span className="mt-1 text-[9px] font-semibold uppercase tracking-[.26em] text-accent-tint">BD · Est. 2018</span>
+            </span>
+          </Link>
+          <div className="ml-auto flex flex-none items-center gap-2">
+            {whatsappNumber && (
+              <a
+                href={waLink(whatsappNumber, `আসসালামু আলাইকুম, ${product.name} সম্পর্কে জানতে চাই।`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white"
+              >
+                <svg width="19" height="19" viewBox="0 0 32 32" fill="currentColor" aria-hidden>
+                  <path d="M16 3.2A12.8 12.8 0 0 0 4.9 22.4L3.2 28.8l6.6-1.7A12.8 12.8 0 1 0 16 3.2Zm0 23a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-4 1 1-3.9-.2-.4A10.6 10.6 0 1 1 16 26.2Zm5.8-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.3 3.4 5.5 4.8 2.6 1.1 3.1.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4Z" />
+                </svg>
+              </a>
+            )}
+            <a
+              href="#order"
+              className="vs-pressable inline-flex h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-[13.5px] font-semibold text-white shadow-lg transition-colors hover:bg-accent/90"
+            >
+              অর্ডার করুন
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <ul className="no-scrollbar m-0 flex list-none justify-center gap-4 overflow-x-auto bg-accent px-4 py-1.5 text-[11.5px] font-medium text-white">
+          {["💵 ক্যাশ অন ডেলিভারি", "🚚 সারা দেশে ডেলিভারি", "✅ দেখে নিয়ে টাকা দিন"].map((t) => (
+            <li key={t} className="shrink-0 whitespace-nowrap">{t}</li>
+          ))}
+        </ul>
       </header>
 
       {showCountdown && <FreeDeliveryBar />}
@@ -97,7 +134,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
         </p>
         <h1
           className="m-0 text-center font-display leading-[1.15] text-ink"
-          style={{ fontSize: "clamp(20px,4.6vw,30px)" }}
+          style={{ fontSize: "clamp(26px,5.6vw,40px)" }}
         >
           {headline}
         </h1>
