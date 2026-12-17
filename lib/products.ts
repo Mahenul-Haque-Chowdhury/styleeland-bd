@@ -71,12 +71,14 @@ export const getAllProducts = unstable_cache(
   { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
 );
 
-export const getCategories = unstable_cache(
-  async (): Promise<{ slot: string; name: string; image: string | null; parent: string | null }[]> => {
-    const categories = await safe(
-      () => prisma.category.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] }),
-      []
-    );
+type CategoryRow = { slot: string; name: string; image: string | null; parent: string | null };
+
+// Throws on a DB error (instead of returning []) so unstable_cache never
+// stores an empty list: a cached [] would hide the header menu for a day
+// after any database blip. The exported wrapper below catches the error.
+const getCategoriesCached = unstable_cache(
+  async (): Promise<CategoryRow[]> => {
+    const categories = await prisma.category.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] });
     return categories.map((c) => ({
       slot: `cat-${slugify(c.name)}`,
       name: c.name,
@@ -84,9 +86,13 @@ export const getCategories = unstable_cache(
       parent: c.parent ?? null,
     }));
   },
-  ["get-categories"],
+  ["get-categories-v2"],
   { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
 );
+
+export async function getCategories(): Promise<CategoryRow[]> {
+  return safe(getCategoriesCached, []);
+}
 
 const FRONTEND_CACHE_TAGS = ["frontend"];
 
