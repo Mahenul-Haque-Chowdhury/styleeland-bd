@@ -13,12 +13,15 @@ export function BrandStory() {
         </div>
         <div className="relative text-center lg:text-left">
           <div className="mb-3 text-[11px] font-semibold uppercase tracking-[.22em] text-accent-tint">Our story · আমাদের গল্প</div>
-          <h2 className="m-0 font-display text-paper" style={{ fontSize: "clamp(28px,3.4vw,48px)", lineHeight: 1.05 }}>
-            Dressing Bangladesh since 2018.
+          <h2 className="m-0 font-display text-paper" style={{ fontSize: "clamp(30px,3.6vw,52px)", lineHeight: 1.02 }}>
+            Hung with <em className="italic text-accent-tint">care</em>.
           </h2>
-          <p className="m-0 mx-auto mt-4 max-w-[560px] text-[15px] leading-relaxed text-paper/70 lg:mx-0">
-            Every piece is checked by hand before it leaves us. We call every customer to confirm, ship within 12 hours,
-            and you only pay once it&apos;s in your hands.
+          <p className="m-0 mx-auto mt-4 max-w-[600px] text-[15px] leading-relaxed text-paper/70 lg:mx-0">
+            Stylee Land started in 2018 with a simple idea: every piece on our rail should be something we&apos;d happily wear
+            ourselves. We pick each style for its fabric, fit and finish before it ever reaches our page.
+          </p>
+          <p className="m-0 mx-auto mt-3 max-w-[600px] text-[15px] leading-relaxed text-paper/70 lg:mx-0">
+            From our home in Gazipur we ship to every corner of Bangladesh, and you only pay when the parcel is in your hands.
           </p>
         </div>
         <div className="relative flex justify-center gap-3 lg:flex-col">

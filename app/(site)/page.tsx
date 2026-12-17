@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HomeHero } from "@/components/home/HomeHero";
 import { Departments } from "@/components/home/Departments";
 import { BrandStory } from "@/components/home/BrandStory";
+import { Reviews } from "@/components/home/Reviews";
 import { ProductCard } from "@/components/ProductCard";
 import { TrustRow } from "@/components/TrustRow";
 import { getProductsGroupedByGroup, getHeroSlides } from "@/lib/products";
@@ -81,6 +82,7 @@ export default async function Home() {
         );
       })}
 
+      <Reviews />
       <BrandStory />
       <TrustRow />
     </>
