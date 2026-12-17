@@ -9,7 +9,8 @@ export function ProductCard({ product, dark = false }: { product: Product; dark?
   const { openPicker } = useCartPicker();
   const href = `/product/${product.slot}`;
   const price = formatTk(priceToNumber(product.price));
-  const was = formatTk(priceToNumber(product.was));
+  // Only show a struck-through old price when it's actually higher.
+  const was = priceToNumber(product.was) > priceToNumber(product.price) ? formatTk(priceToNumber(product.was)) : null;
 
   const sub = dark ? "text-paper/55" : "text-muted-2";
   const main = dark ? "text-paper" : "text-ink";
@@ -54,7 +55,7 @@ export function ProductCard({ product, dark = false }: { product: Product; dark?
         </a>
         <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
           <span className={`text-[15px] font-bold tabular-nums sm:text-[16px] ${main}`}>{price}</span>
-          <span className={`text-[12.5px] line-through tabular-nums ${sub}`}>{was}</span>
+          {was && <span className={`text-[12.5px] line-through tabular-nums ${sub}`}>{was}</span>}
         </div>
         {product.sizes.length > 0 && (
           <p className={`m-0 mt-0.5 truncate text-[11.5px] tracking-[.04em] ${sub}`}>{product.sizes.join(" · ")}</p>

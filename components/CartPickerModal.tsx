@@ -83,9 +83,9 @@ function PickerBody({
               <span className="text-sm font-semibold leading-[1.35]">{product.name}</span>
               <div className="flex items-baseline gap-2">
                 <span className="text-xl font-extrabold tabular-nums">{formatTk(priceToNumber(product.price))}</span>
-                <span className="text-[12.5px] text-muted-2 line-through">
-                  {formatTk(priceToNumber(product.was))}
-                </span>
+                {priceToNumber(product.was) > priceToNumber(product.price) && (
+                  <span className="text-[12.5px] text-muted-2 line-through">{formatTk(priceToNumber(product.was))}</span>
+                )}
               </div>
             </div>
           </div>

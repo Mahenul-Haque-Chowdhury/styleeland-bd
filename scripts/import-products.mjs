@@ -29,6 +29,13 @@ const bestsellers = new Set(data.bestsellers?.ids ?? []);
 // The old site's copy uses em/en dashes ("Socks — 1 Box"); the new site uses
 // commas instead. Line breaks are kept.
 const clean = (t) => (t ?? "").replace(/[ \t]*[\u2014\u2013][ \t]*/g, ", ").replace(/,\s*,/g, ",").trim();
+// Per-product copy fixes on top of the export (keyed by old id).
+const NAME_FIX = {
+  "lounge-shorts-multic": "Ladies Lounge Shorts, Mixed Colours",
+  "men-lungi-combo": "Premium Lungi, Black + White 2 pcs Combo",
+  "men-premium-lungi": "Premium Lungi",
+};
+const DESC_FIX = { "lounge-shorts-multic": [["in one shot, black,", "in one shot: black,"]] };
 const tk = (n) => "Tk " + Number(n).toLocaleString("en-US");
 
 const known = new Set((await prisma.category.findMany({ select: { name: true } })).map((c) => c.name));
@@ -51,11 +58,11 @@ for (const [i, p] of data.products.entries()) {
   const fields = {
     group,
     cat,
-    name: clean(p.name),
+    name: NAME_FIX[p.id] ?? clean(p.name),
     price: tk(price),
     was: tk(was),
     off,
-    description: clean(p.desc),
+    description: (DESC_FIX[p.id] ?? []).reduce((t, [a, b]) => t.replace(a, b), clean(p.desc)),
     sizes,
     outOfStockSizes,
     active: p.inStock !== false,

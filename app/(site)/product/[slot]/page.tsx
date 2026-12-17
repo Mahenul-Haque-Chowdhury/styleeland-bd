@@ -23,7 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slot: str
   if (!product) return {};
 
   const title = product.name;
-  const description = `${product.name}: ${formatTk(priceToNumber(product.price))} (was ${formatTk(priceToNumber(product.was))}). Cash on delivery, nationwide in Bangladesh.`;
+  const wasN = priceToNumber(product.was);
+  const priceN = priceToNumber(product.price);
+  const description = `${product.name}: ${formatTk(priceN)}${wasN > priceN ? ` (was ${formatTk(wasN)})` : ""}. Cash on delivery, nationwide in Bangladesh.`;
 
   return {
     title,
@@ -54,7 +56,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
   ]);
   const showCountdown = productHasCountdown(product);
   const price = formatTk(priceToNumber(product.price));
-  const was = formatTk(priceToNumber(product.was));
+  const was = priceToNumber(product.was) > priceToNumber(product.price) ? formatTk(priceToNumber(product.was)) : null;
 
   const pct = product.off?.replace(/[^0-9]/g, "");
   const savedAmount = priceToNumber(product.was) - priceToNumber(product.price);
@@ -96,7 +98,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
 
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-hairline pb-6">
               <span className="text-[30px] font-extrabold leading-none tracking-[-.01em] tabular-nums text-ink">{price}</span>
-              <span className="text-[16px] text-muted-2 line-through tabular-nums">{was}</span>
+              {was && <span className="text-[16px] text-muted-2 line-through tabular-nums">{was}</span>}
               {pct && (
                 <span className="rounded-full bg-ink px-3 py-1 text-[11.5px] font-semibold text-paper">
                   {pct}% off{saved ? ` · save ${saved}` : ""}

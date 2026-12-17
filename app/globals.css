@@ -408,6 +408,9 @@ body {
 @media (min-width: 940px) {
   .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+@media (min-width: 1200px) {
+  .product-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
 
 /* ---------------------------------------------------------------------
    Stylee Land type voice. Headings across the storefront were authored
