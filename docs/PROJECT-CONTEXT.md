@@ -44,7 +44,7 @@ The old site will be taken down once this upgrade is complete.
 - [ ] Add-to-cart picker modal, landing page (`/lp`) order form and variant picker, `SimplePage`
 
 ### 2. Content
-- [ ] Import the 16 products and their images from the export (wait for the user's go-ahead)
+- [x] Import the 16 products from the export, without images (`scripts/import-products.mjs`). New photos to be added in the admin
 - [ ] Add hero banner slides
 - [ ] Real text for About, Privacy, Terms and Returns (Bangla + English)
 - [ ] Footer categories: read from the DB instead of the hard-coded list in `components/Footer.tsx`
