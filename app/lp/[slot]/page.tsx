@@ -78,7 +78,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
   );
 
   return (
-    <div className="min-h-screen bg-paper pb-24">
+    <div className="site-root min-h-screen bg-paper pb-24">
       <header className="flex h-16 items-center justify-center border-b-2 border-accent bg-ink">
         <Link href="/" aria-label="Stylee Land">
           <Image src="/styleeland-logo.png" alt="Stylee Land" width={2172} height={724} className="h-7 w-auto" priority />

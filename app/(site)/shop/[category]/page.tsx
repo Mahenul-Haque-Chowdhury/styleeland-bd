@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHeader, CategoryChips, EmptyState } from "@/components/PageHeader";
 import { getCategories, getProductsByCategory } from "@/lib/products";
 
 // Prerendered per category; tag-invalidated on admin edits. See page.tsx.
@@ -24,7 +25,7 @@ export async function generateMetadata({
 
   return {
     title: match.name,
-    description: `Shop ${match.name} at Stylee Land. Cash on delivery, nationwide in Bangladesh.`,
+    description: `Shop ${match.name} at Stylee Land BD. Cash on delivery, nationwide in Bangladesh.`,
   };
 }
 
@@ -35,19 +36,27 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   if (!match) notFound();
 
   const products = await getProductsByCategory(category);
+  const siblings = match.parent ? categories.filter((c) => c.parent === match.parent) : [];
+  const href = (slot: string) => `/shop/${slot.replace(/^cat-/, "")}`;
 
   return (
-    <section className="mx-auto max-w-[1600px] px-5 pb-15 pt-10">
-      <Breadcrumbs items={[{ label: "Shop", href: "/shop" }, { label: match.name }]} />
-      <div data-reveal className="mb-7.5 border-b-2 border-ink pb-4">
-        <div className="mb-2 text-[11px] font-bold uppercase tracking-[.24em] text-accent">Category</div>
-        <h1
-          className="m-0 font-display font-extrabold uppercase tracking-[.01em]"
-          style={{ fontSize: "clamp(28px,4vw,46px)", lineHeight: 1 }}
-        >
-          {match.name}
-        </h1>
-      </div>
+    <section className="mx-auto max-w-[1600px] px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
+      <Breadcrumbs
+        items={[
+          { label: "Shop", href: "/shop" },
+          ...(match.parent ? [{ label: match.parent }] : []),
+          { label: match.name },
+        ]}
+      />
+      <PageHeader
+        eyebrow={match.parent ?? "Category"}
+        title={match.name}
+        sub={`${products.length} ${products.length === 1 ? "piece" : "pieces"} · Cash on delivery nationwide`}
+      >
+        {siblings.length > 1 && (
+          <CategoryChips active={href(match.slot)} items={siblings.map((c) => ({ href: href(c.slot), label: c.name }))} />
+        )}
+      </PageHeader>
       {products.length > 0 ? (
         <div data-reveal-group className="product-grid grid grid-cols-2 sm:grid-cols-3">
           {products.map((p) => (
@@ -55,7 +64,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           ))}
         </div>
       ) : (
-        <p className="text-sm text-muted">No products in this category yet.</p>
+        <EmptyState text="No products in this category yet. Browse the full shop instead." />
       )}
     </section>
   );

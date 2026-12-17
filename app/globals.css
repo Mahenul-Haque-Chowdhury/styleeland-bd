@@ -445,3 +445,25 @@ body {
   text-transform: uppercase;
   color: var(--color-accent);
 }
+
+/* ---------------------------------------------------------------------
+   Stylee Land button voice. Older pages (cart, order, picker, /lp) were
+   authored with tracked UPPERCASE buttons; the new identity uses sentence
+   case pills. Specificity (0,2,1) beats single Tailwind utilities.
+--------------------------------------------------------------------- */
+.site-root button.uppercase,
+.site-root a.uppercase[class*="bg-"] {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+/* Bordered panels on older pages read as cards: give them soft depth. */
+.site-root :where(div[class~="border"][class~="bg-white"]):not([class*="rounded"]):not([class*="overflow-hidden"]) {
+  border-color: var(--color-card-line);
+  box-shadow: var(--shadow-card);
+}
+/* Form focus ring in brand cobalt. */
+.site-root :where(input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-accent-tint);
+  outline-offset: 1px;
+}

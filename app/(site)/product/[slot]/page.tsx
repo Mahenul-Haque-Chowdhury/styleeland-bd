@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
   const saved = Number.isFinite(savedAmount) && savedAmount > 0 ? formatTk(savedAmount) : null;
 
   return (
-    <section className="mx-auto max-w-[1240px] px-5 pb-20 pt-9">
+    <section className="mx-auto max-w-[1320px] px-4 pb-20 pt-6 sm:px-5 sm:pt-8">
       {showCountdown && (
         <div className="mb-5">
           <FreeDeliveryBar />
@@ -75,60 +75,70 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
         ]}
       />
 
-      <div className="grid grid-cols-1 gap-x-12 gap-y-9 md:grid-cols-[1fr_460px] lg:grid-cols-[1fr_500px]">
+      <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-[1fr_440px] lg:grid-cols-[1fr_480px]">
         <ProductCarousel
           images={product.images.length > 0 ? product.images : product.image ? [product.image] : []}
           alt={product.name}
           offBadge={product.off}
         />
 
-        <div className="flex flex-col gap-6">
-          <div>
-            <div className="mb-2.5 text-[11px] font-bold uppercase tracking-[.24em] text-accent">{product.cat}</div>
-            <h1
-              className="m-0 font-display font-extrabold uppercase leading-[1.03] tracking-[-.01em]"
-              style={{ fontSize: "clamp(28px,3.8vw,42px)" }}
+        <div className="flex flex-col gap-6 md:sticky md:top-24 md:self-start">
+          <div className="rounded-[26px] bg-white p-6 shadow-card ring-1 ring-card-line sm:p-7">
+            <a
+              href={`/shop/${slugify(product.cat)}`}
+              className="inline-flex rounded-full bg-accent/10 px-3 py-1 text-[11.5px] font-semibold text-accent hover:bg-accent/15"
             >
+              {product.cat}
+            </a>
+            <h1 className="m-0 mt-3 font-display text-ink" style={{ fontSize: "clamp(28px,3.4vw,40px)", lineHeight: 1.08 }}>
               {product.name}
             </h1>
+
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-hairline pb-6">
+              <span className="text-[30px] font-extrabold leading-none tracking-[-.01em] tabular-nums text-ink">{price}</span>
+              <span className="text-[16px] text-muted-2 line-through tabular-nums">{was}</span>
+              {pct && (
+                <span className="rounded-full bg-ink px-3 py-1 text-[11.5px] font-semibold text-paper">
+                  {pct}% off{saved ? ` · save ${saved}` : ""}
+                </span>
+              )}
+            </div>
+
+            <div className="pt-6">
+              <ProductPageActions product={product} whatsappNumber={whatsappNumber ?? ""} />
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1.5 border-b border-hairline pb-6">
-            <span className="font-display text-[34px] font-extrabold leading-none tracking-[.01em]">{price}</span>
-            <span className="text-lg text-muted-2 line-through decoration-muted-2/50">{was}</span>
-            {pct && (
-              <span className="bg-accent/10 px-2 py-1 text-[11px] font-bold tracking-[.08em] text-accent">
-                −{pct}%{saved ? ` · SAVE ${saved}` : ""}
-              </span>
-            )}
-          </div>
-
-          <ProductPageActions product={product} whatsappNumber={whatsappNumber ?? ""} />
-
-          <dl className="mt-1 grid grid-cols-1 gap-px overflow-hidden border border-hairline bg-hairline text-[13px] sm:grid-cols-2">
+          <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0">
             {[
-              ["Fabric", "Premium, checked piece by piece"],
-              ["Payment", "Cash on delivery, pay on arrival"],
-              ["Dispatch", "Ships within 12 hours"],
-              ["Delivery", "Nationwide, Bangladesh"],
+              ["Cash on delivery", "Pay when it arrives"],
+              ["Ships in 12 hours", "Packed the same day"],
+              ["Nationwide", "Every district in BD"],
+              ["Checked by hand", "Every piece, every time"],
             ].map(([k, v]) => (
-              <div key={k} className="flex flex-col gap-1 bg-white p-3.5">
-                <dt className="text-[10px] font-bold uppercase tracking-[.16em] text-muted-2">{k}</dt>
-                <dd className="m-0 text-ink">{v}</dd>
-              </div>
+              <li key={k} className="flex items-start gap-2.5 rounded-[18px] bg-white p-3.5 ring-1 ring-card-line">
+                <span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="m5 12 5 5 9-10" /></svg>
+                </span>
+                <span>
+                  <span className="block text-[13px] font-semibold text-ink">{k}</span>
+                  <span className="block text-[12px] text-muted-2">{v}</span>
+                </span>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </div>
 
       {product.description?.trim() && (
-        <div className="mt-16 border-t border-hairline pt-12">
-          <div data-reveal className="mb-6 border-b-2 border-ink pb-3">
-            <h2 className="m-0 font-display text-2xl font-extrabold uppercase tracking-[-.01em]">Product Description</h2>
+        <div className="mt-14 grid gap-6 rounded-[28px] bg-white p-6 ring-1 ring-card-line sm:p-10 md:grid-cols-[260px_1fr]">
+          <div data-reveal>
+            <div className="eyebrow mb-2">Details</div>
+            <h2 className="m-0 font-display text-[28px] leading-tight text-ink">About this piece</h2>
           </div>
           <div
             data-reveal
-            className="max-w-180 whitespace-pre-line text-[15px] leading-relaxed text-ink [&_b]:font-bold [&_em]:italic [&_i]:italic [&_strong]:font-bold"
+            className="max-w-180 whitespace-pre-line text-[15px] leading-relaxed text-muted [&_b]:font-bold [&_b]:text-ink [&_em]:italic [&_i]:italic [&_strong]:font-bold [&_strong]:text-ink"
             dangerouslySetInnerHTML={{ __html: product.description }}
           />
         </div>
@@ -136,8 +146,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
 
       {related.length > 0 && (
         <div className="mt-16">
-          <div data-reveal className="mb-6 border-b-2 border-ink pb-3">
-            <h2 className="m-0 font-display text-2xl font-extrabold uppercase tracking-[-.01em]">You may also like</h2>
+          <div data-reveal className="mb-7">
+            <div className="eyebrow mb-2">Pairs well with</div>
+            <h2 className="m-0 font-display text-ink" style={{ fontSize: "clamp(28px,3vw,40px)", lineHeight: 1 }}>
+              You may also like
+            </h2>
           </div>
           <div data-reveal-group className="product-grid grid grid-cols-2 sm:grid-cols-4">
             {related.map((p) => (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PageHeader } from "@/components/PageHeader";
 
 type TrackedOrder = {
   ref: string;
@@ -50,14 +51,8 @@ export default function TrackOrderPage() {
   }
 
   return (
-    <section className="vs-fade-in mx-auto max-w-[640px] px-5 pb-16 pt-14">
-      <div className="mb-2 text-[11px] font-bold uppercase tracking-[.24em] text-accent">Order status</div>
-      <h1
-        className="m-0 mb-5 font-display font-extrabold uppercase tracking-[.01em]"
-        style={{ fontSize: "clamp(28px,4vw,46px)", lineHeight: 1 }}
-      >
-        Track your order
-      </h1>
+    <section className="vs-fade-in mx-auto max-w-[760px] px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
+      <PageHeader eyebrow="Order status" title="Track your order" />
       <p className="mb-7 text-sm leading-relaxed text-muted">
         Enter the mobile number you used at checkout to see all your orders and their delivery status.
       </p>

@@ -25,11 +25,9 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
                 onClick={() => setIndex(i)}
                 aria-label={`View image ${i + 1}`}
                 aria-current={i === index}
-                className="vs-pressable relative h-16 w-16 overflow-hidden border bg-placeholder transition-colors"
-                style={{ borderColor: i === index ? "#0c2747" : "#d2d9e3" }}
+                className={`vs-pressable relative h-18 w-18 overflow-hidden rounded-[14px] bg-white ring-2 transition-all ${i === index ? "ring-ink" : "ring-transparent opacity-70 hover:opacity-100"}`}
               >
                 <Image src={src} alt="" fill sizes="64px" className="object-cover" />
-                {i === index && <span className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink" />}
               </button>
             ))}
           </div>
@@ -37,7 +35,7 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
 
         {/* Main image. White letterbox so it blends into the image's own
             margins rather than showing a grey bar. */}
-        <div className="relative aspect-square max-h-[72vh] flex-1 overflow-hidden border border-hairline bg-white">
+        <div className="relative aspect-square max-h-[76vh] flex-1 overflow-hidden rounded-[28px] bg-white ring-1 ring-card-line">
           {hasImages ? (
             <Image
               key={index}
@@ -53,7 +51,7 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
           )}
 
           {offBadge && (
-            <span className="pointer-events-none absolute left-0 top-4 bg-accent px-3 py-2 text-[11px] font-bold tracking-[.12em] text-white">
+            <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-accent px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-lg">
               {offBadge}
             </span>
           )}
@@ -63,7 +61,7 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
               <button
                 onClick={() => go(index - 1)}
                 aria-label="Previous image"
-                className="group absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-ink/10 bg-white/90 text-ink backdrop-blur-sm transition-colors hover:bg-white"
+                className="group absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow-card ring-1 ring-ink/10 text-ink backdrop-blur-sm transition-colors hover:bg-white"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="transition-transform group-hover:-translate-x-0.5">
                   <path d="M15 6 9 12l6 6" />
@@ -72,13 +70,13 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
               <button
                 onClick={() => go(index + 1)}
                 aria-label="Next image"
-                className="group absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-ink/10 bg-white/90 text-ink backdrop-blur-sm transition-colors hover:bg-white"
+                className="group absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow-card ring-1 ring-ink/10 text-ink backdrop-blur-sm transition-colors hover:bg-white"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="transition-transform group-hover:translate-x-0.5">
                   <path d="M9 6l6 6-6 6" />
                 </svg>
               </button>
-              <div className="absolute bottom-3 right-3 bg-ink/80 px-2 py-1 text-[10.5px] font-bold tracking-[.1em] text-paper tabular-nums">
+              <div className="absolute bottom-4 right-4 rounded-full bg-ink/80 px-3 py-1 text-[11px] font-semibold backdrop-blur-sm text-paper tabular-nums">
                 {index + 1} / {images.length}
               </div>
             </>
@@ -95,8 +93,7 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
               onClick={() => setIndex(i)}
               aria-label={`View image ${i + 1}`}
               aria-current={i === index}
-              className="vs-pressable relative h-16 w-16 shrink-0 overflow-hidden border bg-placeholder transition-colors"
-              style={{ borderColor: i === index ? "#0c2747" : "#d2d9e3" }}
+              className={`vs-pressable relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-white ring-2 transition-all ${i === index ? "ring-ink" : "ring-transparent opacity-70"}`}
             >
               <Image src={src} alt="" fill sizes="64px" className="object-cover" />
             </button>

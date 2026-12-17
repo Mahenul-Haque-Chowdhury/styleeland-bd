@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
 import type { Product } from "@/lib/products";
+import { PageHeader } from "@/components/PageHeader";
 
 function SearchResults() {
   const searchParams = useSearchParams();
@@ -25,16 +26,12 @@ function SearchResults() {
   const results = result?.query === q ? result.products : [];
 
   return (
-    <section className="mx-auto max-w-[1600px] px-5 pb-15 pt-10">
-      <div className="mb-7.5 border-b-2 border-ink pb-4">
-        <div className="mb-2 text-[11px] font-bold uppercase tracking-[.24em] text-accent">Search results</div>
-        <h1
-          className="m-0 font-display font-extrabold uppercase tracking-[.01em]"
-          style={{ fontSize: "clamp(28px,4vw,46px)", lineHeight: 1 }}
-        >
-          {q ? `"${q}"` : "Search"}
-        </h1>
-      </div>
+    <section className="mx-auto max-w-[1600px] px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
+      <PageHeader
+        eyebrow="Search results"
+        title={q ? `“${q}”` : "Search"}
+        sub={q.length >= 2 && !loading ? `${results.length} ${results.length === 1 ? "match" : "matches"}` : undefined}
+      />
 
       {q.length < 2 && <p className="text-sm text-muted-2">Type at least 2 characters to search.</p>}
 
