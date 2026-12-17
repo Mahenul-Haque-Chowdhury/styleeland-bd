@@ -6,7 +6,7 @@ import type { Product } from "@/lib/products";
 import { priceToNumber, formatTk } from "@/lib/products";
 import { useCart } from "./CartProvider";
 import { mpTrackDedup } from "@/lib/metaPixel";
-import { waLink } from "@/lib/whatsapp";
+import { waLink, normalizeBdNumber, DEFAULT_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { ColorPicker, SizeChartButton } from "./ProductOptions";
 
 const NO_SIZE = "One Size";
@@ -62,6 +62,10 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
     ];
     return waLink(whatsappNumber, lines.join("\n"));
   }, [product.price, product.name, hasSizes, size, colors.length, color, qty, productUrl, whatsappNumber]);
+
+  // Same number as WhatsApp (site setting, else the default).
+  const callDigits = normalizeBdNumber(whatsappNumber || DEFAULT_WHATSAPP_NUMBER);
+  const callLocal = callDigits.startsWith("880") ? "0" + callDigits.slice(3) : callDigits;
 
   function handleBuyNow() {
     if (disabled) return;
@@ -195,6 +199,20 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
           </svg>
           WhatsApp-এ অর্ডার করুন
         </a>
+
+        <a
+              href={`tel:+${callDigits}`}
+              onClick={() =>
+                mpTrackDedup("Contact", { channel: "phone", source: "product", content_ids: [product.slot], content_name: product.name })
+              }
+              className="vs-pressable flex w-full items-center justify-center gap-2.5 rounded-full bg-white p-4 text-[14.5px] font-semibold text-ink ring-1 ring-hairline-2 outline-none transition-colors hover:ring-ink focus-visible:ring-2 focus-visible:ring-ink"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden>
+                <path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2L19 14.5V18a2 2 0 0 1-2.2 2A15.8 15.8 0 0 1 3 6.2 2 2 0 0 1 5 4Z" />
+              </svg>
+              <span className="whitespace-nowrap">কল করে অর্ডার</span>
+              <span className="whitespace-nowrap tabular-nums text-muted-2">· {callLocal}</span>
+            </a>
       </div>
     </div>
   );
