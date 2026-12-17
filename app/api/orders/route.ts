@@ -70,12 +70,12 @@ export async function POST(req: NextRequest) {
           console.warn("[checkout] Client price differs from DB price", { productSlot: product.slot, productId: product.id, clientPrice: item.quotedPrice, dbPrice: product.price });
         }
       }
-      const [max] = await tx.$queryRaw<{ value: number }[]>`SELECT COALESCE(MAX(substring(ref from '^ML-([0-9]+)$')::bigint), 10480)::float8 AS value FROM "Order"`;
+      const [max] = await tx.$queryRaw<{ value: number }[]>`SELECT COALESCE(MAX(substring(ref from '^[MS]L-([0-9]+)$')::bigint), 10480)::float8 AS value FROM "Order"`;
       const orders = [];
       for (const [i, item] of items.entries()) {
         const product = products.find((p) => p.slot === item.productSlot)!;
         orders.push(await tx.order.create({ data: {
-          ...(draftId ? { id: ids[i] } : {}), ref: `ML-${max.value + (i + 1) * 7}`,
+          ...(draftId ? { id: ids[i] } : {}), ref: `SL-${max.value + (i + 1) * 7}`,
           productSlot: product.slot, productName: product.name, size: item.size, color: item.color, qty: item.qty,
           total: product.price, deliveryFee: i === 0 ? deliveryFee : 0,
           name: name.trim(), phone, addr: addr.trim(), note,

@@ -10,8 +10,19 @@ type AdminCategory = {
   id: string;
   name: string;
   image: string | null;
+  parent: string | null;
   sortOrder: number;
 };
+
+// Departments first, each followed by its categories (alphabetical within).
+function ordered(list: AdminCategory[]): AdminCategory[] {
+  const byName = (a: AdminCategory, b: AdminCategory) => a.name.localeCompare(b.name);
+  const depts = list.filter((c) => !c.parent).sort((a, b) => a.sortOrder - b.sortOrder || byName(a, b));
+  const out: AdminCategory[] = [];
+  for (const d of depts) out.push(d, ...list.filter((c) => c.parent === d.name).sort(byName));
+  // Orphans whose department was deleted still show, at the end.
+  return out.concat(list.filter((c) => !out.includes(c)));
+}
 
 type ProductCount = Record<string, number>;
 
@@ -23,6 +34,8 @@ export default function CategoriesPage() {
   const [error, setError] = useState<string | null>(null);
 
   const [newName, setNewName] = useState("");
+  const [newParent, setNewParent] = useState("");
+  const [movingId, setMovingId] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
 
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -75,17 +88,36 @@ export default function CategoriesPage() {
       const res = await fetch("/api/admin/categories", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name }),
+        body: JSON.stringify({ name, parent: newParent || null }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Could not create category");
-      setCategories((list) => [...list, data.category].sort((a, b) => a.name.localeCompare(b.name)));
+      setCategories((list) => [...list, data.category]);
       setNewName("");
-      toast.push("success", "Category created");
+      toast.push("success", newParent ? `Category added under ${newParent}` : "Department created");
     } catch (err) {
       toast.push("error", err instanceof Error ? err.message : "Could not create category");
     } finally {
       setCreating(false);
+    }
+  }
+
+  async function moveTo(c: AdminCategory, parent: string) {
+    setMovingId(c.id);
+    try {
+      const res = await fetch(`/api/admin/categories/${c.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ parent: parent || null }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || "Could not move category");
+      setCategories((list) => list.map((x) => (x.id === c.id ? data.category : x)));
+      toast.push("success", parent ? `Moved under ${parent}` : "Now a department");
+    } catch (err) {
+      toast.push("error", err instanceof Error ? err.message : "Could not move category");
+    } finally {
+      setMovingId(null);
     }
   }
 
@@ -180,6 +212,10 @@ export default function CategoriesPage() {
     }
   }
 
+  const departments = categories
+    .filter((c) => !c.parent)
+    .sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name));
+
   return (
     <div className="p-4 sm:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -195,7 +231,20 @@ export default function CategoriesPage() {
 
       <div className="mb-6 rounded-2xl border border-[#e3e8ef] bg-white p-5">
         <label className="mb-2 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">Add a new category</label>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
+          <select
+            value={newParent}
+            onChange={(e) => setNewParent(e.target.value)}
+            aria-label="Department"
+            className="rounded-lg border border-[#e3e8ef] bg-white px-3 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
+          >
+            <option value="">New department (top level)</option>
+            {departments.map((d) => (
+              <option key={d.id} value={d.name}>
+                Under {d.name}
+              </option>
+            ))}
+          </select>
           <input
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
@@ -203,7 +252,7 @@ export default function CategoriesPage() {
               if (e.key === "Enter") handleCreate();
             }}
             placeholder="e.g. Hoodies"
-            className="flex-1 rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
+            className="min-w-[180px] flex-1 rounded-lg border border-[#e3e8ef] bg-white px-3.5 py-2.5 text-sm text-[#0c2747] outline-none focus:border-accent"
           />
           <button
             onClick={handleCreate}
@@ -214,14 +263,14 @@ export default function CategoriesPage() {
           </button>
         </div>
         <p className="mt-2 text-xs text-[#9aa4b4]">
-          A category appears in the storefront navbar as soon as it&apos;s added here - it doesn&apos;t need a product yet.
-          Add an image below to have it show under the home page hero banner.
+          Departments (Men, Women, Kids...) are the top-level tabs in the navbar; categories sit under one. A category shows
+          on the storefront as soon as it&apos;s added, even before it has products.
         </p>
       </div>
 
       <div className="rounded-2xl border border-[#e3e8ef] bg-white">
         {loading ? (
-          <TableSkeleton rows={5} cols={4} />
+          <TableSkeleton rows={5} cols={5} />
         ) : categories.length === 0 ? (
           <EmptyState
             title="No categories yet"
@@ -238,13 +287,14 @@ export default function CategoriesPage() {
               <tr className="text-left text-[11px] uppercase tracking-[.1em] text-[#6b7689]">
                 <th className="w-16 px-5 py-3 font-semibold">Image</th>
                 <th className="px-5 py-3 font-semibold">Name</th>
+                <th className="px-5 py-3 font-semibold">Department</th>
                 <th className="px-5 py-3 font-semibold">Products</th>
                 <th className="px-5 py-3 font-semibold"></th>
               </tr>
             </thead>
             <tbody>
-              {categories.map((c) => (
-                <tr key={c.id} className="border-t border-[#e3e8ef] hover:bg-[#f1f4f8]">
+              {ordered(categories).map((c) => (
+                <tr key={c.id} className={`border-t border-[#e3e8ef] hover:bg-[#f1f4f8] ${c.parent ? "" : "bg-[#f7f9fc]"}`}>
                   <td className="px-5 py-3">
                     <button
                       onClick={() => fileInputRefs.current[c.id]?.click()}
@@ -287,8 +337,29 @@ export default function CategoriesPage() {
                         className="w-full max-w-xs rounded-md border border-accent/60 bg-white px-2.5 py-1.5 text-sm text-[#0c2747] outline-none"
                       />
                     ) : (
-                      <span className="font-medium text-[#0c2747]">{c.name}</span>
+                      <span className={c.parent ? "pl-4 font-medium text-[#0c2747]" : "font-bold text-[#0c2747]"}>
+                        {c.parent && <span className="mr-1.5 text-[#9aa4b4]">└</span>}
+                        {c.name}
+                      </span>
                     )}
+                  </td>
+                  <td className="px-5 py-3">
+                    <select
+                      value={c.parent ?? ""}
+                      disabled={movingId === c.id}
+                      onChange={(e) => moveTo(c, e.target.value)}
+                      aria-label={`Department for ${c.name}`}
+                      className="rounded-md border border-[#e3e8ef] bg-white px-2 py-1.5 text-xs text-[#33405a] outline-none focus:border-accent disabled:opacity-50"
+                    >
+                      <option value="">Department (top level)</option>
+                      {departments
+                        .filter((d) => d.id !== c.id)
+                        .map((d) => (
+                          <option key={d.id} value={d.name}>
+                            {d.name}
+                          </option>
+                        ))}
+                    </select>
                   </td>
                   <td className="px-5 py-3 text-[#4e5768]">{counts[c.name] ?? 0}</td>
                   <td className="px-5 py-3">

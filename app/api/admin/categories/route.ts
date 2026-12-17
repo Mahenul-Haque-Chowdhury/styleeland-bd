@@ -20,13 +20,23 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { name } = body;
+  const { name, parent } = body;
   if (typeof name !== "string" || !name.trim()) {
     return NextResponse.json({ error: "Category name is required" }, { status: 400 });
   }
 
+  // parent = name of a top-level department, or empty/null for a new department.
+  let parentName: string | null = null;
+  if (typeof parent === "string" && parent.trim()) {
+    const dept = await prisma.category.findUnique({ where: { name: parent.trim() } });
+    if (!dept || dept.parent) {
+      return NextResponse.json({ error: "Choose a department that exists" }, { status: 400 });
+    }
+    parentName = dept.name;
+  }
+
   try {
-    const category = await prisma.category.create({ data: { name: name.trim() } });
+    const category = await prisma.category.create({ data: { name: name.trim(), parent: parentName } });
     revalidateTag("products", { expire: 0 });
     return NextResponse.json({ category });
   } catch (err) {

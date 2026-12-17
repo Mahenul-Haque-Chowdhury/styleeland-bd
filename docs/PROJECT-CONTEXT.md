@@ -47,7 +47,9 @@ The old site will be taken down once this upgrade is complete.
 - [x] Import the 16 products from the export, without images (`scripts/import-products.mjs`). New photos to be added in the admin
 - [ ] Add hero banner slides
 - [ ] Real text for About, Privacy, Terms and Returns (Bangla + English)
-- [ ] Footer categories: read from the DB instead of the hard-coded list in `components/Footer.tsx`
+- [x] Footer categories read from the DB (departments + Combo + Shop all)
+- [x] Admin Categories: choose a parent department when adding, move categories between departments
+- [x] New order refs start with `SL-` (numbering continues after the old `ML-` refs)
 - [ ] `og.jpg`, favicons and app icons made from the badge
 
 ### 3. Launch setup

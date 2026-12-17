@@ -14,7 +14,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { name, sortOrder, image } = body;
+  const { name, sortOrder, image, parent } = body;
   const data: Record<string, unknown> = {};
   if (name !== undefined) {
     if (typeof name !== "string" || !name.trim()) {
@@ -27,12 +27,36 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
   try {
     const before = await prisma.category.findUnique({ where: { id } });
+    if (!before) return NextResponse.json({ error: "Category not found" }, { status: 404 });
+
+    if (parent !== undefined) {
+      if (parent === null || parent === "") {
+        data.parent = null;
+      } else {
+        if (typeof parent !== "string") return NextResponse.json({ error: "Invalid department" }, { status: 400 });
+        const dept = await prisma.category.findUnique({ where: { name: parent } });
+        if (!dept || dept.parent || dept.id === id) {
+          return NextResponse.json({ error: "Choose a department that exists" }, { status: 400 });
+        }
+        const children = await prisma.category.count({ where: { parent: before.name } });
+        if (children > 0) {
+          return NextResponse.json(
+            { error: `This is a department with ${children} categor${children === 1 ? "y" : "ies"} under it; move those first` },
+            { status: 409 }
+          );
+        }
+        data.parent = dept.name;
+      }
+    }
+
     const category = await prisma.category.update({ where: { id }, data });
 
     // Product.cat stores the category name as a plain string (not a foreign key),
     // so renaming a category must cascade to every product currently in it.
     if (before && typeof data.name === "string" && data.name !== before.name) {
       await prisma.product.updateMany({ where: { cat: before.name }, data: { cat: data.name } });
+      // Category.parent is also a plain name, so children follow a renamed department.
+      await prisma.category.updateMany({ where: { parent: before.name }, data: { parent: data.name } });
     }
 
     revalidateTag("products", { expire: 0 });
