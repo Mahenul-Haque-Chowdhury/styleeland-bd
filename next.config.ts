@@ -6,10 +6,10 @@ import legacyProductSlots from "./data/legacy-product-slots.json";
 // every crawler / repeat visit.
 const IMMUTABLE = "public, max-age=31536000, immutable";
 
-// TODO(styleeland): styleeland-logo.png, og.jpg, favicons and icons in /public (and app/favicon.ico) are generated placeholders. Replace with final brand artwork.
+// Brand icons are generated from assets/brand/badge.png by scripts/make-icons.mjs.
 const staticAssets = [
-  "styleeland-logo.png",
   "og.jpg",
+  "icon-maskable-512.png",
   "favicon.ico",
   "favicon-16x16.png",
   "favicon-32x32.png",
