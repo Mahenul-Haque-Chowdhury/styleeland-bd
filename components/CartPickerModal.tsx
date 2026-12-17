@@ -65,25 +65,25 @@ function PickerBody({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`vs-modal-panel m-auto max-h-[92vh] w-full max-w-[440px] overflow-y-auto bg-paper ${closing ? "vs-closing" : ""}`}
+        className={`vs-modal-panel m-auto max-h-[92vh] w-full max-w-[460px] overflow-y-auto rounded-t-[28px] bg-white shadow-menu sm:rounded-[28px] ${closing ? "vs-closing" : ""}`}
       >
-        <div className="sticky top-0 flex items-center justify-between border-b border-hairline bg-paper p-[18px_22px]">
-          <span className="text-[11.5px] font-bold uppercase tracking-[.2em]">Add to cart</span>
-          <button onClick={closePicker} className="vs-pressable border-none bg-none text-xl leading-none text-muted" aria-label="Close">
+        <div className="sticky top-0 z-[1] flex items-center justify-between bg-white/95 p-[18px_22px] backdrop-blur">
+          <span className="font-display text-[20px] text-ink">Add to cart</span>
+          <button onClick={closePicker} className="vs-pressable flex h-9 w-9 items-center justify-center rounded-full bg-paper text-xl leading-none text-muted hover:text-ink" aria-label="Close">
             ×
           </button>
         </div>
 
-        <div className="flex flex-col gap-4.5 p-[20px_22px_26px]">
-          <div className="flex items-center gap-3.5">
-            <div className="relative h-23 w-18.5 flex-none overflow-hidden bg-placeholder">
+        <div className="flex flex-col gap-5 p-[4px_22px_26px]">
+          <div className="flex items-center gap-4 rounded-[20px] bg-paper p-3">
+            <div className="relative h-23 w-18.5 flex-none overflow-hidden rounded-[14px] bg-white">
               <ProductImage src={product.image} alt={product.name} label="Item" />
             </div>
             <div className="flex min-w-0 flex-col gap-1.5">
               <span className="text-sm font-semibold leading-[1.35]">{product.name}</span>
               <div className="flex items-baseline gap-2">
-                <span className="font-display text-xl font-extrabold">{formatTk(priceToNumber(product.price))}</span>
-                <span className="text-[12.5px] text-accent line-through decoration-accent/60">
+                <span className="text-xl font-extrabold tabular-nums">{formatTk(priceToNumber(product.price))}</span>
+                <span className="text-[12.5px] text-muted-2 line-through">
                   {formatTk(priceToNumber(product.was))}
                 </span>
               </div>
@@ -92,10 +92,9 @@ function PickerBody({
 
           {hasSizes && (
             <div className="flex flex-col gap-2.25">
-              <label className="text-sm font-extrabold uppercase tracking-[.14em] text-ink">Select size</label>
+              <label className="text-[14px] font-semibold text-ink">Size</label>
               <div
-                className="flex flex-wrap gap-2.5 p-1"
-                style={!size && sizeWarn ? { outline: "2px solid #1d63c9", outlineOffset: 2 } : undefined}
+                className={`flex flex-wrap gap-2 rounded-[18px] p-1 ${!size && sizeWarn ? "ring-2 ring-accent ring-offset-2" : ""}`}
               >
                 {product.sizes.map((s) => {
                   const disabled = outOfStock.has(s);
@@ -105,13 +104,14 @@ function PickerBody({
                       onClick={() => !disabled && setSize(s)}
                       disabled={disabled}
                       title={disabled ? "Out of stock" : undefined}
-                      className="vs-pressable min-w-13 p-[12px_12px] text-base font-extrabold transition-colors duration-150 disabled:cursor-not-allowed"
-                      style={{
-                        border: `2px solid ${disabled ? "#EEEBE4" : size === s ? "#0c2747" : "#d2d9e3"}`,
-                        background: disabled ? "#F5F3EE" : size === s ? "#0c2747" : "#fff",
-                        color: disabled ? "#B8B3A8" : size === s ? "#f4f6f9" : "#0c2747",
-                        textDecoration: disabled ? "line-through" : undefined,
-                      }}
+                      aria-pressed={size === s}
+                      className={`vs-pressable flex h-12 min-w-12 items-center justify-center rounded-full px-4 text-[14px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed ${
+                        disabled
+                          ? "bg-placeholder text-muted-3 line-through"
+                          : size === s
+                            ? "bg-ink text-paper"
+                            : "bg-paper text-ink ring-1 ring-hairline-2 hover:ring-ink"
+                      }`}
                     >
                       {s}
                     </button>
@@ -124,13 +124,13 @@ function PickerBody({
           )}
 
           <div className="flex flex-col gap-2.25">
-            <label className="text-[10.5px] font-bold uppercase tracking-[.18em] text-muted">Quantity</label>
-            <div className="flex border border-hairline-2 bg-white">
-              <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="vs-pressable w-10.5 border-none bg-none text-[17px] text-ink">
+            <label className="text-[14px] font-semibold text-ink">Quantity</label>
+            <div className="flex h-12 items-center rounded-full bg-paper p-1 ring-1 ring-hairline-2">
+              <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="vs-pressable h-10 w-10 rounded-full text-[17px] text-ink hover:bg-white">
                 −
               </button>
-              <span className="flex flex-1 items-center justify-center text-sm font-bold">{qty}</span>
-              <button onClick={() => setQty((q) => Math.min(10, q + 1))} className="vs-pressable w-10.5 border-none bg-none text-[17px] text-ink">
+              <span className="flex flex-1 items-center justify-center text-[15px] font-bold tabular-nums">{qty}</span>
+              <button onClick={() => setQty((q) => Math.min(10, q + 1))} aria-label="Increase quantity" className="vs-pressable h-10 w-10 rounded-full text-[17px] text-ink hover:bg-white">
                 +
               </button>
             </div>
@@ -138,11 +138,11 @@ function PickerBody({
 
           {added ? (
             <div className="flex flex-col gap-3">
-              <p className="m-0 text-center text-sm font-semibold text-accent">Added to cart</p>
+              <p role="status" className="m-0 flex items-center justify-center gap-2 rounded-full bg-emerald-50 py-2.5 text-center text-sm font-semibold text-emerald-700">✓ Added to cart</p>
               <div className="flex gap-3">
                 <button
                   onClick={closePicker}
-                  className="vs-pressable flex-1 border border-hairline-2 p-3.5 text-[11.5px] font-bold uppercase tracking-[.18em] text-ink"
+                  className="vs-pressable flex-1 rounded-full bg-white p-3.5 text-[14px] font-semibold text-ink ring-1 ring-hairline-2 hover:ring-ink"
                 >
                   Keep shopping
                 </button>
@@ -151,7 +151,7 @@ function PickerBody({
                     closePicker();
                     router.push("/cart");
                   }}
-                  className="vs-pressable flex flex-1 items-center justify-center bg-ink p-3.5 text-[11.5px] font-bold uppercase tracking-[.18em] text-paper transition-colors hover:bg-accent"
+                  className="vs-pressable flex flex-1 items-center justify-center rounded-full bg-ink p-3.5 text-[14px] font-semibold text-paper transition-colors hover:bg-accent"
                 >
                   View cart
                 </button>
@@ -161,7 +161,7 @@ function PickerBody({
             <button
               onClick={handleAdd}
               disabled={selectedIsOutOfStock}
-              className="vs-pressable bg-ink p-4.25 text-xs font-bold uppercase tracking-[.2em] text-paper transition-colors hover:bg-accent disabled:opacity-50"
+              className="vs-pressable rounded-full bg-ink p-4 text-[15px] font-semibold text-paper shadow-card-hover transition-colors hover:bg-accent disabled:opacity-50"
             >
               Add to cart
             </button>

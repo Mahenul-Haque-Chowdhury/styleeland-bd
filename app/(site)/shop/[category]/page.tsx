@@ -35,8 +35,18 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const match = categories.find((c) => c.slot === `cat-${category}`);
   if (!match) notFound();
 
-  const products = await getProductsByCategory(category);
-  const siblings = match.parent ? categories.filter((c) => c.parent === match.parent) : [];
+  // A department (Men, Women...) shows its own products plus every
+  // subcategory's, and its chips list the subcategories.
+  const children = categories.filter((c) => c.parent === match.name);
+  const lists = await Promise.all([
+    getProductsByCategory(category),
+    ...children.map((c) => getProductsByCategory(c.slot.replace(/^cat-/, ""))),
+  ]);
+  const seen = new Set<string>();
+  const products = lists.flat().filter((p) => (seen.has(p.slot) ? false : (seen.add(p.slot), true)));
+  const siblings = children.length > 0
+    ? [match, ...children]
+    : match.parent ? categories.filter((c) => c.parent === match.parent) : [];
   const href = (slot: string) => `/shop/${slot.replace(/^cat-/, "")}`;
 
   return (
@@ -54,7 +64,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         sub={`${products.length} ${products.length === 1 ? "piece" : "pieces"} · Cash on delivery nationwide`}
       >
         {siblings.length > 1 && (
-          <CategoryChips active={href(match.slot)} items={siblings.map((c) => ({ href: href(c.slot), label: c.name }))} />
+          <CategoryChips
+            active={href(match.slot)}
+            items={siblings.map((c) => ({ href: href(c.slot), label: c === match && children.length > 0 ? `All ${c.name}` : c.name }))}
+          />
         )}
       </PageHeader>
       {products.length > 0 ? (

@@ -128,8 +128,13 @@ export default function CartPage() {
     }
   }
 
+  const itemCount = lines.reduce((n, l) => n + l.qty, 0);
+  const field =
+    "w-full rounded-[14px] border border-hairline-2 bg-paper/60 px-4 py-3.5 text-[15px] text-ink outline-none transition-colors placeholder:text-muted-3 focus:border-accent focus:bg-white";
+  const label = "text-[13px] font-semibold text-ink";
+
   if (!mounted) {
-    return <section className="mx-auto max-w-[1000px] px-5 pb-16 pt-14" />;
+    return <section className="mx-auto min-h-[60vh] max-w-[1180px] px-4 pb-16 pt-8" />;
   }
 
   // After a successful order we clearCart() then navigate to the confirmation
@@ -139,7 +144,7 @@ export default function CartPage() {
     return (
       <section className="mx-auto flex min-h-[60vh] max-w-[480px] flex-col items-center justify-center px-5 pb-16 pt-14 text-center">
         <div className="vs-spinner mb-6" />
-        <h1 className="m-0 font-display text-xl font-extrabold uppercase tracking-[.04em]">Placing your order</h1>
+        <h1 className="m-0 font-display text-2xl text-ink">Placing your order</h1>
         <p className="mt-2 text-sm text-muted">Hang tight, taking you to your confirmation…</p>
       </section>
     );
@@ -147,212 +152,260 @@ export default function CartPage() {
 
   if (lines.length === 0) {
     return (
-      <section className="mx-auto max-w-[640px] px-5 pb-16 pt-14 text-center">
-        <h1 className="m-0 mb-3 font-display text-[28px] font-extrabold uppercase">Your cart is empty</h1>
-        <Link href="/shop" className="mt-4 inline-block bg-ink p-[14px_28px] text-[11.5px] font-bold uppercase tracking-[.18em] text-paper">
-          Shop now
-        </Link>
+      <section className="mx-auto max-w-[640px] px-4 pb-16 pt-10">
+        <div className="vs-fade-in rounded-[28px] bg-white px-6 py-14 text-center ring-1 ring-card-line">
+          <span aria-hidden className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-accent/10 text-accent">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M6 7h12l-1 13H7L6 7Z" />
+              <path d="M9 7a3 3 0 0 1 6 0" />
+            </svg>
+          </span>
+          <h1 className="m-0 font-display text-[30px] text-ink">Your cart is empty</h1>
+          <p className="m-0 mt-2 text-sm text-muted">আপনার কার্টে কিছু নেই। Find something you love.</p>
+          <Link href="/shop" className="mt-7 inline-flex rounded-full bg-ink px-7 py-3.5 text-[14px] font-semibold text-paper hover:bg-accent">
+            Start shopping
+          </Link>
+        </div>
       </section>
     );
   }
 
   return (
-    <section className="vs-fade-in mx-auto max-w-[1000px] px-5 pb-16 pt-14">
-      <h1
-        className="m-0 mb-7 font-display font-extrabold uppercase tracking-[.01em]"
-        style={{ fontSize: "clamp(28px,4vw,46px)", lineHeight: 1 }}
-      >
-        Your cart
-      </h1>
+    <section className="vs-fade-in mx-auto max-w-[1180px] px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
+      {/* Step header */}
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="eyebrow mb-2">Checkout · চেকআউট</div>
+          <h1 className="m-0 font-display text-ink" style={{ fontSize: "clamp(32px,4vw,48px)", lineHeight: 1 }}>
+            Your cart
+          </h1>
+        </div>
+        <ol className="m-0 flex list-none items-center gap-2 p-0 text-[12.5px] font-semibold">
+          {["Cart", "Details", "Confirm"].map((s, i) => (
+            <li key={s} className="flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] text-paper">{i + 1}</span>
+              <span className="text-ink">{s}</span>
+              {i < 2 && <span aria-hidden className="h-px w-5 bg-hairline-2" />}
+            </li>
+          ))}
+        </ol>
+      </div>
 
-      <div className="grid grid-cols-1 gap-9 lg:grid-cols-[1fr_380px]">
-        <div className="flex flex-col gap-8">
-          <div className="flex flex-col gap-3.5">
-            {lines.map((l) => (
-              <div key={l.key} className="flex flex-col gap-3.5 border border-hairline bg-white p-3.5 sm:flex-row sm:items-center">
-                <div className="flex gap-3.5">
-                  <div className="relative h-20 w-16 flex-none overflow-hidden bg-placeholder">
-                    <ProductImage src={l.product.image} alt={l.product.name} label="Item" />
-                  </div>
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="text-sm font-semibold leading-[1.35]">{l.product.name}</span>
-                    <span className="text-[12.5px] text-muted">Size {l.size}</span>
-                    <span className="font-display text-base font-extrabold">{formatTk(priceToNumber(l.product.price))}</span>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between gap-3.5 sm:justify-end">
-                  <div className="flex border border-hairline-2 bg-white">
-                    <button onClick={() => setQty(l.key, l.qty - 1)} className="vs-pressable w-9 border-none bg-none text-[15px] text-ink">
-                      −
-                    </button>
-                    <span className="flex w-9 items-center justify-center text-sm font-bold">{l.qty}</span>
-                    <button onClick={() => setQty(l.key, l.qty + 1)} className="vs-pressable w-9 border-none bg-none text-[15px] text-ink">
-                      +
-                    </button>
-                  </div>
-                  <button
-                    onClick={() => removeLine(l.key)}
-                    className="vs-pressable border-none bg-none text-xs font-bold uppercase tracking-[.12em] text-accent"
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_400px] lg:gap-8">
+        <div className="flex flex-col gap-6">
+          {/* Items */}
+          <div className="rounded-[26px] bg-white p-4 ring-1 ring-card-line sm:p-6">
+            <div className="mb-4 flex items-baseline justify-between px-1">
+              <h2 className="m-0 font-display text-[22px] text-ink">Items</h2>
+              <span className="text-[13px] text-muted-2">{itemCount} {itemCount === 1 ? "item" : "items"}</span>
+            </div>
+            <ul className="m-0 flex list-none flex-col divide-y divide-hairline p-0">
+              {lines.map((l) => (
+                <li key={l.key} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                  <Link
+                    href={`/product/${l.product.slot}`}
+                    className="relative h-24 w-20 flex-none overflow-hidden rounded-[16px] bg-paper ring-1 ring-card-line"
                   >
-                    Remove
-                  </button>
-                </div>
-              </div>
-            ))}
+                    <ProductImage src={l.product.image} alt={l.product.name} label="Item" />
+                  </Link>
+                  <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <Link href={`/product/${l.product.slot}`} className="line-clamp-2 text-[14.5px] font-semibold leading-snug text-ink">
+                          {l.product.name}
+                        </Link>
+                        <span className="mt-1 inline-flex rounded-full bg-paper px-2.5 py-0.5 text-[12px] text-muted">Size {l.size}</span>
+                      </div>
+                      <button
+                        onClick={() => removeLine(l.key)}
+                        aria-label={`Remove ${l.product.name}`}
+                        className="vs-pressable flex h-8 w-8 flex-none items-center justify-center rounded-full text-muted-2 transition-colors hover:bg-paper hover:text-accent"
+                      >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                          <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                        </svg>
+                      </button>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="inline-flex h-9 items-center rounded-full bg-paper p-0.5 ring-1 ring-hairline-2">
+                        <button
+                          onClick={() => setQty(l.key, l.qty - 1)}
+                          aria-label="Decrease quantity"
+                          className="vs-pressable flex h-8 w-8 items-center justify-center rounded-full text-ink hover:bg-white"
+                        >
+                          −
+                        </button>
+                        <span className="w-7 text-center text-[14px] font-bold tabular-nums">{l.qty}</span>
+                        <button
+                          onClick={() => setQty(l.key, l.qty + 1)}
+                          aria-label="Increase quantity"
+                          className="vs-pressable flex h-8 w-8 items-center justify-center rounded-full text-ink hover:bg-white"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <span className="text-[16px] font-bold tabular-nums text-ink">
+                        {formatTk(priceToNumber(l.product.price) * l.qty)}
+                      </span>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <h2 className="m-0 text-[11px] font-bold uppercase tracking-[.24em] text-accent">Delivery details</h2>
-            <div className="flex flex-col gap-2.25">
-              <label className="text-[10.5px] font-bold uppercase tracking-[.18em] text-muted">Full name</label>
-              <input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="আপনার নাম / Your name"
-                className="border border-hairline-2 bg-white p-[13px_14px] text-sm outline-none transition-colors focus:border-ink"
-              />
-            </div>
-            <div className="flex flex-col gap-2.25">
-              <label className="text-[10.5px] font-bold uppercase tracking-[.18em] text-muted">Mobile number</label>
-              <input
-                value={phone}
-                onChange={(e) => setPhone(normalizePhoneInput(e.target.value))}
-                type="tel"
-                inputMode="numeric"
-                placeholder="01XXXXXXXXX"
-                className="border border-hairline-2 bg-white p-[13px_14px] text-sm outline-none transition-colors focus:border-ink"
-              />
-              <span className={`text-xs ${phone.length > 0 && !isValidBdPhone(phone) ? "text-accent" : "text-muted"}`}>
-                সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন
-                {phone.length > 0 && !isValidBdPhone(phone) && ` (${phone.length}/11)`}
-              </span>
-              <span className="text-xs text-muted">অর্ডার অসম্পূর্ণ থাকলেও সহায়তার জন্য আপনার দেওয়া তথ্য সংরক্ষিত হবে।</span>
-            </div>
-            <div className="flex flex-col gap-2.25">
-              <label className="text-[10.5px] font-bold uppercase tracking-[.18em] text-muted">Delivery address</label>
-              <textarea
-                value={addr}
-                onChange={(e) => setAddr(e.target.value)}
-                rows={2}
-                placeholder="House, road, area, district"
-                className="resize-y border border-hairline-2 bg-white p-[13px_14px] text-sm outline-none transition-colors focus:border-ink"
-              />
-            </div>
-
-            <div className="flex flex-col gap-2.25">
-              <label className="text-[10.5px] font-bold uppercase tracking-[.18em] text-muted">
-                Special note <span className="normal-case text-muted-2">(optional)</span>
-              </label>
-              <textarea
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                rows={2}
-                maxLength={500}
-                placeholder="e.g. Call before arriving, leave with security guard, gift wrap…"
-                className="resize-y border border-hairline-2 bg-white p-[13px_14px] text-sm outline-none transition-colors focus:border-ink"
-              />
-            </div>
-
-            {freeDelivery ? (
-              <div className="flex items-center justify-center gap-2 border border-emerald-500/40 bg-emerald-50 p-[13px_14px] text-sm font-bold text-emerald-700">
-                🚚 এই অর্ডারে ডেলিভারি চার্জ ফ্রি
+          {/* Delivery details */}
+          <div className="rounded-[26px] bg-white p-5 ring-1 ring-card-line sm:p-7">
+            <h2 className="m-0 font-display text-[22px] text-ink">Delivery details</h2>
+            <p className="m-0 mb-5 mt-1 text-[13px] text-muted-2">ডেলিভারির তথ্য দিন · We call to confirm before dispatch.</p>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="flex flex-col gap-2">
+                <label htmlFor="co-name" className={label}>Full name</label>
+                <input id="co-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="আপনার নাম / Your name" autoComplete="name" className={field} />
               </div>
-            ) : (
-            <div className="flex flex-col gap-2.25">
-              <label className="text-[10.5px] font-bold uppercase tracking-[.18em] text-muted">Delivery zone</label>
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {(["inside", "outside"] as DeliveryZone[]).map((z) => (
-                  <label
-                    key={z}
-                    className="flex cursor-pointer items-center justify-between gap-2 border p-[13px_14px] transition-colors duration-150"
-                    style={{ borderColor: zone === z ? "#0c2747" : "#d2d9e3", background: zone === z ? "#0c2747" : "#fff" }}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <input
-                        type="radio"
-                        name="delivery-zone"
-                        checked={zone === z}
-                        onChange={() => setManualZone(z)}
-                        className="h-4 w-4 accent-accent"
-                      />
-                      <span
-                        className="text-sm font-semibold"
-                        style={{ color: zone === z ? "#f4f6f9" : "#0c2747" }}
-                      >
-                        {z === "inside" ? "Inside Dhaka" : "Outside Dhaka"}
-                      </span>
-                    </span>
-                    <span
-                      className="text-sm font-bold"
-                      style={{ color: zone === z ? "#f4f6f9" : "#0c2747" }}
-                    >
-                      {formatTk(DELIVERY_FEES[z])}
-                    </span>
-                  </label>
-                ))}
+              <div className="flex flex-col gap-2">
+                <label htmlFor="co-phone" className={label}>Mobile number</label>
+                <input
+                  id="co-phone"
+                  value={phone}
+                  onChange={(e) => setPhone(normalizePhoneInput(e.target.value))}
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel"
+                  placeholder="01XXXXXXXXX"
+                  className={field}
+                />
+                <span className={`text-[12px] ${phone.length > 0 && !isValidBdPhone(phone) ? "text-accent" : "text-muted-2"}`}>
+                  সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন
+                  {phone.length > 0 && !isValidBdPhone(phone) && ` (${phone.length}/11)`}
+                </span>
               </div>
-              {!zone && addr.trim() && (
-                <span className="text-[11px] text-muted-2">We couldn&apos;t guess your zone, please pick one above.</span>
+              <div className="flex flex-col gap-2 sm:col-span-2">
+                <label htmlFor="co-addr" className={label}>Delivery address</label>
+                <textarea id="co-addr" value={addr} onChange={(e) => setAddr(e.target.value)} rows={2} placeholder="House, road, area, district" autoComplete="street-address" className={`${field} resize-y`} />
+              </div>
+              <div className="flex flex-col gap-2 sm:col-span-2">
+                <label htmlFor="co-note" className={label}>
+                  Special note <span className="font-normal text-muted-2">(optional)</span>
+                </label>
+                <textarea
+                  id="co-note"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  rows={2}
+                  maxLength={500}
+                  placeholder="e.g. Call before arriving, leave with security guard, gift wrap…"
+                  className={`${field} resize-y`}
+                />
+              </div>
+            </div>
+            <p className="m-0 mt-3 text-[11.5px] text-muted-3">অর্ডার অসম্পূর্ণ থাকলেও সহায়তার জন্য আপনার দেওয়া তথ্য সংরক্ষিত হবে।</p>
+
+            <div className="mt-6">
+              {freeDelivery ? (
+                <div className="flex items-center justify-center gap-2 rounded-[16px] bg-emerald-50 px-4 py-3.5 text-sm font-bold text-emerald-700 ring-1 ring-emerald-500/30">
+                  🚚 এই অর্ডারে ডেলিভারি চার্জ ফ্রি
+                </div>
+              ) : (
+                <fieldset className="m-0 border-none p-0">
+                  <legend className={`${label} mb-2`}>Delivery zone</legend>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {(["inside", "outside"] as DeliveryZone[]).map((z) => {
+                      const on = zone === z;
+                      return (
+                        <label
+                          key={z}
+                          className={`flex cursor-pointer items-center justify-between gap-2 rounded-[16px] px-4 py-3.5 ring-1 transition-all duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
+                            on ? "bg-ink text-paper ring-ink" : "bg-paper/60 text-ink ring-hairline-2 hover:ring-ink"
+                          }`}
+                        >
+                          <span className="flex items-center gap-3">
+                            <input type="radio" name="delivery-zone" checked={on} onChange={() => setManualZone(z)} className="sr-only" />
+                            <span aria-hidden className={`flex h-5 w-5 items-center justify-center rounded-full ring-2 ${on ? "ring-paper" : "ring-hairline-2"}`}>
+                              {on && <span className="h-2.5 w-2.5 rounded-full bg-paper" />}
+                            </span>
+                            <span className="text-[14px] font-semibold">{z === "inside" ? "Inside Dhaka" : "Outside Dhaka"}</span>
+                          </span>
+                          <span className="text-[14px] font-bold tabular-nums">{formatTk(DELIVERY_FEES[z])}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  {!zone && addr.trim() && (
+                    <span className="mt-2 block text-[12px] text-muted-2">We couldn&apos;t guess your zone, please pick one above.</span>
+                  )}
+                </fieldset>
               )}
             </div>
-            )}
           </div>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <div className="border border-hairline bg-white p-5">
-            <h2 className="m-0 mb-4 text-[11px] font-bold uppercase tracking-[.24em] text-accent">Order summary</h2>
-            <div className="flex flex-col gap-2.5 text-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-muted">Subtotal</span>
-                <span className="font-semibold">{formatTk(subtotalNum)}</span>
+        {/* Summary */}
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
+          <div className="relative overflow-hidden rounded-[26px] bg-ink p-6 text-paper">
+            <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-accent/40 blur-3xl" />
+            <div className="relative">
+              <h2 className="m-0 mb-5 font-display text-[22px] text-paper">Order summary</h2>
+              <div className="flex flex-col gap-3 text-[14px]">
+                <div className="flex items-center justify-between">
+                  <span className="text-paper/65">Subtotal</span>
+                  <span className="font-semibold tabular-nums">{formatTk(subtotalNum)}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-paper/65">
+                    Delivery{!freeDelivery && zone ? ` · ${zone === "inside" ? "Inside" : "Outside"} Dhaka` : ""}
+                  </span>
+                  {freeDelivery ? (
+                    <span className="font-bold text-emerald-300">ফ্রি</span>
+                  ) : (
+                    <span className="font-semibold tabular-nums">{zone ? formatTk(deliveryFee) : "Select zone"}</span>
+                  )}
+                </div>
+                <div className="mt-2 flex items-end justify-between border-t border-paper/15 pt-4">
+                  <span className="text-[14px] font-semibold">Total</span>
+                  <span className="text-[30px] font-extrabold leading-none tabular-nums">{formatTk(grandTotal)}</span>
+                </div>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-muted">
-                  Delivery{!freeDelivery && zone ? ` (${zone === "inside" ? "Inside" : "Outside"} Dhaka)` : ""}
+
+              <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-[16px] bg-paper/8 p-3.5 ring-1 ring-paper/15">
+                <input type="checkbox" checked={cod} onChange={(e) => setCod(e.target.checked)} className="mt-0.5 h-4.5 w-4.5 flex-none accent-accent" />
+                <span className="text-[12.5px] leading-relaxed text-paper/75">
+                  I confirm this order and will pay <strong className="text-paper">{formatTk(grandTotal)}</strong> in cash when the courier arrives.
                 </span>
-                {freeDelivery ? (
-                  <span className="font-bold text-emerald-600">ফ্রি</span>
-                ) : (
-                  <span className="font-semibold">{zone ? formatTk(deliveryFee) : "Select zone"}</span>
-                )}
-              </div>
-              <div className="flex items-center justify-between border-t border-hairline pt-2.5 text-base font-bold uppercase tracking-[.08em]">
-                <span>Total</span>
-                <span className="font-display text-xl">{formatTk(grandTotal)}</span>
-              </div>
+              </label>
+
+              <button
+                onClick={handleCheckout}
+                disabled={submitting}
+                className={`vs-pressable mt-4 flex w-full items-center justify-center gap-2 rounded-full p-4 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper disabled:opacity-60 ${
+                  valid ? "bg-accent text-white hover:bg-accent/90" : "bg-paper text-ink hover:bg-white"
+                }`}
+              >
+                {submitting ? "Placing order…" : "Confirm order · অর্ডার করুন"}
+              </button>
+              <p role={submitError ? "alert" : undefined} className={`m-0 mt-3 text-center text-[12px] ${submitError || (touched && !valid) ? "text-accent-tint" : "text-paper/55"}`}>
+                {submitError
+                  ? submitError
+                  : touched && !valid
+                  ? "Please add your name (at least 2 characters), an 11-digit mobile number, address (at least 5 characters), delivery zone, and confirm COD."
+                  : "No advance payment. We call to confirm before dispatch."}
+              </p>
             </div>
           </div>
 
-          <label className="flex cursor-pointer items-start gap-2.75 border border-hairline-2 bg-white p-[13px_14px]">
-            <input
-              type="checkbox"
-              checked={cod}
-              onChange={(e) => setCod(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-accent"
-            />
-            <span className="text-[12.5px] leading-relaxed text-muted">
-              I confirm this order and will pay <strong className="text-ink">{formatTk(grandTotal)}</strong> in cash when the
-              courier arrives.
-            </span>
-          </label>
-
-          <button
-            onClick={handleCheckout}
-            disabled={submitting}
-            className="vs-pressable p-4.25 text-xs font-bold uppercase tracking-[.2em] text-paper transition-colors disabled:opacity-60"
-            style={{ background: valid ? "#1d63c9" : "#0c2747" }}
-          >
-            {submitting ? "Placing order…" : "Confirm order"}
-          </button>
-          <span className="text-center text-[11.5px] text-muted-2">
-            {submitError
-              ? submitError
-              : touched && !valid
-              ? "Please add your name (at least 2 characters), an 11-digit mobile number, address (at least 5 characters), delivery zone, and confirm COD."
-              : "No advance payment. We call to confirm before dispatch."}
-          </span>
-        </div>
+          <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0 text-center">
+            {[
+              ["💵", "Cash on delivery"],
+              ["⚡", "Ships in 12h"],
+              ["🔁", "Easy returns"],
+            ].map(([i, t]) => (
+              <li key={t} className="rounded-[16px] bg-white px-2 py-3 ring-1 ring-card-line">
+                <span aria-hidden className="block text-lg">{i}</span>
+                <span className="mt-1 block text-[11.5px] font-semibold text-ink">{t}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </div>
     </section>
   );

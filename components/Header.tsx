@@ -14,6 +14,12 @@ function slugify(name: string) {
   return name.toLowerCase().replace(/\s+/g, "-");
 }
 
+const navItem =
+  "flex h-10 items-center whitespace-nowrap rounded-full px-3.5 text-[14px] font-medium text-paper/85 transition-colors hover:bg-white/10 hover:text-paper focus-visible:outline-2 focus-visible:outline-accent-tint";
+const navOn = "bg-white/10 text-paper";
+const iconBtn =
+  "flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-accent-tint";
+
 const DRAWER_SECONDARY = [
   { label: "Track Order", href: "/track-order" },
   { label: "About Us", href: "/about" },
@@ -91,6 +97,19 @@ export function Header({
     if (nav) setNav(false);
   }
 
+  // "/" opens search from anywhere (unless the user is typing in a field).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      e.preventDefault();
+      setSearchOpen(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   // While the drawer is open: lock body scroll and close on Escape.
   useEffect(() => {
     if (!nav) return;
@@ -107,8 +126,8 @@ export function Header({
   }, [nav]);
 
   return (
-    <header className="sticky top-0 z-60 border-b border-white/10 bg-ink backdrop-blur-md">
-      <div className="relative mx-auto flex h-16 w-full max-w-[1600px] items-center gap-5 px-5">
+    <header className="sticky top-0 z-60 border-b border-white/10 bg-ink/95 shadow-[0_8px_30px_-12px_rgba(6,22,44,.6)] backdrop-blur-md">
+      <div className="relative mx-auto flex h-[72px] w-full max-w-[1600px] items-center gap-4 px-4 sm:px-5">
         <button
           onClick={() => setNav((v) => !v)}
           className="vs-mob vs-pressable flex w-6 flex-col gap-1 border-none bg-none p-0"
@@ -119,31 +138,37 @@ export function Header({
           <span className="block h-0.5 w-4 bg-paper transition-transform duration-200" style={{ transform: nav ? "translateY(-5px) rotate(-45deg) scaleX(1.5)" : "none" }} />
         </button>
 
-        <Link href="/" prefetch={false} className="flex flex-none items-center">
+        <Link href="/" prefetch={false} aria-label="Stylee Land BD, home" className="group flex flex-none items-center gap-2.5">
           <Image
             src="/styleeland-badge.png"
-            alt="Stylee Land BD"
+            alt=""
             width={400}
             height={400}
-            className="h-[54px] w-[54px] drop-shadow-[0_2px_6px_rgba(0,0,0,.35)]"
+            className="h-[48px] w-[48px] drop-shadow-[0_2px_6px_rgba(0,0,0,.35)] transition-transform duration-500 group-hover:rotate-[-8deg] sm:h-[52px] sm:w-[52px]"
             priority
           />
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-[21px] tracking-[-.01em] text-paper sm:text-[23px]" style={{ fontVariationSettings: '"SOFT" 60, "opsz" 96' }}>
+              Stylee Land
+            </span>
+            <span className="mt-1 text-[9.5px] font-semibold uppercase tracking-[.28em] text-accent-tint">BD · Est. 2018</span>
+          </span>
         </Link>
 
-        <nav className="vs-desk ml-6 flex items-center gap-1" onMouseLeave={() => setOpenGroup(null)}>
-          <Link href="/shop" prefetch={false} className="flex h-16 items-center px-3 text-[14px] font-medium text-paper">
-            <span className="vs-underline">Shop all</span>
+        <nav className="vs-desk ml-4 flex items-center gap-0.5 min-[1200px]:ml-8" onMouseLeave={() => setOpenGroup(null)}>
+          <Link href="/shop" prefetch={false} aria-current={pathname === "/shop" ? "page" : undefined} className={`${navItem} ${pathname === "/shop" ? navOn : ""}`}>
+            <span>Shop all</span>
           </Link>
           {groups.map((g) => (
-            <div key={g.slot} className="relative flex h-16 items-center" onMouseEnter={() => setOpenGroup(g.slot)}>
+            <div key={g.slot} className="relative flex h-[72px] items-center" onMouseEnter={() => setOpenGroup(g.slot)}>
               <Link
                 href={`/shop/${slugify(g.name)}`}
                 prefetch={false}
                 aria-expanded={openGroup === g.slot}
                 onFocus={() => setOpenGroup(g.slot)}
-                className="flex items-center gap-1.5 whitespace-nowrap px-3 text-[14px] font-medium leading-none text-paper"
+                className={`${navItem} gap-1.5 leading-none ${openGroup === g.slot || pathname === `/shop/${slugify(g.name)}` ? navOn : ""}`}
               >
-                <span className="vs-underline">{shortName(g.name)}</span>
+                <span>{shortName(g.name)}</span>
                 {g.children.length > 0 && (
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className={`opacity-60 transition-transform duration-200 ${openGroup === g.slot ? "rotate-180" : ""}`} aria-hidden>
                     <path d="M6 9l6 6 6-6" />
@@ -201,8 +226,9 @@ export function Header({
               )}
             </div>
           ))}
-          <Link href="/combo" prefetch={false} className="flex h-16 items-center px-3 text-[14px] font-medium text-paper">
-            <span className="vs-underline">Combo</span>
+          <Link href="/combo" prefetch={false} aria-current={pathname === "/combo" ? "page" : undefined} className={`${navItem} ${pathname === "/combo" ? navOn : ""}`}>
+            <span>Combo</span>
+            <span className="ml-1.5 rounded-full bg-accent px-1.5 py-px text-[9.5px] font-bold uppercase tracking-[.08em] text-white">Save</span>
           </Link>
         </nav>
 
@@ -210,31 +236,37 @@ export function Header({
           type="button"
           onClick={() => setSearchOpen(true)}
           aria-label="Search"
-          className="vs-desk ml-auto flex h-9 w-[220px] min-[1300px]:w-[275px] items-center gap-2.5 rounded-full border border-white/15 bg-ink-soft px-4 text-left hover:border-white/40"
+          className="vs-desk ml-auto flex h-10 w-[200px] items-center gap-2.5 rounded-full bg-white/8 px-4 text-left ring-1 ring-white/12 transition-colors hover:bg-white/12 hover:ring-white/30 focus-visible:outline-2 focus-visible:outline-accent-tint min-[1300px]:w-[280px]"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4f6f9" strokeWidth="1.7" className="flex-none opacity-70">
             <circle cx="11" cy="11" r="7" />
             <path d="M16.5 16.5 21 21" />
           </svg>
-          <span className="min-w-0 flex-1 truncate text-[13px] text-paper/50">Search for products</span>
+          <span className="min-w-0 flex-1 truncate text-[13px] text-paper/55">Search for products</span>
+          <kbd className="hidden rounded-md bg-white/10 px-1.5 py-0.5 font-sans text-[10.5px] text-paper/50 min-[1300px]:inline">/</kbd>
         </button>
 
-        <div className="ml-auto flex flex-none items-center gap-4.5 min-[901px]:ml-3.5">
-          <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className="vs-mob border-none bg-none p-0">
+        <div className="ml-auto flex flex-none items-center gap-1.5 min-[901px]:ml-3">
+          <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className={`vs-mob ${iconBtn}`}>
             <svg className="cursor-pointer" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f4f6f9" strokeWidth="1.7">
               <circle cx="11" cy="11" r="7" />
               <path d="M16.5 16.5 21 21" />
             </svg>
           </button>
-          <svg className="vs-desk cursor-pointer" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f4f6f9" strokeWidth="1.7">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4.5 20c1.6-3.6 4.2-5.4 7.5-5.4s5.9 1.8 7.5 5.4" />
-          </svg>
-          <Link href="/cart" prefetch={false} className="relative flex-none" aria-label="Cart">
+          <Link href="/track-order" prefetch={false} className={`vs-desk gap-2 !w-auto px-3.5 text-[13px] font-medium text-paper ${iconBtn}`}>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f4f6f9" strokeWidth="1.7" aria-hidden>
+              <path d="M2.5 16V7h11v9" />
+              <path d="M13.5 10h4l3.5 3.5V16h-7.5" />
+              <circle cx="6.5" cy="17.5" r="1.8" />
+              <circle cx="17" cy="17.5" r="1.8" />
+            </svg>
+            <span className="hidden min-[1200px]:inline">Track order</span>
+          </Link>
+          <Link href="/cart" prefetch={false} className={`relative flex-none bg-white/8 ring-1 ring-white/12 ${iconBtn}`} aria-label={`Cart, ${count} items`}>
             <span
               key={count}
               suppressHydrationWarning
-              className="vs-bump absolute -right-2.5 -top-1.5 z-10 flex h-[17px] min-w-[17px] items-center justify-center rounded-[9px] bg-accent px-1 text-[10.5px] font-bold text-white"
+              className="vs-bump absolute -right-1 -top-1 z-10 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[10.5px] font-bold text-white ring-2 ring-ink"
             >
               {count}
             </span>
@@ -264,7 +296,13 @@ export function Header({
           >
             {/* Header row */}
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-              <Image src="/styleeland-badge.png" alt="Stylee Land BD" width={400} height={400} className="h-14 w-14" />
+              <span className="flex items-center gap-2.5">
+                <Image src="/styleeland-badge.png" alt="" width={400} height={400} className="h-12 w-12" />
+                <span className="flex flex-col leading-none">
+                  <span className="font-display text-[20px] text-paper">Stylee Land</span>
+                  <span className="mt-1 text-[9.5px] font-semibold uppercase tracking-[.28em] text-accent-tint">BD · Est. 2018</span>
+                </span>
+              </span>
               <button
                 onClick={() => setNav(false)}
                 aria-label="Close menu"

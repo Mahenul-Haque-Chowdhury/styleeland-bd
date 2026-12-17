@@ -13,15 +13,15 @@ export function AnnouncementBar() {
   }, []);
 
   return (
-    <div className="flex h-9 items-center justify-center bg-ink px-4 text-paper">
+    <div className="flex h-9 items-center justify-center bg-gradient-to-r from-ink-soft via-accent to-ink-soft px-4 text-white">
       <Link
         key={ann}
         href="/shop"
         prefetch={false}
-        className="animate-vs-marquee flex items-center gap-2.5 whitespace-nowrap text-[12px] font-medium tracking-[.04em] text-paper"
+        className="animate-vs-marquee flex items-center gap-2.5 whitespace-nowrap text-[12.5px] font-medium tracking-[.02em] text-white"
       >
         <span>{announcements[ann]}</span>
-        <span className="text-accent-tint">→</span>
+        <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-white/20 text-[10px]">→</span>
       </Link>
     </div>
   );

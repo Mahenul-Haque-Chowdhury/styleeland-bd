@@ -198,7 +198,7 @@ export function LandingOrderForm({
     return (
       <div id="order" className="flex flex-col items-center gap-3.5 border border-hairline bg-white p-8 text-center">
         <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-[26px] text-white">✓</div>
-        <h3 className="m-0 font-display text-2xl font-extrabold uppercase">অর্ডার কনফার্ম হয়েছে</h3>
+        <h3 className="m-0 font-display text-2xl">অর্ডার কনফার্ম হয়েছে</h3>
         <p className="m-0 max-w-80 text-sm leading-relaxed text-muted">
           অর্ডার টি কনফার্ম করার জন্য খুব শীঘ্রই আপনাকে কল করা হবে। অর্ডার নম্বর{" "}
           <strong className="text-ink">{ref}</strong>। প্রোডাক্ট হাতে পেয়ে ক্যাশ পেমেন্ট করুন।
@@ -232,7 +232,7 @@ export function LandingOrderForm({
   return (
     <div id="order" className="flex flex-col gap-4 border border-hairline bg-white p-6">
       <div className="text-center">
-        <h2 className="m-0 font-display text-xl font-extrabold uppercase tracking-[.02em]">
+        <h2 className="m-0 font-display text-[22px]">
           অর্ডার করতে সঠিক তথ্য দিয়ে ফর্ম পূরণ করুন
         </h2>
         <p className="m-0 mt-1 text-[12.5px] text-muted">ক্যাশ অন ডেলিভারি • সারা বাংলাদেশে ডেলিভারি</p>
@@ -393,7 +393,7 @@ export function LandingOrderForm({
       <button
         onClick={handleSubmit}
         disabled={submitting}
-        className="vs-pressable p-4.25 text-sm font-bold uppercase tracking-[.14em] text-paper transition-colors disabled:opacity-60"
+        className="vs-pressable rounded-full p-4 text-[15px] font-semibold text-paper transition-colors disabled:opacity-60"
         style={{ background: "#1d63c9" }}
       >
         {submitting ? "অর্ডার হচ্ছে..." : `অর্ডার confirm করুন ${tk(grandTotal)}`}

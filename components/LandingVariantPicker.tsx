@@ -63,7 +63,7 @@ export function LandingVariantPicker({
 
   return (
     <div className="mt-9">
-      <h2 className="m-0 mb-3 font-display text-lg font-extrabold uppercase tracking-[.02em]">
+      <h2 className="m-0 mb-3 font-display text-[20px]">
         প্রোডাক্ট সিলেক্ট করুন
       </h2>
       <div className="flex flex-col gap-2.5">

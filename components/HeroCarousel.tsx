@@ -7,9 +7,20 @@ import type { HeroSlideData } from "@/lib/products";
 
 const scrim = "linear-gradient(to top,rgba(6,22,44,.78) 0%,rgba(6,22,44,.25) 45%,rgba(6,22,44,0) 75%)";
 
-export function HeroCarousel({ slides, autoplay = true }: { slides: HeroSlideData[]; autoplay?: boolean }) {
+export function HeroCarousel({
+  slides,
+  autoplay = true,
+  compact = false,
+}: {
+  slides: HeroSlideData[];
+  autoplay?: boolean;
+  /** Fill a parent grid cell instead of rendering its own full-width band. */
+  compact?: boolean;
+}) {
   const [slide, setSlide] = useState(0);
   const count = slides.length;
+  // In compact mode the home hero panel owns the page's <h1>.
+  const Title = compact ? "h2" : "h1";
 
   useEffect(() => {
     if (!autoplay || count < 2) return;
@@ -20,13 +31,13 @@ export function HeroCarousel({ slides, autoplay = true }: { slides: HeroSlideDat
   if (count === 0) return null;
 
   return (
-    <section className="px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="relative mx-auto max-w-[1600px] overflow-hidden rounded-[28px] bg-ink">
+    <section className={compact ? "h-full" : "px-3 pt-3 sm:px-5 sm:pt-5"}>
+      <div className={`relative mx-auto overflow-hidden rounded-[28px] bg-ink ${compact ? "h-full" : "max-w-[1600px]"}`}>
         {slides.map((s, i) => (
           <div
             key={s.id}
             aria-hidden={i !== slide}
-            className={`relative h-[78vh] max-h-[760px] min-h-[460px] w-full transition-opacity duration-1000 ease-out ${
+            className={`relative w-full ${compact ? "h-full min-h-[420px]" : "h-[78vh] max-h-[760px] min-h-[460px]"} transition-opacity duration-1000 ease-out ${
               i === slide ? "opacity-100" : "pointer-events-none absolute inset-0 opacity-0"
             }`}
             onContextMenu={(e) => s.image && e.preventDefault()}
@@ -50,12 +61,12 @@ export function HeroCarousel({ slides, autoplay = true }: { slides: HeroSlideDat
             <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-5 p-6 sm:p-10 md:p-14">
               {s.eyebrow && <span className="eyebrow !text-accent-tint">{s.eyebrow}</span>}
               {s.title && (
-                <h1
+                <Title
                   className="m-0 max-w-[14ch] whitespace-pre-line font-display text-paper"
-                  style={{ fontSize: "clamp(44px,7vw,112px)", lineHeight: 0.95 }}
+                  style={{ fontSize: compact ? "clamp(34px,4vw,60px)" : "clamp(44px,7vw,112px)", lineHeight: 0.95 }}
                 >
-                  {s.title}
-                </h1>
+                    {s.title}
+                </Title>
               )}
               <div className="flex flex-wrap items-end justify-between gap-5">
                 {s.copy && <p className="m-0 max-w-[420px] text-[15px] leading-relaxed text-paper/75">{s.copy}</p>}

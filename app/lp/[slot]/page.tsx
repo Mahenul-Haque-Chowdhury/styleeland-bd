@@ -68,7 +68,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
   const cta = (
     <a
       href="#order"
-      className="group mx-auto flex w-full max-w-[560px] items-center justify-center gap-2.5 rounded-sm bg-accent p-4.5 text-lg font-bold uppercase tracking-[.12em] text-white shadow-[0_10px_30px_-12px_rgba(0,0,0,.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink"
+      className="group mx-auto flex w-full max-w-[560px] items-center justify-center gap-2.5 rounded-full bg-accent p-4.5 text-lg font-semibold text-white shadow-[0_10px_30px_-12px_rgba(0,0,0,.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink"
     >
       অর্ডার করতে চাই
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
@@ -79,7 +79,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
 
   return (
     <div className="site-root min-h-screen bg-paper pb-24">
-      <header className="flex h-16 items-center justify-center border-b-2 border-accent bg-ink">
+      <header className="flex h-16 items-center justify-center bg-ink">
         <Link href="/" aria-label="Stylee Land">
           <Image src="/styleeland-logo.png" alt="Stylee Land" width={2172} height={724} className="h-7 w-auto" priority />
         </Link>
@@ -95,7 +95,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
           <span className="h-px w-8 bg-ink/25" />
         </p>
         <h1
-          className="m-0 text-center font-display font-extrabold uppercase leading-[1.15] tracking-[.01em] text-ink"
+          className="m-0 text-center font-display leading-[1.15] text-ink"
           style={{ fontSize: "clamp(20px,4.6vw,30px)" }}
         >
           {headline}
@@ -105,7 +105,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
           {was > price && (
             <>
               <span className="text-base font-semibold text-muted line-through decoration-accent decoration-2">{tk(was)}</span>
-              <span className="bg-accent px-2 py-0.5 text-[11px] font-bold uppercase tracking-[.12em] text-white">
+              <span className="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-semibold text-white">
                 {Math.round(((was - price) / was) * 100)}% ছাড়
               </span>
             </>
@@ -145,7 +145,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
         {/* Product details */}
         {details.length > 0 && (
           <div className="mt-9">
-            <h2 className="m-0 mb-5 text-center font-display text-2xl font-extrabold uppercase tracking-[.04em]">Product Details</h2>
+            <h2 className="m-0 mb-5 text-center font-display text-[26px]">Product Details</h2>
             <ul className="m-0 grid list-none gap-px overflow-hidden border border-hairline bg-hairline p-0">
               {details.map((d, i) => (
                 <li key={i} className="flex gap-3.5 bg-white px-5 py-4">
@@ -191,7 +191,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-white/90 p-3 backdrop-blur-md sm:hidden">
         <a
           href="#order"
-          className="flex items-center justify-center rounded-sm bg-accent p-3.5 text-xs shadow-[0_8px_24px_-10px_rgba(0,0,0,.4)] font-bold uppercase tracking-[.14em] text-white"
+          className="flex items-center justify-center rounded-full bg-accent p-3.5 text-sm shadow-[0_8px_24px_-10px_rgba(0,0,0,.4)] font-bold uppercase tracking-[.14em] text-white"
         >
           অর্ডার করুন {tk(price)}
         </a>

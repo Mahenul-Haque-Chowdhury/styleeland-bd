@@ -15,8 +15,8 @@ const items = [
     icon: (
       <>
         <path d="M4 12a8 8 0 0 1 16 0v5a3 3 0 0 1-3 3h-2" />
-        <rect x="2.5" y="12" width="4" height="6" />
-        <rect x="17.5" y="12" width="4" height="6" />
+        <rect x="2.5" y="12" width="4" height="6" rx="1.5" />
+        <rect x="17.5" y="12" width="4" height="6" rx="1.5" />
       </>
     ),
   },
@@ -25,7 +25,7 @@ const items = [
     text: "Pay the courier after you see the product.",
     icon: (
       <>
-        <rect x="2.5" y="6" width="19" height="12" />
+        <rect x="2.5" y="6" width="19" height="12" rx="2.5" />
         <circle cx="12" cy="12" r="2.6" />
       </>
     ),
@@ -46,18 +46,21 @@ const items = [
 
 export function TrustRow() {
   return (
-    <section data-reveal className="mx-auto max-w-[1600px] px-5 py-16">
-      <div className="grid gap-px overflow-hidden rounded-[24px] bg-hairline ring-1 ring-hairline sm:grid-cols-2 lg:grid-cols-4">
+    <section className="mx-auto max-w-[1600px] px-3 py-16 sm:px-5 sm:py-20">
+      <div data-reveal-group className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {items.map((item) => (
-          <div key={item.title} className="flex flex-col gap-4 bg-paper p-7">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/10">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d63c9" strokeWidth="1.6" strokeLinejoin="round">
+          <div
+            key={item.title}
+            className="flex flex-col gap-4 rounded-[24px] bg-white p-5 ring-1 ring-card-line transition-shadow duration-300 hover:shadow-card-hover sm:p-7"
+          >
+            <span className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-ink text-paper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden>
                 {item.icon}
               </svg>
             </span>
             <div>
-              <div className="mb-1.5 font-display text-[21px] leading-tight text-ink">{item.title}</div>
-              <p className="m-0 text-[13.5px] leading-relaxed text-muted">{item.text}</p>
+              <div className="mb-1.5 font-display text-[19px] leading-tight text-ink sm:text-[21px]">{item.title}</div>
+              <p className="m-0 text-[13px] leading-relaxed text-muted sm:text-[13.5px]">{item.text}</p>
             </div>
           </div>
         ))}
