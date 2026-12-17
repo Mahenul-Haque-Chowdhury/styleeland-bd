@@ -64,7 +64,7 @@ The old site will be taken down once this upgrade is complete.
 
 ### 4. Small gaps
 - [ ] Admin Categories page: choose a parent group when adding a category
-- [ ] Track Order link is missing from the desktop header (it is in the mobile menu)
+- [x] Track Order link in the desktop header
 
 ## Local development
 
