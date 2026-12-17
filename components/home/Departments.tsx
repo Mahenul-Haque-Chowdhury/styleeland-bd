@@ -1,8 +1,45 @@
 // components/home/Departments.tsx
-import Image from "next/image";
 import Link from "next/link";
 import { getCategories } from "@/lib/products";
-import { ImagePlaceholder } from "@/components/ImagePlaceholder";
+
+// Tiles are typographic on purpose: the old site's category images are
+// promo banners with baked-in text, which clash with this layout.
+const TONES = [
+  { bg: "bg-ink", glow: "bg-accent/50", icon: "text-paper/25", eyebrow: "text-accent-tint", text: "text-paper", btn: "bg-paper text-ink", pill: "bg-paper/10 text-paper ring-1 ring-paper/15 hover:bg-paper hover:text-ink" },
+  { bg: "bg-accent", glow: "bg-accent-tint/50", icon: "text-white/30", eyebrow: "text-white/75", text: "text-white", btn: "bg-white text-accent", pill: "bg-white/15 text-white ring-1 ring-white/20 hover:bg-white hover:text-accent" },
+  { bg: "bg-white ring-1 ring-card-line", glow: "bg-accent-tint/40", icon: "text-accent/25", eyebrow: "text-accent", text: "text-ink", btn: "bg-ink text-paper", pill: "bg-paper text-ink ring-1 ring-hairline-2 hover:bg-ink hover:text-paper" },
+  { bg: "bg-ink-soft", glow: "bg-highlight/40", icon: "text-paper/25", eyebrow: "text-accent-tint", text: "text-paper", btn: "bg-paper text-ink", pill: "bg-paper/10 text-paper ring-1 ring-paper/15 hover:bg-paper hover:text-ink" },
+];
+
+function iconFor(name: string) {
+  const n = name.toLowerCase();
+  if (n.startsWith("women"))
+    // dress
+    return <path d="M9 3h6l-1 4 4 13H6l4-13-1-4Zm0 4h6" />;
+  if (n.startsWith("kid"))
+    // small tee with star
+    return (
+      <>
+        <path d="M8 4 4 6.5 5.5 10 7 9.3V20h10V9.3l1.5.7L20 6.5 16 4a4 4 0 0 1-8 0Z" />
+        <path d="m12 11.5.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 13.6l2-.3.9-1.8Z" />
+      </>
+    );
+  if (n.startsWith("home"))
+    // house with heart
+    return (
+      <>
+        <path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5" />
+        <path d="M12 17.2s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7Z" />
+      </>
+    );
+  // polo shirt
+  return (
+    <>
+      <path d="M8 3.5 3.5 6l1.8 4 1.7-.8V21h10V9.2l1.7.8 1.8-4L16 3.5l-4 3-4-3Z" />
+      <path d="M12 6.5v5M10.5 3.5 12 6.5l1.5-3" />
+    </>
+  );
+}
 
 const href = (slot: string) => `/shop/${slot.replace(/^cat-/, "")}`;
 
@@ -29,51 +66,70 @@ export async function Departments() {
         </p>
       </div>
 
-      <div data-reveal-group className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-[300px_300px]">
-        {groups.map((g, i) => (
-          <div
-            key={g.slot}
-            className={`group relative overflow-hidden rounded-[26px] bg-ink ${
-              i === 0 ? "col-span-2 aspect-[16/11] lg:row-span-2 lg:aspect-auto" : i === 1 ? "col-span-2 aspect-[16/9] lg:aspect-auto" : "aspect-[4/5] lg:aspect-auto"
-            }`}
-          >
-            <Link href={href(g.slot)} className="absolute inset-0" aria-label={`Shop ${g.name}`}>
-              <span className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]">
-                {g.image ? (
-                  <Image src={g.image} alt="" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
-                ) : (
-                  <ImagePlaceholder label={g.name} />
-                )}
-              </span>
-              <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
-            </Link>
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 sm:p-7">
-              <div className="flex items-end justify-between gap-3">
-                <h3 className="m-0 font-display text-paper" style={{ fontSize: i === 0 ? "clamp(30px,3.4vw,48px)" : "clamp(22px,2.2vw,30px)", lineHeight: 1 }}>
-                  {g.name}
-                </h3>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paper text-ink transition-transform duration-300 group-hover:-rotate-45">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
-              </div>
-              {g.children.length > 0 && (i < 2) && (
-                <div className="pointer-events-auto hidden flex-wrap gap-1.5 sm:flex">
-                  {g.children.slice(0, 6).map((c) => (
-                    <Link
-                      key={c.slot}
-                      href={href(c.slot)}
-                      className="rounded-full bg-paper/15 px-3 py-1 text-[12px] font-medium text-paper backdrop-blur-md transition-colors hover:bg-paper hover:text-ink"
-                    >
-                      {c.name}
-                    </Link>
-                  ))}
+      <div data-reveal-group className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-[280px_280px]">
+        {groups.map((g, i) => {
+          const tone = TONES[i % TONES.length];
+          const big = i === 0;
+          return (
+            <div
+              key={g.slot}
+              className={`group relative isolate overflow-hidden rounded-[26px] ${tone.bg} ${
+                big ? "col-span-2 min-h-[300px] lg:row-span-2" : i === 1 ? "col-span-2 min-h-[220px]" : "min-h-[220px]"
+              }`}
+            >
+              <Link href={href(g.slot)} className="absolute inset-0 z-0" aria-label={`Shop ${g.name}`} />
+              <div aria-hidden className={`pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full blur-3xl ${tone.glow}`} />
+              <svg
+                aria-hidden
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="0.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`pointer-events-none absolute -bottom-6 -right-6 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-rotate-6 group-hover:scale-105 ${tone.icon} ${
+                  big ? "h-[62%] w-[62%]" : "h-[58%] w-[58%] sm:h-[70%] sm:w-[70%]"
+                }`}
+              >
+                {iconFor(g.name)}
+              </svg>
+
+              <div className="pointer-events-none relative flex h-full flex-col justify-between gap-6 p-5 sm:p-7">
+                <div className="flex items-start justify-between gap-3">
+                  <span className={`text-[11px] font-semibold uppercase tracking-[.22em] ${tone.eyebrow}`}>
+                    {String(i + 1).padStart(2, "0")}
+                    <span className={i > 1 ? "hidden sm:inline" : undefined}>
+                      {" · "}
+                      {g.children.length > 0 ? `${g.children.length} categories` : "Collection"}
+                    </span>
+                  </span>
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:-rotate-45 ${tone.btn}`}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
                 </div>
-              )}
+                <div className="flex flex-col gap-4">
+                  <h3
+                    className={`m-0 max-w-[12ch] font-display ${tone.text}`}
+                    style={{ fontSize: big ? "clamp(40px,5vw,76px)" : "clamp(26px,2.4vw,36px)", lineHeight: 0.98 }}
+                  >
+                    {g.name.replace(/\s*accessories$/i, "").replace("LifeStyle", "Lifestyle")}
+                  </h3>
+                  {g.children.length > 0 && (big || i === 1) && (
+                    <div className="pointer-events-auto relative z-[1] hidden max-w-[560px] flex-wrap gap-1.5 sm:flex">
+                      {g.children.slice(0, big ? 8 : 5).map((c) => (
+                        <Link key={c.slot} href={href(c.slot)} className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${tone.pill}`}>
+                          {c.name.replace(/^Women's\s+/, "")}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
