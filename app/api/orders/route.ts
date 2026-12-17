@@ -10,7 +10,7 @@ import { isCheckoutId } from "@/lib/incompleteOrders";
 import { isValidBdPhone } from "@/lib/phoneInput";
 
 class CheckoutError extends Error {}
-type Item = { productSlot: string; size: string; qty: number; quotedPrice?: string };
+type Item = { productSlot: string; size: string; color: string; qty: number; quotedPrice?: string };
 
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>;
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     if (!item || typeof item !== "object" || typeof item.productSlot !== "string" || !item.productSlot || item.productSlot.length > 150 || typeof item.size !== "string" || !item.size || item.size.length > 50 || !Number.isInteger(item.qty) || item.qty < 1 || item.qty > 20) {
       return NextResponse.json({ error: "Choose a valid product, size, and quantity" }, { status: 400 });
     }
-    items.push({ productSlot: item.productSlot, size: item.size, qty: item.qty, quotedPrice: typeof item.quotedPrice === "string" ? item.quotedPrice : typeof item.total === "string" ? item.total : undefined });
+    items.push({ productSlot: item.productSlot, size: item.size, color: typeof item.color === "string" ? item.color.trim().slice(0, 80) : "", qty: item.qty, quotedPrice: typeof item.quotedPrice === "string" ? item.quotedPrice : typeof item.total === "string" ? item.total : undefined });
   }
   // One request / rate-limit budget for the whole cart, rather than each line.
   if (!(await rateLimit(`order:${clientIp(req)}`, 5, 60_000))) return NextResponse.json({ error: "Too many requests. Please wait a moment and try again." }, { status: 429 });
@@ -60,6 +60,10 @@ export async function POST(req: NextRequest) {
         const product = products.find((p) => p.slot === item.productSlot);
         if (!product) throw new CheckoutError("A product in your cart is no longer available. Please refresh your cart.");
         if (product.sizes.length ? !product.sizes.includes(item.size) || product.outOfStockSizes.includes(item.size) : item.size !== "One Size") throw new CheckoutError(`Please select an available size for ${product.name}.`);
+        // Products with 2+ colours need one picked; a single colour is implied.
+        if (product.colors.length > 1 && !product.colors.includes(item.color)) throw new CheckoutError(`Please select a colour for ${product.name}.`);
+        if (product.colors.length === 1) item.color = product.colors[0];
+        if (product.colors.length === 0) item.color = "";
         if (!Number.isFinite(priceToNumber(product.price)) || priceToNumber(product.price) <= 0) throw new CheckoutError("A product price is unavailable. Please contact us for help.");
         // The client price is informational only; the order is always priced from the DB.
         if (item.quotedPrice !== undefined && priceToNumber(item.quotedPrice) !== priceToNumber(product.price)) {
@@ -72,7 +76,7 @@ export async function POST(req: NextRequest) {
         const product = products.find((p) => p.slot === item.productSlot)!;
         orders.push(await tx.order.create({ data: {
           ...(draftId ? { id: ids[i] } : {}), ref: `ML-${max.value + (i + 1) * 7}`,
-          productSlot: product.slot, productName: product.name, size: item.size, qty: item.qty,
+          productSlot: product.slot, productName: product.name, size: item.size, color: item.color, qty: item.qty,
           total: product.price, deliveryFee: i === 0 ? deliveryFee : 0,
           name: name.trim(), phone, addr: addr.trim(), note,
         } }));

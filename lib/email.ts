@@ -19,6 +19,7 @@ export type OrderEmailData = {
   productName: string;
   productSlot: string;
   size: string;
+  color?: string;
   qty: number;
   total: string;
   deliveryFee: number;
@@ -42,6 +43,7 @@ export async function sendOrderNotification(o: OrderEmailData) {
     ["Order ref", o.ref],
     ["Product", `${o.productName} (${o.productSlot})`],
     ["Size", o.size],
+    ...(o.color ? [["Colour", o.color] as [string, string]] : []),
     ["Quantity", String(o.qty)],
     ["Total", `Tk ${o.total}`],
     ["Delivery fee", `Tk ${o.deliveryFee}`],

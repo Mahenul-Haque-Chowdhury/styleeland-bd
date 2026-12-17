@@ -8,6 +8,7 @@ import { useToast } from "@/components/admin/Toast";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { sanitizeRichText } from "@/lib/richText";
 import { apiPost, apiPatch, apiDelete } from "@/lib/adminApi";
+import { slugify } from "@/lib/products";
 
 export type AdminProduct = {
   id: string;
@@ -21,6 +22,8 @@ export type AdminProduct = {
   description: string;
   sizes: string[];
   outOfStockSizes: string[];
+  colors: string[];
+  sizeChart: string;
   image: string | null;
   images: string[];
   active: boolean;
@@ -45,6 +48,8 @@ const BLANK: Draft = {
   description: "",
   sizes: [],
   outOfStockSizes: [],
+  colors: [],
+  sizeChart: "",
   image: null,
   images: [],
   active: true,
@@ -152,6 +157,8 @@ export function ProductForm({
   const [groupNames, setGroupNames] = useState(groups);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [noSizes, setNoSizes] = useState((product?.sizes.length ?? 0) === 0);
+  // Raw text so typing a trailing comma isn't eaten; draft.colors is the parsed list.
+  const [colorText, setColorText] = useState((product?.colors ?? []).join(", "));
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   async function ensureCategoryExists(name: string) {
@@ -444,7 +451,7 @@ export function ProductForm({
         <div className="flex flex-col gap-6">
           <div className="rounded-2xl border border-[#e3e8ef] bg-white p-6">
             <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label="Slot (unique id, e.g. p9)" error={fieldErrors.slot}>
+              <Field label="URL name (e.g. check-lungi)" error={fieldErrors.slot}>
                 <input
                   value={draft.slot}
                   onChange={(e) => setDraft((d) => ({ ...d, slot: e.target.value }))}
@@ -474,7 +481,12 @@ export function ProductForm({
               <Field label="Name" error={fieldErrors.name}>
                 <input
                   value={draft.name}
-                  onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
+                  onChange={(e) => setDraft((d) => ({
+                      ...d,
+                      name: e.target.value,
+                      // New products: keep the URL name in step with the name until edited by hand.
+                      slot: !product && (d.slot === "" || d.slot === slugify(d.name)) ? slugify(e.target.value) : d.slot,
+                    }))}
                   className={inputClass(!!fieldErrors.name)}
                 />
               </Field>
@@ -582,6 +594,43 @@ export function ProductForm({
                   </p>
                 </div>
               )}
+            </div>
+
+            <div className="mb-5 grid gap-5 md:grid-cols-2">
+              <div>
+                <label htmlFor="pf-colors" className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
+                  Colours · <span className="bn normal-case tracking-normal">কালার</span>
+                </label>
+                <input
+                  id="pf-colors"
+                  value={colorText}
+                  onChange={(e) => {
+                    setColorText(e.target.value);
+                    setDraft((d) => ({ ...d, colors: e.target.value.split(",").map((c) => c.trim()).filter(Boolean) }));
+                  }}
+                  placeholder="Black, White, Navy"
+                  className={inputClass(false)}
+                />
+                <p className="mt-1.5 text-[11px] text-[#9aa4b4]">
+                  Separate with commas. 2+ colours: the customer must pick one. 1 colour: shown, no choice. Empty: no colour.
+                </p>
+              </div>
+              <div>
+                <label htmlFor="pf-chart" className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
+                  Size chart · <span className="bn normal-case tracking-normal">সাইজ চার্ট</span>
+                </label>
+                <textarea
+                  id="pf-chart"
+                  value={draft.sizeChart}
+                  onChange={(e) => setDraft((d) => ({ ...d, sizeChart: e.target.value }))}
+                  rows={5}
+                  placeholder={"Size, Chest, Length\n38, 40, 27\n40, 42, 28"}
+                  className={`${inputClass(false)} font-mono text-[12.5px]`}
+                />
+                <p className="mt-1.5 text-[11px] text-[#9aa4b4]">
+                  First line is the header. One row per size, values separated by commas, in inches. Empty: no size chart.
+                </p>
+              </div>
             </div>
 
             <div className="mb-5">

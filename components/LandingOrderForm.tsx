@@ -9,6 +9,7 @@ import { type DeliveryZone, DELIVERY_FEES } from "@/lib/deliveryZone";
 import { waLink } from "@/lib/whatsapp";
 import { normalizePhoneInput, isValidBdPhone } from "@/lib/phoneInput";
 import { useCheckoutTracking } from "@/lib/useCheckoutTracking";
+import { ColorPicker, SizeChartButton } from "./ProductOptions";
 
 const tk = (n: number) => "৳" + n.toLocaleString("en-US");
 
@@ -44,6 +45,8 @@ export function LandingOrderForm({
   // The whole form is gated on `mounted` below so the server and first
   // client render are identical and this can't cause a hydration mismatch.
   const [size, setSize] = useState<string>("");
+  const colors = product.colors ?? [];
+  const [color, setColor] = useState<string>(colors.length === 1 ? colors[0] : "");
   const [name, setName] = useState(() => readDraft().name ?? "");
   const [phone, setPhone] = useState(() => normalizePhoneInput(readDraft().phone ?? ""));
   const [addr, setAddr] = useState(() => readDraft().addr ?? "");
@@ -82,7 +85,8 @@ export function LandingOrderForm({
   const grandTotal = unitPrice + deliveryFee;
 
   const sizeOk = !hasSizes || (!!size && !outOfStock.has(size));
-  const valid = name.trim().length >= 2 && isValidBdPhone(phone) && addr.trim().length >= 5 && sizeOk;
+  const colorOk = colors.length <= 1 || !!color;
+  const valid = name.trim().length >= 2 && isValidBdPhone(phone) && addr.trim().length >= 5 && sizeOk && colorOk;
 
   // Meta ViewContent, once per landing-page view (Pixel + CAPI, deduped).
   useEffect(() => {
@@ -142,6 +146,7 @@ export function LandingOrderForm({
           productSlot: product.slot,
           productName: product.name,
           size: hasSizes ? size : "One Size",
+          color,
           qty: 1,
           total: product.price,
           name: name.trim(),
@@ -285,8 +290,13 @@ export function LandingOrderForm({
         />
       </div>
 
+      <ColorPicker colors={colors} value={color} onChange={setColor} warn={touched} />
+
       {hasSizes && (
         <div className="flex flex-col gap-2.25">
+          <div className="flex justify-end">
+            <SizeChartButton chart={product.sizeChart ?? ""} productName={product.name} />
+          </div>
           <label className="text-[15px] font-extrabold text-ink">
             সাইজ সিলেক্ট করুন <span className="text-accent">*</span>
           </label>

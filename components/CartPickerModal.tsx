@@ -8,6 +8,7 @@ import { useCartPicker } from "./CartPickerProvider";
 import { useCart } from "./CartProvider";
 import { useAnimatedOpen } from "@/lib/useAnimatedOpen";
 import { priceToNumber, formatTk } from "@/lib/products";
+import { ColorPicker, SizeChartButton } from "./ProductOptions";
 
 const NO_SIZE = "One Size";
 
@@ -43,18 +44,20 @@ function PickerBody({
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const [sizeWarn, setSizeWarn] = useState(false);
+  const colors = product.colors ?? [];
+  const [color, setColor] = useState(colors.length === 1 ? colors[0] : "");
 
   const hasSizes = product.sizes.length > 0;
   const outOfStock = new Set(product.outOfStockSizes);
   const selectedIsOutOfStock = !!size && outOfStock.has(size);
 
   function handleAdd() {
-    if (!size) {
+    if (!size || (colors.length > 1 && !color)) {
       setSizeWarn(true);
       return;
     }
     if (selectedIsOutOfStock) return;
-    addToCart(product, size, qty);
+    addToCart(product, size, qty, color);
     setAdded(true);
   }
 
@@ -90,9 +93,14 @@ function PickerBody({
             </div>
           </div>
 
+          <ColorPicker colors={colors} value={color} onChange={setColor} warn={sizeWarn} />
+
           {hasSizes && (
             <div className="flex flex-col gap-2.25">
-              <label className="text-[14px] font-semibold text-ink">Size</label>
+              <span className="flex items-baseline justify-between gap-3">
+                <label className="text-[14px] font-semibold text-ink">Size</label>
+                <SizeChartButton chart={product.sizeChart ?? ""} productName={product.name} />
+              </span>
               <div
                 className={`flex flex-wrap gap-2 rounded-[18px] p-1 ${!size && sizeWarn ? "ring-2 ring-accent ring-offset-2" : ""}`}
               >

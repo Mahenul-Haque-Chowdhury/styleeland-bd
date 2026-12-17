@@ -14,6 +14,7 @@ type AdminOrder = {
   productSlot: string;
   productName: string;
   size: string;
+  color?: string;
   qty: number;
   total: string;
   deliveryFee: number;
@@ -372,7 +373,7 @@ export default function OrdersManagementPage() {
                 <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[.16em] text-[#6b7689]">Product</div>
                 <div className="text-[#0c2747]">{selected.productName}</div>
                 <div className="text-[#6b7689]">
-                  Size {selected.size} · Qty {selected.qty} · {selected.total}
+                  Size {selected.size}{selected.color ? ` · ${selected.color}` : ""} · Qty {selected.qty} · {selected.total}
                   {selected.deliveryFee > 0 && ` + Tk ${selected.deliveryFee} delivery`}
                 </div>
               </div>

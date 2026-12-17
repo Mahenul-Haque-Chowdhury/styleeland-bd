@@ -7,6 +7,7 @@ import { priceToNumber, formatTk } from "@/lib/products";
 import { useCart } from "./CartProvider";
 import { mpTrackDedup } from "@/lib/metaPixel";
 import { waLink } from "@/lib/whatsapp";
+import { ColorPicker, SizeChartButton } from "./ProductOptions";
 
 const NO_SIZE = "One Size";
 
@@ -19,6 +20,10 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
   const [size, setSize] = useState<string>(hasSizes ? "" : NO_SIZE);
   const [qty, setQty] = useState(1);
   const [sizeWarn, setSizeWarn] = useState(false);
+  const colors = product.colors ?? [];
+  // One colour: implied. Several: the customer must pick.
+  const [color, setColor] = useState<string>(colors.length === 1 ? colors[0] : "");
+  const needColor = colors.length > 1 && !color;
 
   const selectedIsOutOfStock = hasSizes && outOfStock.has(size);
   const needSize = !size;
@@ -50,31 +55,37 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
       "",
       `পণ্য: ${product.name}`,
       ...(hasSizes ? [`সাইজ: ${size || "আলোচনা করে ঠিক করব"}`] : []),
+      ...(colors.length > 0 ? [`কালার: ${color || "আলোচনা করে ঠিক করব"}`] : []),
       `পরিমাণ: ${qty}`,
       `দাম: ${formatTk(unitPrice)} (প্রতিটি)`,
       ...(productUrl ? [`লিংক: ${productUrl}`] : []),
     ];
     return waLink(whatsappNumber, lines.join("\n"));
-  }, [product.price, product.name, hasSizes, size, qty, productUrl, whatsappNumber]);
+  }, [product.price, product.name, hasSizes, size, colors.length, color, qty, productUrl, whatsappNumber]);
 
   function handleBuyNow() {
     if (disabled) return;
-    if (needSize) {
+    if (needSize || needColor) {
       setSizeWarn(true);
       return;
     }
     // InitiateCheckout is fired once by the cart page when it opens, so it is
     // not fired here as well (that double-counted every Buy Now).
-    addToCart(product, size, qty);
+    addToCart(product, size, qty, color);
     router.push("/cart");
   }
 
   return (
     <div className="flex flex-col gap-6">
+      <ColorPicker colors={colors} value={color} onChange={setColor} warn={sizeWarn} />
+
       {hasSizes && (
         <div className="flex flex-col gap-2.5">
           <div className="flex items-baseline justify-between">
-            <label className="text-[14px] font-semibold text-ink">Size</label>
+            <span className="flex items-baseline gap-3">
+              <label className="text-[14px] font-semibold text-ink">Size</label>
+              <SizeChartButton chart={product.sizeChart ?? ""} productName={product.name} />
+            </span>
             <span className={`text-xs font-bold tracking-[.04em] ${needSize && sizeWarn ? "text-accent" : "text-muted-2"}`}>
               {selectedIsOutOfStock ? "Out of stock" : needSize ? "সাইজ সিলেক্ট করুন" : `Selected: ${size}`}
             </span>

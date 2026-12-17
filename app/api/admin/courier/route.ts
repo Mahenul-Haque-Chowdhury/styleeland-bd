@@ -7,7 +7,7 @@ import { createConsignment, getBalance, getStatusByConsignment, steadfastConfigu
 export const dynamic = "force-dynamic";
 
 const orderSelect = {
-  id: true, ref: true, name: true, phone: true, addr: true, productName: true, size: true, qty: true,
+  id: true, ref: true, name: true, phone: true, addr: true, productName: true, size: true, color: true, qty: true,
   total: true, deliveryFee: true, status: true, createdAt: true,
   courierConsignmentId: true, courierTrackingCode: true, courierStatus: true, courierSentAt: true, courierCheckedAt: true,
 } as const;
@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
             recipient_phone: o.phone,
             recipient_address: o.addr,
             cod_amount: orderAmount(o),
-            note: [`${o.productName} (${o.size}) x${o.qty}`, o.note].filter(Boolean).join(" | ").slice(0, 250),
+            note: [`${o.productName} (${[o.size, o.color].filter(Boolean).join(", ")}) x${o.qty}`, o.note].filter(Boolean).join(" | ").slice(0, 250),
           });
           const updated = await prisma.order.update({
             where: { id: o.id },

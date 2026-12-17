@@ -15,7 +15,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { group, cat, name, price, was, off, description, sizes, outOfStockSizes, image, images, active, sortOrder, lpHeadline, lpMeasurementImage, lpDetails, freeDelivery, countdownStrip } = body;
+  const { group, cat, name, price, was, off, description, sizes, colors, sizeChart, outOfStockSizes, image, images, active, sortOrder, lpHeadline, lpMeasurementImage, lpDetails, freeDelivery, countdownStrip } = body;
 
   const data: Record<string, unknown> = {};
   if (group !== undefined) data.group = typeof group === "string" && group.trim().length > 0 ? group.trim() : null;
@@ -26,6 +26,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   if (off !== undefined) data.off = off;
   if (description !== undefined) data.description = typeof description === "string" ? sanitizeRichText(description) : "";
   if (sizes !== undefined) data.sizes = sizes;
+  if (colors !== undefined) data.colors = Array.isArray(colors) ? colors.filter((c): c is string => typeof c === "string" && c.trim().length > 0).map((c) => c.trim().slice(0, 80)).slice(0, 40) : [];
+  if (sizeChart !== undefined) data.sizeChart = typeof sizeChart === "string" ? sizeChart.slice(0, 5000) : "";
   if (outOfStockSizes !== undefined) data.outOfStockSizes = outOfStockSizes;
   if (image !== undefined) data.image = image;
   if (images !== undefined) data.images = images;

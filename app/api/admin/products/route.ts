@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { slot, group, cat, name, price, was, off, sizes, description, lpHeadline, lpMeasurementImage, lpDetails, freeDelivery, countdownStrip } = body;
+  const { slot, group, cat, name, price, was, off, sizes, colors, sizeChart, description, lpHeadline, lpMeasurementImage, lpDetails, freeDelivery, countdownStrip } = body;
 
   if (!slot || !cat || !name || !price || !was || !off || !Array.isArray(sizes)) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -41,6 +41,8 @@ export async function POST(req: NextRequest) {
         off: off as string,
         description: typeof description === "string" ? sanitizeRichText(description) : "",
         sizes,
+        colors: Array.isArray(colors) ? colors.filter((c): c is string => typeof c === "string" && c.trim().length > 0).map((c) => c.trim().slice(0, 80)).slice(0, 40) : [],
+        sizeChart: typeof sizeChart === "string" ? sizeChart.slice(0, 5000) : "",
         lpHeadline: typeof lpHeadline === "string" ? lpHeadline : "",
         lpMeasurementImage: typeof lpMeasurementImage === "string" ? lpMeasurementImage : "",
         lpDetails: typeof lpDetails === "string" ? lpDetails : "",

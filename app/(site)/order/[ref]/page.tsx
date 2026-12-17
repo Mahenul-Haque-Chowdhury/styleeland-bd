@@ -13,6 +13,7 @@ type OrderDetail = {
   productName: string;
   productSlot?: string;
   size: string;
+  color?: string;
   qty: number;
   total: string;
   deliveryFee: number;
@@ -242,7 +243,7 @@ export default function OrderConfirmationPage() {
         </div>
         <div className="flex items-center justify-between">
           <span className="text-sm text-muted">Product</span>
-          <span className="text-sm font-semibold">{order.productName} ({order.size})</span>
+          <span className="text-right text-sm font-semibold">{order.productName} ({[order.size, order.color].filter(Boolean).join(", ")})</span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-sm text-muted">Quantity</span>

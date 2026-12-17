@@ -7,6 +7,7 @@ type TrackedOrder = {
   ref: string;
   productName: string;
   size: string;
+  color?: string;
   qty: number;
   total: string;
   status: string;
@@ -91,6 +92,7 @@ export default function TrackOrderPage() {
               <div className="text-sm font-semibold text-ink">{o.productName}</div>
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted">
                 <span>Size {o.size}</span>
+                {o.color && <span>{o.color}</span>}
                 <span>Qty {o.qty}</span>
                 <span className="font-semibold text-ink">{o.total}</span>
               </div>

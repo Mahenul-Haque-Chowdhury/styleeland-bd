@@ -65,6 +65,11 @@ model Product {
   description String  @default("")
   sizes     String[]
   outOfStockSizes String[] @default([])
+  // Colour options shown as a picker (required when there are 2+). Empty =
+  // no colour choice. sizeChart is CSV text: first line is the header row,
+  // e.g. "Size, Chest, Length\n34, 36, 26". Empty = no size chart button.
+  colors    String[] @default([])
+  sizeChart String   @default("")
   image     String?
   images    String[] @default([])
   active    Boolean  @default(true)
@@ -102,6 +107,7 @@ model Order {
   productSlot   String
   productName   String
   size          String
+  color         String      @default("")
   qty           Int
   total         String
   deliveryFee   Int         @default(0)

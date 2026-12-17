@@ -22,7 +22,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       const res = await fetch("/api/orders", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...details,
-          items: lines.map((line) => ({ productSlot: line.product.slot, size: line.size, qty: line.qty, quotedPrice: line.product.price })),
+          items: lines.map((line) => ({ productSlot: line.product.slot, size: line.size, color: line.color ?? "", qty: line.qty, quotedPrice: line.product.price })),
           fbp, fbc, fbEventSourceUrl: typeof window !== "undefined" ? window.location.href : undefined,
           isCheckoutPrimary: true,
         }),

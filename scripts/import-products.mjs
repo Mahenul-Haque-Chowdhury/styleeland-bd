@@ -22,9 +22,12 @@ const CAT = {
   "men-joggers": "Joggers",
 };
 const GROUPS = ["Best Seller", "New Arrival", "Combo Offers"];
-// Products get standard slots p1..pN in export order; the old ids live on in
-// data/legacy-product-slots.json, which next.config.ts uses for redirects.
-const SLOTS = JSON.parse(fs.readFileSync("data/legacy-product-slots.json", "utf8"));
+// Product URLs are built from the product name ("/product/check-lungi").
+// Earlier slots (the old site's ids, then p1..pN) are kept in
+// data/legacy-product-slots.json so next.config.ts can redirect them.
+const slugify = (t) =>
+  t.toLowerCase().replace(/['\u2019]/g, "").replace(/\+/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const redirects = {};
 const bestsellers = new Set(data.bestsellers?.ids ?? []);
 // The old site's copy uses em/en dashes ("Socks — 1 Box"); the new site uses
 // commas instead. Line breaks are kept.
@@ -65,13 +68,18 @@ for (const [i, p] of data.products.entries()) {
     description: (DESC_FIX[p.id] ?? []).reduce((t, [a, b]) => t.replace(a, b), clean(p.desc)),
     sizes,
     outOfStockSizes,
+    // The export's size charts are mostly empty/garbled cells, so they are
+    // not imported: add real ones in the admin (Size chart field).
+    colors: (p.colors ?? []).map((c) => clean(String(c))).filter(Boolean),
     active: p.inStock !== false,
     sortOrder: i,
   };
-  const slot = SLOTS[p.id];
-  if (!slot) throw new Error(`No slot for ${p.id} in data/legacy-product-slots.json`);
-  // A row imported before the rename still has the old id as its slot.
-  await prisma.product.updateMany({ where: { slot: p.id }, data: { slot } });
+  const slot = slugify(fields.name);
+  const previous = [p.id, `p${i + 1}`].filter((s) => s !== slot);
+  if (Object.values(redirects).includes(slot)) throw new Error(`Duplicate slot ${slot}`);
+  for (const old of previous) redirects[old] = slot;
+  // Rows imported earlier still carry an old slot: rename them in place.
+  await prisma.product.updateMany({ where: { slot: { in: previous } }, data: { slot } });
   await prisma.product.upsert({
     where: { slot },
     update: fields,
@@ -80,5 +88,6 @@ for (const [i, p] of data.products.entries()) {
   n++;
   console.log(`${slot.padEnd(4)} ${group.padEnd(12)} ${cat.padEnd(30)} (was ${p.id})`);
 }
+fs.writeFileSync("data/legacy-product-slots.json", JSON.stringify(redirects, null, 2) + "\n");
 console.log(`\nimported ${n} products, total in DB: ${await prisma.product.count()}`);
 await prisma.$disconnect();

@@ -9,6 +9,8 @@ export type CartLine = {
   key: string;
   product: Product;
   size: string;
+  /** Chosen colour, "" when the product has no colour options. */
+  color: string;
   qty: number;
 };
 
@@ -16,7 +18,7 @@ type CartContextValue = {
   lines: CartLine[];
   count: number;
   subtotal: string;
-  addToCart: (product: Product, size: string, qty?: number) => void;
+  addToCart: (product: Product, size: string, qty?: number, color?: string) => void;
   removeLine: (key: string) => void;
   setQty: (key: string, qty: number) => void;
   clearCart: () => void;
@@ -32,7 +34,8 @@ function loadStoredLines(): CartLine[] {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    // Lines saved before colours existed have no `color`: default it.
+    return Array.isArray(parsed) ? parsed.map((l: CartLine) => ({ ...l, color: l.color ?? "" })) : [];
   } catch {
     return [];
   }
@@ -61,14 +64,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       lines,
       count: lines.reduce((n, l) => n + l.qty, 0),
       subtotal: formatTk(subtotalNum),
-      addToCart: (product, size, qty = 1) => {
-        const key = `${product.slot}-${size}`;
+      addToCart: (product, size, qty = 1, color = "") => {
+        const key = `${product.slot}-${size}-${color}`;
         setLines((prev) => {
           const existing = prev.find((l) => l.key === key);
           if (existing) {
             return prev.map((l) => (l.key === key ? { ...l, qty: l.qty + qty } : l));
           }
-          return [...prev, { key, product, size, qty }];
+          return [...prev, { key, product, size, color, qty }];
         });
         mpTrackDedup("AddToCart", {
           content_ids: [product.slot],

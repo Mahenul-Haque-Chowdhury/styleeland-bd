@@ -214,7 +214,10 @@ export default function CartPage() {
                         <Link href={`/product/${l.product.slot}`} className="line-clamp-2 text-[14.5px] font-semibold leading-snug text-ink">
                           {l.product.name}
                         </Link>
-                        <span className="mt-1 inline-flex rounded-full bg-paper px-2.5 py-0.5 text-[12px] text-muted">Size {l.size}</span>
+                        <span className="mt-1 flex flex-wrap gap-1.5">
+                          <span className="inline-flex rounded-full bg-paper px-2.5 py-0.5 text-[12px] text-muted">Size {l.size}</span>
+                          {l.color && <span className="inline-flex rounded-full bg-paper px-2.5 py-0.5 text-[12px] text-muted">{l.color}</span>}
+                        </span>
                       </div>
                       <button
                         onClick={() => removeLine(l.key)}

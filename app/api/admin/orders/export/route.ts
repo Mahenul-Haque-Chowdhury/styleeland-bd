@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   let cancelled = false;
   const stream = new ReadableStream({
     start(controller) {
-      controller.enqueue(encoder.encode("\uFEFF" + csvRow(["Ref", "Customer", "Phone", "Address", "Product", "Size", "Qty", "Total", "Delivery Fee", "Status", "Customer Note", "Internal Note", "Placed"])));
+      controller.enqueue(encoder.encode("\uFEFF" + csvRow(["Ref", "Customer", "Phone", "Address", "Product", "Size", "Colour", "Qty", "Total", "Delivery Fee", "Status", "Customer Note", "Internal Note", "Placed"])));
     },
     async pull(controller) {
       try {
@@ -27,7 +27,7 @@ export async function GET(req: Request) {
           ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
         });
         if (cancelled) return;
-        for (const o of orders) controller.enqueue(encoder.encode(csvRow([o.ref, o.name, o.phone, o.addr, o.productName, o.size, o.qty, o.total, o.deliveryFee, o.status, o.note, o.internalNote, o.createdAt.toISOString()])));
+        for (const o of orders) controller.enqueue(encoder.encode(csvRow([o.ref, o.name, o.phone, o.addr, o.productName, o.size, o.color, o.qty, o.total, o.deliveryFee, o.status, o.note, o.internalNote, o.createdAt.toISOString()])));
         if (orders.length < 500) controller.close();
         else cursor = orders[orders.length - 1].id;
       } catch (err) { if (!cancelled) controller.error(err); }

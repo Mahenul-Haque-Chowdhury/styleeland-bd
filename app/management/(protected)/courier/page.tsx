@@ -5,7 +5,7 @@ import { apiPost } from "@/lib/adminApi";
 import { COURIER_STATUS_LABELS, trackingUrl } from "@/lib/courierLabels";
 
 type Row = {
-  id: string; ref: string; name: string; phone: string; addr: string; productName: string; size: string; qty: number;
+  id: string; ref: string; name: string; phone: string; addr: string; productName: string; size: string; color?: string; qty: number;
   total: string; deliveryFee: number; codAmount: number; status: string; createdAt: string;
   courierConsignmentId: string | null; courierTrackingCode: string | null; courierStatus: string | null;
   courierSentAt: string | null; courierCheckedAt: string | null;
@@ -242,7 +242,7 @@ export default function CourierPage() {
                       <td className="px-4 py-3.5">
                         <div className="font-semibold text-[#1d63c9]">{r.ref}</div>
                         <div className="mt-0.5 text-[12px] text-[#6b7689]">
-                          {r.productName} · {r.size} × {r.qty}
+                          {r.productName} · {r.size}{r.color ? ` · ${r.color}` : ""} × {r.qty}
                         </div>
                       </td>
                       <td className="px-4 py-3.5">
