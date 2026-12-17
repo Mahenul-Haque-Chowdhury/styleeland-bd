@@ -30,7 +30,7 @@ export default function PrivacyPage() {
       <ul className="m-0 list-disc space-y-1 pl-5">
         <li>ব্যবসার নাম: Stylee Land</li>
         <li>🌐 ওয়েবসাইট: www.styleeland.com</li>
-        <li>📧 ইমেইল: info@styleelandbd.com</li>
+        <li>📧 ইমেইল: styleeland24@gmail.com</li>
         <li>📞 WhatsApp &amp; Call: +880 1577-184053</li>
         <li>📍 ঠিকানা: Majukhan, Pubail, Gazipur</li>
       </ul>
@@ -145,7 +145,7 @@ export default function PrivacyPage() {
       <ul className="m-0 list-disc space-y-1 pl-5">
         <li>Business Name: Stylee Land</li>
         <li>🌐 Website: www.styleeland.com</li>
-        <li>📧 Email: info@styleelandbd.com</li>
+        <li>📧 Email: styleeland24@gmail.com</li>
         <li>📞 WhatsApp &amp; Call: +880 1577-184053</li>
         <li>📍 Address: Majukhan, Pubail, Gazipur</li>
       </ul>

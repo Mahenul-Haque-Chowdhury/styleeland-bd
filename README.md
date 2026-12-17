@@ -3,7 +3,7 @@
 Direct-order fashion storefront for Bangladesh with cash on delivery, plus an admin panel at `/management`.
 
 - Site: https://styleeland.com
-- Email: info@styleelandbd.com
+- Email: styleeland24@gmail.com
 - Phone and WhatsApp: 01577184053
 - Facebook: https://www.facebook.com/styleeLandbd
 - Address: Majukhan, Pubail, Gazipur

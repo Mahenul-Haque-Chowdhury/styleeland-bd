@@ -47,7 +47,7 @@ export default function ReturnsPage() {
       <p className="m-0">পণ্য পাওয়ার ৭ দিনের মধ্যে নিচের যেকোনো মাধ্যমে আমাদের জানান:</p>
       <ul className="m-0 list-disc space-y-1 pl-5">
         <li>📞 WhatsApp &amp; Call: +880 1577-184053</li>
-        <li>📧 Email: info@styleelandbd.com</li>
+        <li>📧 Email: styleeland24@gmail.com</li>
         <li>🌐 Website: www.styleeland.com</li>
         <li>📩 Facebook Page: Stylee Land</li>
       </ul>
@@ -138,7 +138,7 @@ export default function ReturnsPage() {
       <p className="m-0">Contact our support channels within 7 days of delivery:</p>
       <ul className="m-0 list-disc space-y-1 pl-5">
         <li>📞 WhatsApp &amp; Call: +880 1577-184053</li>
-        <li>📧 Email: info@styleelandbd.com</li>
+        <li>📧 Email: styleeland24@gmail.com</li>
         <li>🌐 Website: www.styleeland.com</li>
         <li>📩 Facebook Page: Stylee Land</li>
       </ul>

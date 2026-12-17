@@ -28,7 +28,7 @@ export default function AboutPage() {
       </dl>
       <h2>Get in touch</h2>
       <p>
-        Email <a href="mailto:info@styleelandbd.com" className="font-semibold text-ink underline">info@styleelandbd.com</a> or
+        Email <a href="mailto:styleeland24@gmail.com" className="font-semibold text-ink underline">styleeland24@gmail.com</a> or
         call <a href="tel:+8801577184053" className="font-semibold text-ink underline">01577184053</a>.
         <br />
         Address: Majukhan, Pubail, Gazipur

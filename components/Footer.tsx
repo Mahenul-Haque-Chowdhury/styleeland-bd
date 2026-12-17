@@ -121,8 +121,8 @@ export async function Footer() {
           <p className="m-0 text-[13px] leading-relaxed">
             <strong className="text-paper">Email</strong>
             <br />
-            <a href="mailto:info@styleelandbd.com" className="vs-underline self-start text-paper/78 hover:text-paper">
-              info@styleelandbd.com
+            <a href="mailto:styleeland24@gmail.com" className="vs-underline self-start text-paper/78 hover:text-paper">
+              styleeland24@gmail.com
             </a>
           </p>
           <p className="m-0 text-[13px] leading-relaxed">
