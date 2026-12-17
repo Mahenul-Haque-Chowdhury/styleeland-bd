@@ -52,7 +52,7 @@ The old site will be taken down once this upgrade is complete.
 
 ### 3. Launch setup
 - [ ] Production database and Vercel hosting; strong `ADMIN_PASSWORD`
-- [ ] Cloudflare R2 keys (`R2_*`); admin image upload needs them
+- [x] Cloudflare R2: bucket `styleeland`, public URL pub-511723710cf14cb5b0bedab57f62a396.r2.dev, keys in local `.env` (add the same to Vercel; switch to a custom domain at launch)
 - [ ] Resend key for new-order emails
 - [ ] Steadfast `STEADFAST_API_KEY` / `STEADFAST_SECRET_KEY`. Test one real order; confirm the
       base URL (`portal.packzy.com` vs `portal.steadfast.com.bd`) and header names
