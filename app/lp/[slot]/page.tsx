@@ -81,7 +81,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
 
   return (
     <div className="site-root min-h-screen bg-paper pb-24">
-      {/* Focused header for ad traffic: brand and contact only. No full menu. */}
+      {/* Focused header for ad traffic: brand, website link and contact. No full menu. */}
       <header className="sticky top-0 z-50 bg-ink/95 shadow-[0_8px_30px_-12px_rgba(6,22,44,.6)] backdrop-blur-md">
         <div className="mx-auto flex h-[64px] max-w-[760px] items-center gap-3 px-4">
           <Link href="/" aria-label="Stylee Land BD, home" className="flex min-w-0 items-center gap-2.5">
@@ -92,6 +92,15 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
             </span>
           </Link>
           <div className="ml-auto flex flex-none items-center gap-2">
+            <Link
+              href="/"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold text-paper ring-1 ring-paper/25 transition-colors hover:bg-paper hover:text-ink"
+            >
+              Visit website
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </Link>
             {whatsappNumber && (
               <a
                 href={waLink(whatsappNumber, `আসসালামু আলাইকুম, ${product.name} সম্পর্কে জানতে চাই।`)}
