@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { slugify } from "@/lib/products";
 
 const infoLinks = [
   { label: "About Us", href: "/about" },
@@ -11,9 +12,6 @@ const infoLinks = [
 // TODO(styleeland): confirm footer categories match the Stylee Land catalog.
 const catLinks = ["Joggers", "Polo", "Tee Shirt", "Denim", "Half Pant", "Socks"];
 
-function slugify(name: string) {
-  return name.toLowerCase().replace(/\s+/g, "-");
-}
 
 const social = [
   {

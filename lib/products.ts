@@ -10,8 +10,15 @@ export const announcements = [
   "New arrivals just dropped",
 ];
 
+// URL-safe slug: "Home & LifeStyle Accessories" -> "home-lifestyle-accessories",
+// "Women's Denim" -> "womens-denim". Characters like & or ' would otherwise
+// be percent-encoded by the router and never match a category.
 export function slugify(name: string): string {
-  return name.toLowerCase().replace(/\s+/g, "-");
+  return name
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
@@ -86,7 +93,7 @@ const getCategoriesCached = unstable_cache(
       parent: c.parent ?? null,
     }));
   },
-  ["get-categories-v2"],
+  ["get-categories-v3"],
   { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
 );
 

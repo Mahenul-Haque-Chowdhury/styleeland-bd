@@ -9,10 +9,8 @@ import { ImagePlaceholder } from "./ImagePlaceholder";
 import { useCart } from "./CartProvider";
 import { SearchPanel } from "./SearchPanel";
 import { useAnimatedOpen } from "@/lib/useAnimatedOpen";
+import { slugify } from "@/lib/products";
 
-function slugify(name: string) {
-  return name.toLowerCase().replace(/\s+/g, "-");
-}
 
 const navItem =
   "flex h-10 items-center whitespace-nowrap rounded-full px-3.5 text-[14px] font-medium text-paper/85 transition-colors hover:bg-white/10 hover:text-paper focus-visible:outline-2 focus-visible:outline-accent-tint";
