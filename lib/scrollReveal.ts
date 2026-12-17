@@ -19,14 +19,19 @@ function getObserver(): IntersectionObserver {
 /**
  * Scans the document for [data-reveal] elements not yet observed and
  * watches them. Safe to call repeatedly (e.g. after route changes) --
- * already-visible or already-watched elements are skipped via a data
- * attribute marker.
+ * already-visible or already-watched elements are skipped.
  */
+// Tracked in memory, not with a DOM attribute: a scan can run before a
+// streamed Suspense boundary (e.g. /search) hydrates, and an attribute added
+// then makes React report a hydration mismatch.
+const bound = new WeakSet<Element>();
+
 export function scanForReveals(root: ParentNode = document) {
-  const els = root.querySelectorAll<HTMLElement>("[data-reveal]:not([data-reveal-bound]), [data-reveal-group]:not([data-reveal-bound])");
+  const els = root.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal-group]");
   const obs = getObserver();
   els.forEach((el) => {
-    el.setAttribute("data-reveal-bound", "");
+    if (bound.has(el)) return;
+    bound.add(el);
     obs.observe(el);
   });
 }

@@ -4,10 +4,11 @@ import type { Product as PrismaProduct } from "@prisma/client";
 
 export type Product = PrismaProduct;
 
+// Announcement bar. Keep these true: they must match checkout (fees in lib/deliveryZone.ts).
 export const announcements = [
-  "Winter sale, up to 55% off",
-  "Free delivery over Tk 2,000",
-  "New arrivals just dropped",
+  "Cash on delivery all over Bangladesh",
+  "Check your parcel before you pay",
+  "Delivery Tk 70 inside Dhaka, Tk 120 outside",
 ];
 
 // URL-safe slug: "Home & LifeStyle Accessories" -> "home-lifestyle-accessories",

@@ -1,7 +1,7 @@
 const items = [
   {
     title: "Quality guaranteed",
-    text: "Premium fabrics, stitched and checked piece by piece.",
+    text: "Hand-picked fabrics, checked piece by piece before they ship.",
     icon: (
       <>
         <path d="M12 3l7 3v5.5c0 4.2-2.8 7.6-7 9.5-4.2-1.9-7-5.3-7-9.5V6l7-3Z" />
@@ -10,8 +10,8 @@ const items = [
     ),
   },
   {
-    title: "Support 24/7",
-    text: "Call or WhatsApp us any hour, we answer.",
+    title: "Real people, quick replies",
+    text: "Call or WhatsApp us and we get back to you fast.",
     icon: (
       <>
         <path d="M4 12a8 8 0 0 1 16 0v5a3 3 0 0 1-3 3h-2" />
@@ -32,7 +32,7 @@ const items = [
   },
   {
     title: "Fast delivery",
-    text: "Inside Dhaka 24 to 48h, outside 2 to 4 days.",
+    text: "Inside Dhaka 1 to 3 days, outside 2 to 5 days.",
     icon: (
       <>
         <path d="M2.5 16V7h11v9" />
