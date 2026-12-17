@@ -22,6 +22,9 @@ const CAT = {
   "men-joggers": "Joggers",
 };
 const GROUPS = ["Best Seller", "New Arrival", "Combo Offers"];
+// Products get standard slots p1..pN in export order; the old ids live on in
+// data/legacy-product-slots.json, which next.config.ts uses for redirects.
+const SLOTS = JSON.parse(fs.readFileSync("data/legacy-product-slots.json", "utf8"));
 const bestsellers = new Set(data.bestsellers?.ids ?? []);
 const tk = (n) => "Tk " + Number(n).toLocaleString("en-US");
 
@@ -55,13 +58,17 @@ for (const [i, p] of data.products.entries()) {
     active: p.inStock !== false,
     sortOrder: i,
   };
+  const slot = SLOTS[p.id];
+  if (!slot) throw new Error(`No slot for ${p.id} in data/legacy-product-slots.json`);
+  // A row imported before the rename still has the old id as its slot.
+  await prisma.product.updateMany({ where: { slot: p.id }, data: { slot } });
   await prisma.product.upsert({
-    where: { slot: p.id },
+    where: { slot },
     update: fields,
-    create: { slot: p.id, ...fields, image: null, images: [] },
+    create: { slot, ...fields, image: null, images: [] },
   });
   n++;
-  console.log(`${group.padEnd(12)} ${cat.padEnd(30)} ${p.id}`);
+  console.log(`${slot.padEnd(4)} ${group.padEnd(12)} ${cat.padEnd(30)} (was ${p.id})`);
 }
 console.log(`\nimported ${n} products, total in DB: ${await prisma.product.count()}`);
 await prisma.$disconnect();

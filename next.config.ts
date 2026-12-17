@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import legacyProductSlots from "./data/legacy-product-slots.json";
 
 // Static assets in /public that never change content without a filename change.
 // One year, immutable: browsers and the CDN keep them and stop re-fetching on
@@ -43,6 +44,16 @@ const nextConfig: NextConfig = {
           ]
         : []),
     ],
+  },
+
+  // Old styleeland.com served products at the root (/vneck-tee). Send those
+  // links, and any /product/<old-id>, to the new standard slots (/product/p1).
+  async redirects() {
+    return Object.entries(legacyProductSlots as Record<string, string>).flatMap(([oldId, slot]) => [
+      { source: `/${oldId}`, destination: `/product/${slot}`, permanent: true },
+      // Skip when the old id already equals the new slot ("p5"): that rule would loop.
+      ...(oldId === slot ? [] : [{ source: `/product/${oldId}`, destination: `/product/${slot}`, permanent: true }]),
+    ]);
   },
 
   async headers() {
