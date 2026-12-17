@@ -51,7 +51,9 @@ The old site will be taken down once this upgrade is complete.
 - [ ] `og.jpg`, favicons and app icons made from the badge
 
 ### 3. Launch setup
-- [ ] Production database and Vercel hosting; strong `ADMIN_PASSWORD`
+- [x] Production database: Supabase project `styleeland` (hkptzrgtnfuhsokvryxy, Frankfurt). Tables pushed, RLS on for every table (no policies, the app connects as owner), 22 categories + 16 products seeded. Connection strings in `.env.production.local` (gitignored); add the same `DATABASE_URL` / `DIRECT_URL` to Vercel
+- [ ] Vercel hosting (pick region fra1 to sit next to the database); strong `ADMIN_PASSWORD`
+- Schema changes: after `npx prisma db push` locally, push to Supabase too (load `.env.production.local`, run `npx prisma db push --skip-generate`), then enable RLS on any new table
 - [x] Cloudflare R2: bucket `styleeland`, public URL pub-511723710cf14cb5b0bedab57f62a396.r2.dev, keys in local `.env` (add the same to Vercel; switch to a custom domain at launch)
 - [ ] Resend key for new-order emails
 - [ ] Steadfast `STEADFAST_API_KEY` / `STEADFAST_SECRET_KEY`. Test one real order; confirm the
