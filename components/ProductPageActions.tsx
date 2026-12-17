@@ -67,6 +67,24 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
   const callDigits = normalizeBdNumber(whatsappNumber || DEFAULT_WHATSAPP_NUMBER);
   const callLocal = callDigits.startsWith("880") ? "0" + callDigits.slice(3) : callDigits;
 
+  // "Added" confirmation on the Add to bag button; resets after a moment.
+  const [added, setAdded] = useState(false);
+  useEffect(() => {
+    if (!added) return;
+    const t = setTimeout(() => setAdded(false), 2200);
+    return () => clearTimeout(t);
+  }, [added]);
+
+  function handleAddToBag() {
+    if (disabled) return;
+    if (needSize || needColor) {
+      setSizeWarn(true);
+      return;
+    }
+    addToCart(product, size, qty, color);
+    setAdded(true);
+  }
+
   function handleBuyNow() {
     if (disabled) return;
     if (needSize || needColor) {
@@ -163,16 +181,43 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
       </div>
 
       <div className="flex flex-col gap-2.5 pt-1">
-        <button
-          onClick={handleBuyNow}
-          disabled={disabled}
-          className="vs-pressable flex w-full items-center justify-center gap-2 rounded-full bg-ink p-4 text-[15px] font-semibold text-paper shadow-card-hover outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-45"
-        >
-          Buy Now
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </button>
+        <div className="grid grid-cols-[2fr_3fr] gap-2.5">
+          <button
+            onClick={handleAddToBag}
+            disabled={disabled}
+            aria-live="polite"
+            className={`vs-pressable flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-4 text-[13.5px] font-semibold outline-none ring-1 transition-colors focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-45 ${
+              added ? "bg-emerald-50 text-emerald-700 ring-emerald-500/40" : "bg-white text-ink ring-ink hover:bg-ink hover:text-paper"
+            }`}
+          >
+            {added ? (
+              <>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden>
+                  <path d="m5 12 5 5 9-10" />
+                </svg>
+                Added
+              </>
+            ) : (
+              <>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden>
+                  <path d="M6 7h12l-1 13H7L6 7Z" />
+                  <path d="M9 7a3 3 0 0 1 6 0" />
+                </svg>
+                Add to bag
+              </>
+            )}
+          </button>
+          <button
+            onClick={handleBuyNow}
+            disabled={disabled}
+            className="vs-pressable flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink p-4 text-[16.5px] font-bold text-paper shadow-card-hover outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-45"
+          >
+            Buy Now
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
 
         <a
           href={disabled ? undefined : waHref}
