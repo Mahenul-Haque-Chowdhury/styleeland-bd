@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { slugify } from "@/lib/products";
+import { getCategories } from "@/lib/products";
 
 const infoLinks = [
   { label: "About Us", href: "/about" },
@@ -9,8 +9,7 @@ const infoLinks = [
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
-// TODO(styleeland): confirm footer categories match the Stylee Land catalog.
-const catLinks = ["Joggers", "Polo", "Tee Shirt", "Denim", "Half Pant", "Socks"];
+// Social links still set to "#" (no account yet) are hidden until filled in.
 
 
 const social = [
@@ -54,7 +53,18 @@ const social = [
   },
 ];
 
-export function Footer() {
+export async function Footer() {
+  // Departments from the DB (Men, Women, Kids, Home...), so the footer follows the catalog.
+  const departments = (await getCategories()).filter((c) => !c.parent);
+  const catLinks = [
+    ...departments.map((c) => ({
+      label: c.name.replace(/\s*accessories$/i, "").replace("LifeStyle", "Lifestyle"),
+      href: `/shop/${c.slot.replace(/^cat-/, "")}`,
+    })),
+    { label: "Combo offers", href: "/combo" },
+    { label: "Shop all", href: "/shop" },
+  ];
+
   return (
     <footer className="bg-ink text-paper/78">
       <div
@@ -73,7 +83,7 @@ export function Footer() {
             Hand-picked fashion for the whole family, from Gazipur since 2018. Every piece checked by hand.
           </p>
           <div className="mt-1.5 flex gap-2.5">
-            {social.map((s) => (
+            {social.filter((s) => s.href !== "#").map((s) => (
               <a
                 key={s.name}
                 href={s.href}
@@ -100,8 +110,8 @@ export function Footer() {
         <div className="flex flex-col gap-3">
           <div className="mb-1 text-[11px] font-bold uppercase tracking-[.22em] text-paper">Category</div>
           {catLinks.map((l) => (
-            <a key={l} href={`/shop/${slugify(l)}`} className="vs-underline self-start text-[13.5px] text-paper/78">
-              {l}
+            <a key={l.href} href={l.href} className="vs-underline self-start text-[13.5px] text-paper/78">
+              {l.label}
             </a>
           ))}
         </div>

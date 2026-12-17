@@ -387,7 +387,7 @@ export function Header({
             <div className="border-t border-white/10 px-5 py-4">
               <p className="m-0 text-[12px] text-paper/55">Cash on delivery · Nationwide, Bangladesh</p>
               <div className="mt-3 flex gap-2.5">
-                {SOCIAL_LINKS.map((s) => (
+                {SOCIAL_LINKS.filter((s) => s.href !== "#").map((s) => (
                   <a
                     key={s.name}
                     href={s.href}
