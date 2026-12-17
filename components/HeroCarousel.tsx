@@ -37,7 +37,7 @@ export function HeroCarousel({
           <div
             key={s.id}
             aria-hidden={i !== slide}
-            className={`relative w-full ${compact ? "h-full min-h-[420px]" : "h-[78vh] max-h-[760px] min-h-[460px]"} transition-opacity duration-1000 ease-out ${
+            className={`relative w-full ${compact ? "h-full min-h-[420px]" : "h-[56vh] max-h-[540px] min-h-[360px]"} transition-opacity duration-1000 ease-out ${
               i === slide ? "opacity-100" : "pointer-events-none absolute inset-0 opacity-0"
             }`}
             onContextMenu={(e) => s.image && e.preventDefault()}
@@ -63,7 +63,7 @@ export function HeroCarousel({
               {s.title && (
                 <Title
                   className="m-0 max-w-[14ch] whitespace-pre-line font-display text-paper"
-                  style={{ fontSize: compact ? "clamp(34px,4vw,60px)" : "clamp(44px,7vw,112px)", lineHeight: 0.95 }}
+                  style={{ fontSize: compact ? "clamp(34px,4vw,60px)" : "clamp(36px,5vw,76px)", lineHeight: 0.98 }}
                 >
                     {s.title}
                 </Title>

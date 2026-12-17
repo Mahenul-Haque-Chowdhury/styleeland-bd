@@ -3,6 +3,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { Departments } from "@/components/home/Departments";
 import { BrandStory } from "@/components/home/BrandStory";
 import { Reviews } from "@/components/home/Reviews";
+import { CategoryPills } from "@/components/home/CategoryPills";
 import { ProductCard } from "@/components/ProductCard";
 import { TrustRow } from "@/components/TrustRow";
 import { getProductsGroupedByGroup, getHeroSlides } from "@/lib/products";
@@ -28,19 +29,7 @@ export default async function Home() {
     <>
       <HomeHero slides={heroSlides} featured={featured} />
 
-      {/* Promise strip */}
-      <div className="mx-auto max-w-[1600px] px-3 pt-3 sm:px-5 sm:pt-4">
-        <ul className="no-scrollbar m-0 flex list-none gap-2 overflow-x-auto rounded-full bg-white p-1.5 ring-1 ring-card-line">
-          {["Cash on delivery", "Ships within 12 hours", "Nationwide delivery", "Easy size exchange", "Hand-checked quality"].map((t) => (
-            <li key={t} className="flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-ink">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
-              {t}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <Departments />
+      <CategoryPills />
 
       {groupedSections.map((section, i) => {
         const key = section.name.trim().toLowerCase();
@@ -49,8 +38,8 @@ export default async function Home() {
         const viewAllLabel = isCombo ? "All combos" : key === "best seller" ? "Shop all" : "View all";
         // Alternate sections sit on a white panel so a long home page has rhythm.
         const panel = i % 2 === 1;
-        return (
-          <section key={section.name} className="mx-auto max-w-[1600px] px-3 pt-16 sm:px-5 sm:pt-20">
+        return [
+          <section key={section.name} className={`mx-auto max-w-[1600px] px-3 sm:px-5 ${i === 0 ? "pt-8 sm:pt-10" : "pt-14 sm:pt-16"}`}>
             <div className={panel ? "rounded-[32px] bg-white px-3 py-8 ring-1 ring-card-line sm:px-8 sm:py-12" : "px-1 sm:px-0"}>
               <div data-reveal className="mb-8 flex items-end justify-between gap-5 px-1">
                 <div>
@@ -78,8 +67,8 @@ export default async function Home() {
                 ))}
               </div>
             </div>
-          </section>
-        );
+          </section>,
+        ].concat(i === 0 ? [<Departments key="departments" />] : []);
       })}
 
       <Reviews />

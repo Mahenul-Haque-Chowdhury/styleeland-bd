@@ -53,7 +53,7 @@ export async function Departments() {
   if (groups.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-[1600px] px-3 pt-14 sm:px-5 sm:pt-20">
+    <section className="mx-auto max-w-[1600px] px-3 pt-14 sm:px-5 sm:pt-16">
       <div data-reveal className="mb-7 flex flex-wrap items-end justify-between gap-4 px-2 sm:px-0">
         <div>
           <div className="eyebrow mb-2">Shop by department</div>
@@ -66,15 +66,14 @@ export async function Departments() {
         </p>
       </div>
 
-      <div data-reveal-group className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-[280px_280px]">
+      <div data-reveal-group className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {groups.map((g, i) => {
           const tone = TONES[i % TONES.length];
-          const big = i === 0;
           return (
             <div
               key={g.slot}
               className={`group relative isolate overflow-hidden rounded-[26px] ${tone.bg} ${
-                big ? "col-span-2 min-h-[300px] lg:row-span-2" : i === 1 ? "col-span-2 min-h-[220px]" : "min-h-[220px]"
+                i < 2 ? "col-span-2 min-h-[190px] lg:col-span-1 lg:min-h-[230px]" : "min-h-[190px] lg:min-h-[230px]"
               }`}
             >
               <Link href={href(g.slot)} className="absolute inset-0 z-0" aria-label={`Shop ${g.name}`} />
@@ -88,7 +87,7 @@ export async function Departments() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className={`pointer-events-none absolute -bottom-6 -right-6 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-rotate-6 group-hover:scale-105 ${tone.icon} ${
-                  big ? "h-[62%] w-[62%]" : "h-[58%] w-[58%] sm:h-[70%] sm:w-[70%]"
+                  "h-[62%] w-[62%]"
                 }`}
               >
                 {iconFor(g.name)}
@@ -112,19 +111,10 @@ export async function Departments() {
                 <div className="flex flex-col gap-4">
                   <h3
                     className={`m-0 max-w-[12ch] font-display ${tone.text}`}
-                    style={{ fontSize: big ? "clamp(40px,5vw,76px)" : "clamp(26px,2.4vw,36px)", lineHeight: 0.98 }}
+                    style={{ fontSize: "clamp(26px,2.4vw,36px)", lineHeight: 0.98 }}
                   >
                     {g.name.replace(/\s*accessories$/i, "").replace("LifeStyle", "Lifestyle")}
                   </h3>
-                  {g.children.length > 0 && (big || i === 1) && (
-                    <div className="pointer-events-auto relative z-[1] hidden max-w-[560px] flex-wrap gap-1.5 sm:flex">
-                      {g.children.slice(0, big ? 8 : 5).map((c) => (
-                        <Link key={c.slot} href={href(c.slot)} className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${tone.pill}`}>
-                          {c.name.replace(/^Women's\s+/, "")}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
                 </div>
               </div>
             </div>

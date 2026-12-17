@@ -19,7 +19,7 @@ export function HomeHero({ slides, featured }: { slides: HeroSlideData[]; featur
     <section className="px-3 pt-3 sm:px-5 sm:pt-5">
       <div className="mx-auto max-w-[1600px]">
         {/* Brand panel */}
-        <div className="relative grid min-h-[520px] overflow-hidden rounded-[32px] bg-ink p-7 text-paper sm:p-10 lg:min-h-[600px] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:p-14">
+        <div className="relative grid overflow-hidden rounded-[24px] bg-ink px-5 py-6 text-paper sm:p-8 lg:min-h-[300px] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.6fr)] lg:px-12 lg:py-9">
           <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-accent/45 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-ink-soft blur-3xl" />
           <div
@@ -39,56 +39,44 @@ export function HomeHero({ slides, featured }: { slides: HeroSlideData[]; featur
             </span>
           </div>
 
-          <div className="relative mt-10">
-            <h1 className="m-0 font-display text-paper" style={{ fontSize: "clamp(42px,5.6vw,84px)", lineHeight: 0.98 }}>
+          <div className="relative mt-5 sm:mt-6">
+            <h1 className="m-0 font-display text-paper" style={{ fontSize: "clamp(30px,3.6vw,54px)", lineHeight: 1.02 }}>
               Everyday style,
               <br />
               <em className="font-display italic text-accent-tint">delivered</em> to your door.
             </h1>
-            <p className="m-0 mt-5 max-w-[440px] text-[15.5px] leading-relaxed text-paper/70">
+            <p className="m-0 mt-3 hidden max-w-[460px] text-[15px] leading-relaxed text-paper/70 sm:block">
               Clothing and lifestyle pieces for the whole family. Pay cash when it arrives, anywhere in Bangladesh.
             </p>
-            <p className="m-0 mt-2 text-[14px] text-paper/50">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
+            <p className="m-0 mt-2 text-[13.5px] text-paper/55">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-2.5">
               <Link
                 href="/shop"
-                className="vs-pressable inline-flex items-center gap-2 rounded-full bg-paper px-7 py-3.5 text-[14px] font-semibold text-ink transition-colors hover:bg-accent hover:text-paper"
+                className="vs-pressable inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3 text-[14px] font-semibold text-ink transition-colors hover:bg-accent hover:text-paper"
               >
-                Shop the collection
+                Shop now
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </Link>
               <Link
                 href="/combo"
-                className="vs-pressable inline-flex items-center rounded-full px-6 py-3.5 text-[14px] font-semibold text-paper ring-1 ring-paper/30 transition-colors hover:bg-paper/10"
+                className="vs-pressable inline-flex items-center rounded-full px-5 py-3 text-[14px] font-semibold text-paper ring-1 ring-paper/30 transition-colors hover:bg-paper/10"
               >
                 Combo offers
               </Link>
             </div>
           </div>
 
-          <dl className="relative mt-10 grid grid-cols-3 gap-3 border-t border-paper/15 pt-6">
-            {[
-              ["COD", "Pay on arrival"],
-              ["64", "Districts served"],
-              ["12h", "Dispatch time"],
-            ].map(([k, v]) => (
-              <div key={v}>
-                <dt className="font-display text-[26px] leading-none text-paper sm:text-[30px]">{k}</dt>
-                <dd className="m-0 mt-1.5 text-[12px] text-paper/55">{v}</dd>
-              </div>
-            ))}
-          </dl>
           </div>
 
           {/* Badge + product showcase, inside the same panel */}
-          <div className="relative mt-10 hidden min-h-[420px] lg:mt-0 lg:block">
+          <div className="relative hidden min-h-[240px] lg:block">
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/30 blur-3xl" />
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-paper/10" />
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[66%] -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-paper/15" />
-            <div className="absolute left-1/2 top-1/2 w-[48%] max-w-[300px] -translate-x-1/2 -translate-y-1/2 drop-shadow-2xl">
+            <div className="absolute left-1/2 top-1/2 w-[44%] max-w-[220px] -translate-x-1/2 -translate-y-1/2 drop-shadow-2xl">
               <Image src="/styleeland-badge.png" alt="" width={600} height={600} priority className="h-auto w-full" />
             </div>
             {picks.map((p, i) => (
