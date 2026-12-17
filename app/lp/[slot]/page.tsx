@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { findProductBySlot, getProductsByGroup, productHasFreeDelivery, productHasCountdown, getSiteSetting, priceToNumber } from "@/lib/products";
+import { findProductBySlot, getProductsByCategory, slugify, productHasFreeDelivery, productHasCountdown, getSiteSetting, priceToNumber } from "@/lib/products";
 import { LandingGallery } from "@/components/LandingGallery";
 import { LandingOrderForm } from "@/components/LandingOrderForm";
 import { LandingVariantPicker } from "@/components/LandingVariantPicker";
@@ -51,9 +51,10 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
   const product = await findProductBySlot(slot);
   if (!product || !product.active) notFound();
 
-  // Colour/style variants: other active products in the same group. Only
-  // render the picker when there's more than one.
-  const variants = product.group ? await getProductsByGroup(product.group) : [];
+  // Style variants: other active products in the same category (e.g. the
+  // two lungis). Not the home-page group: "New Arrival" mixes unrelated
+  // items. Only rendered when there's more than one.
+  const variants = await getProductsByCategory(slugify(product.cat));
   const showVariants = variants.length > 1;
   const freeDelivery = productHasFreeDelivery(product);
   const showCountdown = productHasCountdown(product);
