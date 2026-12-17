@@ -81,7 +81,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
 
   return (
     <div className="site-root min-h-screen bg-paper pb-24">
-      {/* Focused header for ad traffic: brand, contact, order. No full menu. */}
+      {/* Focused header for ad traffic: brand and contact only. No full menu. */}
       <header className="sticky top-0 z-50 bg-ink/95 shadow-[0_8px_30px_-12px_rgba(6,22,44,.6)] backdrop-blur-md">
         <div className="mx-auto flex h-[64px] max-w-[760px] items-center gap-3 px-4">
           <Link href="/" aria-label="Stylee Land BD, home" className="flex min-w-0 items-center gap-2.5">
@@ -105,15 +105,6 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
                 </svg>
               </a>
             )}
-            <a
-              href="#order"
-              className="vs-pressable inline-flex h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-[13.5px] font-semibold text-white shadow-lg transition-colors hover:bg-accent/90"
-            >
-              অর্ডার করুন
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
-                <path d="M12 5v14M6 13l6 6 6-6" />
-              </svg>
-            </a>
           </div>
         </div>
         <ul className="no-scrollbar m-0 flex list-none justify-center gap-4 overflow-x-auto bg-accent px-4 py-1.5 text-[11.5px] font-medium text-white">
