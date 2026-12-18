@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import { mobileVariantUrl } from "@/lib/heroImage";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import type { HeroSlideData } from "@/lib/products";
 
@@ -43,13 +44,10 @@ export function HeroCarousel({
             onContextMenu={(e) => s.image && e.preventDefault()}
           >
             {s.image ? (
-              <Image
+              <HeroImage
                 src={s.image}
                 alt={s.eyebrow || s.title || ""}
-                fill
                 priority={i === 0}
-                sizes="100vw"
-                draggable={false}
                 className={`select-none object-cover transition-transform duration-[7000ms] ease-out [-webkit-touch-callout:none] ${
                   i === slide ? "scale-100" : "scale-[1.06]"
                 }`}
@@ -58,6 +56,13 @@ export function HeroCarousel({
               <ImagePlaceholder label="Hero banner, 1920x840" />
             )}
             <div className="pointer-events-none absolute inset-0" style={{ background: scrim }} />
+            {/* Phones: text covers more of the picture, so deepen the fade behind it. */}
+            {s.image && (
+              <div
+                className="pointer-events-none absolute inset-0 md:hidden"
+                style={{ background: "linear-gradient(to top,rgba(6,22,44,.92) 0%,rgba(6,22,44,.7) 38%,rgba(6,22,44,0) 70%)" }}
+              />
+            )}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-5 p-6 sm:p-10 md:p-14">
               {s.eyebrow && <span className="eyebrow !text-accent-tint">{s.eyebrow}</span>}
               {s.title && (
@@ -107,5 +112,24 @@ export function HeroCarousel({
         )}
       </div>
     </section>
+  );
+}
+
+/**
+ * Art-directed hero image: uploads made through the admin have a phone crop
+ * next to them (x.webp + x-m.webp, see lib/imageOptimize), served below 768px
+ * via <picture>. Older or external images fall back to a single <img>.
+ */
+function HeroImage({ src, alt, priority, className }: { src: string; alt: string; priority: boolean; className: string }) {
+  const mobile = mobileVariantUrl(src);
+  const common = { alt, fill: true, sizes: "100vw", priority, draggable: false, className } as const;
+  if (!mobile) return <Image src={src} {...common} alt={alt} />;
+  const { props: desktop } = getImageProps({ src, ...common });
+  const { props: phone } = getImageProps({ src: mobile, ...common });
+  return (
+    <picture>
+      <source media="(max-width: 767px)" srcSet={phone.srcSet ?? phone.src} />
+      <img {...desktop} alt={alt} />
+    </picture>
   );
 }

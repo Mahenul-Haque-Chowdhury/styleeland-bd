@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { r2Configured, uploadToR2, deleteFromR2, keyFromUrl } from "@/lib/r2";
 import { apiError } from "@/lib/apiError";
+import { optimizeUpload, mobileVariantUrl } from "@/lib/imageOptimize";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 const MAX_SIZE = 8 * 1024 * 1024;
@@ -33,13 +34,15 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const ext = file.type.split("/")[1];
-    const key = `products/${slot}-${Date.now()}.${ext}`;
-    const buffer = Buffer.from(await file.arrayBuffer());
+    // Resized + re-encoded to WebP here (Next's optimiser is off), so the
+    // storefront downloads a small file. Hero uploads also get a phone crop.
+    const safeSlot = slot.replace(/[^a-zA-Z0-9_-]/g, "-").slice(0, 80);
+    const stem = `products/${safeSlot}-${Date.now()}`;
+    const variants = await optimizeUpload(Buffer.from(await file.arrayBuffer()), safeSlot);
 
-    const url = await uploadToR2(key, buffer, file.type);
+    const urls = await Promise.all(variants.map((v) => uploadToR2(`${stem}${v.suffix}.webp`, v.buffer, "image/webp")));
 
-    return NextResponse.json({ url });
+    return NextResponse.json({ url: urls[0], bytes: variants.map((v) => v.buffer.length) });
   } catch (err) {
     return apiError(err, "Upload failed");
   }
@@ -65,6 +68,10 @@ export async function DELETE(req: NextRequest) {
 
   try {
     await deleteFromR2(key);
+    // A hero banner also has a phone-sized copy next to it.
+    const mobile = mobileVariantUrl(url as string);
+    const mobileKey = mobile ? keyFromUrl(mobile) : null;
+    if (mobileKey) await deleteFromR2(mobileKey).catch(() => {});
     return NextResponse.json({ ok: true });
   } catch (err) {
     return apiError(err, "Could not delete image");
