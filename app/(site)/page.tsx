@@ -1,5 +1,6 @@
 import { HomeHero } from "@/components/home/HomeHero";
-import { HeroCarousel } from "@/components/HeroCarousel";
+import { HeroSlider } from "@/components/home/HeroSlider";
+import { HeroBanner } from "@/components/home/HeroBanner";
 import { ShopByCategory } from "@/components/home/ShopByCategory";
 import { ProductSection } from "@/components/home/ProductSection";
 import { BrandStory } from "@/components/home/BrandStory";
@@ -33,7 +34,13 @@ export default async function Home() {
 
   return (
     <>
-      <HomeHero products={women} />
+      {/* Women's slide first, then the banners from the admin's Frontend page. */}
+      <HeroSlider>
+        <HomeHero products={women} />
+        {banners.map((b) => (
+          <HeroBanner key={b.id} slide={b} />
+        ))}
+      </HeroSlider>
       <CategoryPills />
 
       <ProductSection
@@ -45,13 +52,6 @@ export default async function Home() {
       >
         <ShopByCategory products={women} />
       </ProductSection>
-
-      {/* Banners from the admin's Frontend page. */}
-      {banners.length > 0 && (
-        <div className="pt-12 sm:pt-16">
-          <HeroCarousel slides={banners} />
-        </div>
-      )}
 
       <ProductSection title="Men, home & everyday" href="/shop" more="Shop all" products={rest} />
 

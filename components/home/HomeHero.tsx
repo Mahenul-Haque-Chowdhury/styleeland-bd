@@ -14,9 +14,9 @@ export function HomeHero({ products }: { products: Product[] }) {
   const picks = [...chosen, ...withPhoto.filter((p) => !chosen.includes(p))].slice(0, 3);
 
   return (
-    <section className="bg-paper">
+    <section className="h-full bg-paper">
       <div className="mx-auto grid max-w-[1400px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="order-2 flex flex-col justify-center px-4 py-8 sm:px-5 sm:py-12 lg:order-1 lg:py-16 lg:pr-12">
+        <div className="order-2 flex flex-col justify-center px-4 pb-20 pt-8 sm:px-5 sm:pt-12 lg:order-1 lg:py-16 lg:pr-12">
           <h1 className="m-0 font-display text-ink" style={{ fontSize: "clamp(46px,6.4vw,92px)", lineHeight: 0.92 }}>
             Style made
             <br />
