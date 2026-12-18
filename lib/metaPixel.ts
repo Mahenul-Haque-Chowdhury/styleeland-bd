@@ -102,14 +102,26 @@ export function mpSetUser(data: MatchData): void {
  */
 export function mpTrack(event: MetaEvent, params?: Params, eventID?: string): string {
   const id = eventID ?? randomEventId();
-  if (typeof window === "undefined" || typeof window.fbq !== "function") return id;
-  try {
-    if (params) window.fbq("track", event, params, { eventID: id });
-    else window.fbq("track", event, undefined, { eventID: id });
-  } catch {
-    // CAPI can still receive the event when the browser Pixel fails.
-  }
+  if (typeof window === "undefined") return id;
+  whenPixelReady((fbq) => fbq("track", event, params, { eventID: id }));
   return id;
+}
+
+/**
+ * Run `send` once the Pixel stub exists. On a direct landing (every ad click)
+ * page effects run before the `afterInteractive` script, so an event fired on
+ * mount would otherwise be dropped. Gives up after ~6s: Pixel disabled.
+ */
+function whenPixelReady(send: (fbq: NonNullable<Window["fbq"]>) => void, tries = 0): void {
+  if (typeof window.fbq === "function") {
+    try {
+      send(window.fbq);
+    } catch {
+      // CAPI can still receive the event when the browser Pixel fails.
+    }
+  } else if (tries < 40) {
+    setTimeout(() => whenPixelReady(send, tries + 1), 150);
+  }
 }
 
 /** BDT is the store currency; Meta wants an ISO code + numeric value. */
