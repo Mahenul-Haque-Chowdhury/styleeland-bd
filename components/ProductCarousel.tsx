@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ImagePlaceholder } from "./ImagePlaceholder";
+import { thumbUrl } from "@/lib/heroImage";
 
 export function ProductCarousel({ images, alt, offBadge }: { images: string[]; alt: string; offBadge?: string }) {
   const [index, setIndex] = useState(0);
@@ -27,7 +28,7 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
                 aria-current={i === index}
                 className={`vs-pressable relative h-18 w-18 overflow-hidden rounded-[14px] bg-white ring-2 transition-all ${i === index ? "ring-ink" : "ring-transparent opacity-70 hover:opacity-100"}`}
               >
-                <Image src={src} alt="" fill sizes="64px" className="object-cover" />
+                <Image src={thumbUrl(src)} alt="" fill sizes="64px" className="object-cover" />
               </button>
             ))}
           </div>
@@ -95,7 +96,7 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
               aria-current={i === index}
               className={`vs-pressable relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-white ring-2 transition-all ${i === index ? "ring-ink" : "ring-transparent opacity-70"}`}
             >
-              <Image src={src} alt="" fill sizes="64px" className="object-cover" />
+              <Image src={thumbUrl(src)} alt="" fill sizes="64px" className="object-cover" />
             </button>
           ))}
         </div>

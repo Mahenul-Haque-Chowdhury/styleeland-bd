@@ -1,6 +1,7 @@
 // components/home/HomeHero.tsx
 import Image from "next/image";
 import Link from "next/link";
+import { thumbUrl } from "@/lib/heroImage";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import type { HeroSlideData, Product } from "@/lib/products";
 import { priceToNumber, formatTk } from "@/lib/products";
@@ -88,7 +89,7 @@ export function HomeHero({ slides, featured }: { slides: HeroSlideData[]; featur
                 }`}
               >
                 <span className="relative block aspect-[4/5] bg-paper">
-                  <Image src={p.image as string} alt={p.name} fill sizes="210px" className="object-contain" />
+                  <Image src={thumbUrl(p.image as string)} alt={p.name} fill sizes="210px" className="object-contain" />
                 </span>
                 <span className="flex items-center justify-between gap-2 px-3.5 py-2.5">
                   <span className="truncate text-[12.5px] font-semibold text-ink">{p.name}</span>

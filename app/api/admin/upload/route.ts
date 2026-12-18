@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { r2Configured, uploadToR2, deleteFromR2, keyFromUrl } from "@/lib/r2";
 import { apiError } from "@/lib/apiError";
-import { optimizeUpload, mobileVariantUrl } from "@/lib/imageOptimize";
+import { optimizeUpload, variantUrls } from "@/lib/imageOptimize";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 const MAX_SIZE = 8 * 1024 * 1024;
@@ -68,10 +68,11 @@ export async function DELETE(req: NextRequest) {
 
   try {
     await deleteFromR2(key);
-    // A hero banner also has a phone-sized copy next to it.
-    const mobile = mobileVariantUrl(url as string);
-    const mobileKey = mobile ? keyFromUrl(mobile) : null;
-    if (mobileKey) await deleteFromR2(mobileKey).catch(() => {});
+    // Size variants (phone crop, card thumbnail) stored next to the upload.
+    for (const v of variantUrls(url as string)) {
+      const k = keyFromUrl(v);
+      if (k) await deleteFromR2(k).catch(() => {});
+    }
     return NextResponse.json({ ok: true });
   } catch (err) {
     return apiError(err, "Could not delete image");

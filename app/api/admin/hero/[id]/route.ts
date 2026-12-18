@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { deleteFromR2, keyFromUrl } from "@/lib/r2";
-import { mobileVariantUrl } from "@/lib/imageOptimize";
+import { variantUrls } from "@/lib/heroImage";
 import { apiError } from "@/lib/apiError";
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -47,9 +47,10 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
           // best-effort cleanup
         }
       }
-      const mobile = mobileVariantUrl(slide.image);
-      const mobileKey = mobile ? keyFromUrl(mobile) : null;
-      if (mobileKey) await deleteFromR2(mobileKey).catch(() => {});
+      for (const v of variantUrls(slide.image)) {
+        const k = keyFromUrl(v);
+        if (k) await deleteFromR2(k).catch(() => {});
+      }
     }
     await prisma.heroSlide.delete({ where: { id } });
     revalidateTag("frontend", { expire: 0 });

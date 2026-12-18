@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { deleteFromR2, keyFromUrl } from "@/lib/r2";
+import { variantUrls } from "@/lib/heroImage";
 import { apiError } from "@/lib/apiError";
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -85,8 +86,9 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     }
 
     if (category.image) {
-      const key = keyFromUrl(category.image);
-      if (key) {
+      for (const url of [category.image, ...variantUrls(category.image)]) {
+        const key = keyFromUrl(url);
+        if (!key) continue;
         try {
           await deleteFromR2(key);
         } catch {

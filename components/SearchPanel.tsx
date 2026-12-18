@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { Product } from "@/lib/products";
 import { ImagePlaceholder } from "./ImagePlaceholder";
+import { thumbUrl } from "@/lib/heroImage";
 
 export function SearchPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const router = useRouter();
@@ -131,7 +132,7 @@ export function SearchPanel({ open, onClose }: { open: boolean; onClose: () => v
                   >
                     <div className="relative h-12 w-10 flex-none overflow-hidden bg-white/5">
                       {p.image ? (
-                        <Image src={p.image} alt={p.name} fill sizes="40px" className="object-cover" />
+                        <Image src={thumbUrl(p.image)} alt={p.name} fill sizes="40px" className="object-cover" />
                       ) : (
                         <ImagePlaceholder label="Item" />
                       )}

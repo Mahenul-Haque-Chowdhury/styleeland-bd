@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { deleteFromR2, keyFromUrl } from "@/lib/r2";
+import { variantUrls } from "@/lib/heroImage";
 import { apiError } from "@/lib/apiError";
 import { sanitizeRichText } from "@/lib/richText";
 
@@ -57,6 +58,8 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     const urls = new Set<string>();
     if (product?.image) urls.add(product.image);
     product?.images.forEach((u) => urls.add(u));
+    // Size variants (e.g. the card thumbnail) stored next to each upload.
+    for (const u of [...urls]) variantUrls(u).forEach((v) => urls.add(v));
 
     for (const url of urls) {
       const key = keyFromUrl(url);

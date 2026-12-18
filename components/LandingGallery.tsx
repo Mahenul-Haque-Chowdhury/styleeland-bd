@@ -53,7 +53,7 @@ export function LandingGallery({ images, alt }: { images: string[]; alt: string 
   if (count === 1) {
     return (
       <div className="relative mt-5 aspect-square overflow-hidden border border-hairline bg-placeholder">
-        <ProductImage src={images[0]} alt={alt} label="প্রোডাক্ট" />
+        <ProductImage src={images[0]} alt={alt} label="প্রোডাক্ট" full />
       </div>
     );
   }
@@ -120,7 +120,7 @@ export function LandingGallery({ images, alt }: { images: string[]; alt: string 
         >
           {images.map((src, i) => (
             <div key={src} className="relative h-full flex-none" style={{ width: `${100 / count}%` }}>
-              <ProductImage src={src} alt={`${alt} ${i + 1}`} label="প্রোডাক্ট" />
+              <ProductImage src={src} alt={`${alt} ${i + 1}`} label="প্রোডাক্ট" full />
             </div>
           ))}
         </div>
