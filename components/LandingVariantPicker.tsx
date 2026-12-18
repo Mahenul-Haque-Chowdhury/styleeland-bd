@@ -79,13 +79,13 @@ export function LandingVariantPicker({
                 if (!active) router.push(`/lp/${v.slot}`);
               }}
               aria-pressed={active}
-              className="flex items-center gap-3 border p-2.5 text-left transition-colors"
+              className="flex items-center gap-3 rounded-[20px] border p-2.5 pr-4 text-left transition-colors"
               style={{
                 borderColor: active ? "#1d63c9" : "#d2d9e3",
                 background: active ? "#eaf1fb" : "#fff",
               }}
             >
-              <div className="relative h-14 w-14 flex-none overflow-hidden border border-hairline bg-placeholder">
+              <div className="relative h-14 w-14 flex-none overflow-hidden rounded-full bg-placeholder ring-1 ring-hairline">
                 <ProductImage src={v.image} alt={v.name} label="" />
               </div>
               <div className="min-w-0 flex-1">
