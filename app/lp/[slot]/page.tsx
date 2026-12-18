@@ -234,18 +234,12 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-white/95 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md sm:hidden">
         <a
           href="#order"
-          className="flex items-center justify-between gap-3 rounded-full bg-ink py-2.5 pl-5 pr-2.5 text-white shadow-[0_10px_24px_-10px_rgba(12,39,71,.7)]"
+          className="flex items-center justify-center gap-2 rounded-full bg-accent p-3.5 text-[16px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(29,99,201,.7)]"
         >
-          <span className="flex items-baseline gap-2">
-            <span className="text-[18px] font-extrabold leading-none">{tk(price)}</span>
-            {off > 0 && <span className="text-[12px] font-semibold text-white/70 line-through">{tk(was)}</span>}
-          </span>
-          <span className="flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-[14px] font-bold text-white">
-            অর্ডার করুন
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" aria-hidden>
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </span>
+          অর্ডার করুন
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" aria-hidden>
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
         </a>
       </div>
     </div>
