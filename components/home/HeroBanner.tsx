@@ -25,7 +25,7 @@ export function HeroBanner({ slide: s, priority = false }: { slide: HeroSlideDat
         )}
         {s.copy && <p className="m-0 max-w-[420px] text-[15px] leading-relaxed text-white/85">{s.copy}</p>}
         {s.ctaLabel && s.ctaHref && (
-          <a href={s.ctaHref} className="vs-pressable mt-1 self-start rounded bg-white px-7 py-4 text-[15px] font-bold text-ink hover:bg-paper">
+          <a href={s.ctaHref} className="vs-pressable mt-1 self-start rounded lg:absolute lg:bottom-24 lg:right-5 lg:mt-0 bg-white px-7 py-4 text-[15px] font-bold text-ink hover:bg-paper">
             {s.ctaLabel}
           </a>
         )}
