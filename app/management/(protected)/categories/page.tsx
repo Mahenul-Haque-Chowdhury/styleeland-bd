@@ -1,5 +1,6 @@
 "use client";
 
+import { shrinkUpload } from "@/lib/shrinkUpload";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useToast } from "@/components/admin/Toast";
@@ -164,7 +165,7 @@ export default function CategoriesPage() {
     setUploadingId(c.id);
     try {
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", await shrinkUpload(file));
       formData.append("slot", `category-${c.id}`);
       const uploadRes = await fetch("/api/admin/upload", { method: "POST", body: formData });
       const uploadData = await uploadRes.json();

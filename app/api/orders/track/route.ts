@@ -17,6 +17,12 @@ export async function GET(req: NextRequest) {
   try {
     const orders = await prisma.order.findMany({
       where: { phone },
+      // A phone number alone is enough to call this, so never return the name,
+      // address or internal notes: only what the tracking page shows.
+      select: {
+        ref: true, productName: true, size: true, color: true, qty: true,
+        total: true, status: true, createdAt: true,
+      },
       orderBy: { createdAt: "desc" },
     });
 

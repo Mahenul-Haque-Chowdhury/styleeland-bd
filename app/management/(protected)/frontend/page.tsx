@@ -1,5 +1,6 @@
 "use client";
 
+import { shrinkUpload } from "@/lib/shrinkUpload";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useToast } from "@/components/admin/Toast";
@@ -110,7 +111,7 @@ export default function FrontendPage() {
     }
     try {
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", await shrinkUpload(file));
       formData.append("slot", `hero-${id}`);
       const res = await fetch("/api/admin/upload", { method: "POST", body: formData });
       const data = await res.json();
@@ -134,7 +135,7 @@ export default function FrontendPage() {
     setUploadingMenuImage(true);
     try {
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", await shrinkUpload(file));
       formData.append("slot", "menu-feature");
       const res = await fetch("/api/admin/upload", { method: "POST", body: formData });
       const data = await res.json();

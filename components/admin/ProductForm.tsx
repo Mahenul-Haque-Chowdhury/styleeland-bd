@@ -1,5 +1,6 @@
 "use client";
 
+import { shrinkUpload } from "@/lib/shrinkUpload";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -200,7 +201,7 @@ export function ProductForm({
       setUploading(true);
       try {
         const formData = new FormData();
-        formData.append("file", file);
+        formData.append("file", await shrinkUpload(file));
         formData.append("slot", draft.slot || "draft");
         const res = await fetch("/api/admin/upload", { method: "POST", body: formData });
         if (!res.headers.get("content-type")?.includes("application/json")) {
@@ -238,7 +239,7 @@ export function ProductForm({
     setUploadingMeasure(true);
     try {
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", await shrinkUpload(file));
       formData.append("slot", `${draft.slot || "draft"}-measure`);
       const res = await fetch("/api/admin/upload", { method: "POST", body: formData });
       const data = await res.json();

@@ -32,7 +32,14 @@ export async function GET(req: NextRequest) {
       ? await prisma.order.findMany({ where: { phone, id: { startsWith: `checkout:${checkoutPrefix}:` } } })
       : [order];
     const primary = checkoutOrders.find((o) => o.id === `checkout:${checkoutPrefix}:0`) ?? order;
-    return NextResponse.json({ order, checkout: {
+    // Internal notes and courier data stay server-side.
+    const publicOrder = {
+      ref: order.ref, productName: order.productName, productSlot: order.productSlot,
+      size: order.size, color: order.color, qty: order.qty, total: order.total,
+      deliveryFee: order.deliveryFee, name: order.name, addr: order.addr,
+      status: order.status, createdAt: order.createdAt,
+    };
+    return NextResponse.json({ order: publicOrder, checkout: {
       ref: primary.ref,
       value: checkoutOrders.reduce((sum, o) => sum + priceToNumber(o.total) * o.qty + o.deliveryFee, 0),
       num_items: checkoutOrders.reduce((sum, o) => sum + o.qty, 0),
