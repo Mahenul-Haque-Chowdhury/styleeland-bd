@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useToast } from "@/components/admin/Toast";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
-import { sanitizeRichText } from "@/lib/richText";
+import { sanitizeRichText, richTextToPlain } from "@/lib/richText";
 import { apiPost, apiPatch, apiDelete } from "@/lib/adminApi";
 import { slugify } from "@/lib/products";
 
@@ -100,6 +100,11 @@ export function ProductForm({
         }
       : BLANK
   );
+  // Landing page text: null = not customised, so the box shows (and the page
+  // uses) the product name / description, and keeps following them.
+  const [lpHeadline, setLpHeadline] = useState<string | null>(product?.lpHeadline?.trim() ? product.lpHeadline : null);
+  const [lpDetails, setLpDetails] = useState<string | null>(product?.lpDetails?.trim() ? product.lpDetails : null);
+  const inheritedDetails = richTextToPlain(draft.description).trim();
   const [newSizeText, setNewSizeText] = useState("");
   const [autoOff, setAutoOff] = useState<string | null>(null);
 
@@ -265,7 +270,15 @@ export function ProductForm({
   }
 
   async function handleSave() {
-    const finalDraft: Draft = noSizes ? { ...draft, sizes: [], outOfStockSizes: [] } : draft;
+    // Stored empty when it matches the product, so it keeps following it.
+    const ownText = (value: string | null, inherited: string) =>
+      value !== null && value.trim() !== inherited.trim() ? value.trim() : "";
+    const finalDraft: Draft = {
+      ...draft,
+      ...(noSizes ? { sizes: [], outOfStockSizes: [] } : {}),
+      lpHeadline: ownText(lpHeadline, draft.name),
+      lpDetails: ownText(lpDetails, inheritedDetails),
+    };
     const errors = validate(finalDraft);
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) {
@@ -696,17 +709,19 @@ export function ProductForm({
             </p>
 
             <div className="mb-5">
-              <label className="mb-1.5 block text-[13px] font-bold text-[#0c2747]">
-                Headline (Bangla)
+              <label htmlFor="lp-headline" className="mb-1.5 block text-[13px] font-bold text-[#0c2747]">
+                Headline
               </label>
               <textarea
-                value={draft.lpHeadline}
-                onChange={(e) => setDraft((d) => ({ ...d, lpHeadline: e.target.value }))}
+                id="lp-headline"
+                value={lpHeadline ?? draft.name}
+                onChange={(e) => setLpHeadline(e.target.value)}
+                onBlur={() => !lpHeadline?.trim() && setLpHeadline(null)}
                 rows={2}
                 placeholder="মাত্র ১৩৯৯ টাকায় ২পিস এক্সপোর্ট কোয়ালিটির কার্গো প্যান্ট কম্বো অফারে!"
                 className={inputClass(false)}
               />
-              <p className="mt-1.5 text-xs text-[#4e5768]">Empty = product name is used.</p>
+              <LandingTextHint custom={lpHeadline !== null} source="product name" onReset={() => setLpHeadline(null)} />
             </div>
 
             <div className="mb-5">
@@ -750,21 +765,21 @@ export function ProductForm({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[13px] font-bold text-[#0c2747]">
-                Product Details bullets
+              <label htmlFor="lp-details" className="mb-1.5 block text-[13px] font-bold text-[#0c2747]">
+                Product details
               </label>
               <textarea
-                value={draft.lpDetails}
-                onChange={(e) => setDraft((d) => ({ ...d, lpDetails: e.target.value }))}
-                rows={6}
-                placeholder={
-                  "সর্বোচ্চ আরামদায়ক (98% Cotton, 2% Spandex) | ৯৮% কটন দেবে প্রিমিয়াম আরাম আর ২% স্টিচ দেবে পারফেক্ট ফ্লেক্সিবিলিটি\nমাল্টি-ফাংশনাল ৬ পকেট ডিজাইন | আপনার প্রয়োজনীয় গ্যাজেট নিরাপদে রাখার জন্য যথেষ্ট"
-                }
+                id="lp-details"
+                value={lpDetails ?? inheritedDetails}
+                onChange={(e) => setLpDetails(e.target.value)}
+                onBlur={() => !lpDetails?.trim() && setLpDetails(null)}
+                rows={12}
+                placeholder={"কেন এটি বেছে নেবেন?\n✅ ৯৮% কটন: প্রিমিয়াম আরাম\n✅ ৬ পকেট ডিজাইন: প্রয়োজনীয় সব রাখার জায়গা"}
                 className={inputClass(false)}
               />
-              <p className="mt-1.5 text-xs text-[#4e5768]">
-                One bullet per line, format: <span className="font-bold text-[#0c2747]">Bold title | description</span>. Empty = the
-                Product Description above is used instead.
+              <LandingTextHint custom={lpDetails !== null} source="product description" onReset={() => setLpDetails(null)} />
+              <p className="mt-1 text-xs text-[#4e5768]">
+                Start a line with ✅ or * for a tick. <span className="font-bold text-[#0c2747]">Title: text</span> makes the title bold.
               </p>
             </div>
             </div>
@@ -935,6 +950,24 @@ function ToggleRow({
         />
       </button>
     </div>
+  );
+}
+
+/** Says where a landing page text comes from, with a way back to the product's own. */
+function LandingTextHint({ custom, source, onReset }: { custom: boolean; source: string; onReset: () => void }) {
+  return (
+    <p className="mt-1.5 text-xs text-[#4e5768]">
+      {custom ? (
+        <>
+          Changed for the landing page only.{" "}
+          <button type="button" onClick={onReset} className="border-none bg-transparent p-0 text-xs font-bold text-[#1d63c9] underline">
+            Reset to {source}
+          </button>
+        </>
+      ) : (
+        <>Same as the {source}. Edit to change it on the landing page only.</>
+      )}
+    </p>
   );
 }
 

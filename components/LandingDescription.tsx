@@ -8,6 +8,8 @@
 // turned back into plain text first. Descriptions with real formatting
 // (<b>, <i>...) are rendered as HTML inside the same card.
 
+import { richTextToPlain } from "@/lib/richText";
+
 type Block =
   | { kind: "h"; text: string }
   | { kind: "p"; text: string }
@@ -15,12 +17,6 @@ type Block =
 
 const BULLET = /^\s*(?:[✅✔✓☑•]\uFE0F?\s*|(?:[*\-–]|\d+[.)])\s+)/u;
 const HASHTAGS = /^(?:#[^\s#]+\s*)+$/;
-
-const breaksToLines = (html: string) => html.replace(/<br\s*\/?>/gi, "\n");
-
-// &amp; goes last so "&amp;lt;" becomes "&lt;", not "<". React escapes the output.
-const decode = (t: string) =>
-  t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/&(?:amp;)+/g, "&");
 
 function parse(raw: string): Block[] {
   const blocks: Block[] = [];
@@ -48,9 +44,9 @@ function parse(raw: string): Block[] {
   return blocks;
 }
 
-export function LandingDescription({ text }: { text: string }) {
-  const lines = breaksToLines(text);
-  const isHtml = /<[a-z][\s\S]*>/i.test(lines);
+/** `plain`: text typed in the admin Landing page box, never treated as HTML. */
+export function LandingDescription({ text, plain = false }: { text: string; plain?: boolean }) {
+  const isHtml = !plain && /<(?!br\b)[a-z][^>]*>/i.test(text);
 
   return (
     <section className="mt-8 overflow-hidden rounded-[22px] border border-hairline bg-white">
@@ -62,7 +58,7 @@ export function LandingDescription({ text }: { text: string }) {
         />
       ) : (
         <div className="flex flex-col gap-3.5 px-5 py-5">
-          {parse(decode(lines)).map((b, i) =>
+          {parse(plain ? text : richTextToPlain(text)).map((b, i) =>
             b.kind === "h" ? (
               <h3 key={i} className="m-0 mt-1 text-[16px] font-bold text-ink">
                 {b.text}

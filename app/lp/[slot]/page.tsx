@@ -36,18 +36,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slot: str
   };
 }
 
-/** Parse the lpDetails textarea: one bullet per line, "Bold title | description". */
-function parseDetails(raw: string): { title: string; body: string }[] {
-  return raw
-    .split("\n")
-    .map((l) => l.trim())
-    .filter(Boolean)
-    .map((line) => {
-      const [title, ...rest] = line.split("|");
-      return { title: title.trim(), body: rest.join("|").trim() };
-    });
-}
-
 export default async function LandingPage({ params }: { params: Promise<{ slot: string }> }) {
   const { slot } = await params;
   const product = await findProductBySlot(slot);
@@ -65,7 +53,9 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
   const price = priceToNumber(product.price);
   const was = priceToNumber(product.was);
   const headline = product.lpHeadline?.trim() || product.name;
-  const details = parseDetails(product.lpDetails ?? "");
+  // Landing-only text from the admin, otherwise the product description.
+  const customDetails = product.lpDetails?.trim() ?? "";
+  const detailsText = customDetails || product.description?.trim() || "";
   const gallery = product.images.length > 0 ? product.images : product.image ? [product.image] : [];
 
   const off = was > price ? Math.round(((was - price) / was) * 100) : 0;
@@ -182,31 +172,9 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
         )}
 
         {/* Product details */}
-        {details.length > 0 && (
-          <div className="mt-9">
-            <h2 className="m-0 mb-4 text-center font-display text-[24px]">প্রোডাক্টের বিস্তারিত</h2>
-            <ul className="m-0 grid list-none gap-px overflow-hidden rounded-[22px] border border-hairline bg-hairline p-0">
-              {details.map((d, i) => (
-                <li key={i} className="flex gap-3.5 bg-white px-5 py-4">
-                  <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-accent/10 text-accent">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" aria-hidden>
-                      <path d="M5 12.5l4.5 4.5L19 7.5" />
-                    </svg>
-                  </span>
-                  <div>
-                    <div className="text-sm font-bold text-ink">{d.title}</div>
-                    {d.body && <p className="m-0 mt-1 text-[13px] leading-relaxed text-muted">{d.body}</p>}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {/* Fallback: standard rich-text description if no lpDetails */}
-        {details.length === 0 && product.description?.trim() && (
+        {detailsText && (
           <>
-            <LandingDescription text={product.description} />
+            <LandingDescription text={detailsText} plain={customDetails !== ""} />
             <div className="mt-6">{cta}</div>
           </>
         )}

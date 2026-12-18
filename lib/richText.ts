@@ -61,3 +61,17 @@ export function sanitizeRichText(input: string): string {
 
   return out.slice(0, 8000);
 }
+
+/** Stored description (escaped, <br> line breaks) -> the plain text it reads as. */
+export function richTextToPlain(html: string): string {
+  return html
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/?[a-z][^>]*>/gi, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    // Last, so "&amp;lt;" becomes "&lt;" and not "<".
+    .replace(/&(?:amp;)+/g, "&");
+}
