@@ -53,6 +53,7 @@ const nextConfig: NextConfig = {
       { source: `/${oldId}`, destination: `/product/${slot}`, permanent: true },
       // Skip when the old id already equals the new slot ("p5"): that rule would loop.
       ...(oldId === slot ? [] : [{ source: `/product/${oldId}`, destination: `/product/${slot}`, permanent: true }]),
+      ...(oldId === slot ? [] : [{ source: `/lp/${oldId}`, destination: `/lp/${slot}`, permanent: true }]),
     ]);
   },
 

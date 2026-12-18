@@ -37,7 +37,10 @@ const NAME_FIX = {
   "lounge-shorts-multic": "Ladies Lounge Shorts, Mixed Colours",
   "men-lungi-combo": "Premium Lungi, Black + White 2 pcs Combo",
   "men-premium-lungi": "Premium Lungi",
+  p5: "Tea Maker",
 };
+// Slots a product had before a rename: still redirected, and renamed in place.
+const OLD_SLOTS = { p5: ["tee-maker"] };
 const DESC_FIX = { "lounge-shorts-multic": [["in one shot, black,", "in one shot: black,"]] };
 const tk = (n) => "Tk " + Number(n).toLocaleString("en-US");
 
@@ -75,7 +78,7 @@ for (const [i, p] of data.products.entries()) {
     sortOrder: i,
   };
   const slot = slugify(fields.name);
-  const previous = [p.id, `p${i + 1}`].filter((s) => s !== slot);
+  const previous = [p.id, `p${i + 1}`, ...(OLD_SLOTS[p.id] ?? [])].filter((s) => s !== slot);
   if (Object.values(redirects).includes(slot)) throw new Error(`Duplicate slot ${slot}`);
   for (const old of previous) redirects[old] = slot;
   // Rows imported earlier still carry an old slot: rename them in place.

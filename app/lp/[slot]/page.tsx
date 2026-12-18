@@ -164,8 +164,6 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
             swipeable slideshow (drag/swipe, dots, thumbnails). */}
         {gallery.length > 0 && <LandingGallery images={gallery} alt={product.name} />}
 
-        {gallery.length > 1 && <div className="mt-5">{cta}</div>}
-
         {/* Measurements (uploaded image; the image itself carries the heading) */}
         {product.lpMeasurementImage?.trim() && (
           <div className="mt-9">
