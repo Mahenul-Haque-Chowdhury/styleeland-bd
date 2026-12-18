@@ -150,3 +150,19 @@ model IncompleteOrder {
   @@index([status, createdAt])
   @@index([phone])
 }
+
+// Managers created by the main admin (who signs in with ADMIN_PASSWORD).
+// `access` maps admin sections to "view" or "manage", see lib/adminAccess.ts.
+model AdminUser {
+  id             String    @id @default(cuid())
+  name           String
+  username       String    @unique
+  passwordHash   String
+  access         Json      @default("{}")
+  active         Boolean   @default(true)
+  // Raised to sign the manager out everywhere.
+  sessionVersion Int       @default(1)
+  lastLoginAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}

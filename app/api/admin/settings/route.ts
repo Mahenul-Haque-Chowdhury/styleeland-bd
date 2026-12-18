@@ -2,8 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { apiError } from "@/lib/apiError";
+import { guard } from "@/lib/adminSession";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = await guard(req);
+  if (denied) return denied;
   try {
     const settings = await prisma.siteSetting.findMany();
     const map = Object.fromEntries(settings.map((s) => [s.key, s.value]));
@@ -14,6 +17,8 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
+  const denied = await guard(req);
+  if (denied) return denied;
   let body: Record<string, unknown>;
   try {
     body = await req.json();

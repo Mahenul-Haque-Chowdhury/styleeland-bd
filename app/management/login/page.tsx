@@ -6,6 +6,8 @@ import Image from "next/image";
 
 export default function AdminLoginPage() {
   const router = useRouter();
+  const [mode, setMode] = useState<"admin" | "manager">("admin");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -18,10 +20,11 @@ export default function AdminLoginPage() {
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify(mode === "manager" ? { username, password } : { password }),
       });
       if (!res.ok) {
-        setError("Incorrect password");
+        const data = await res.json().catch(() => null);
+        setError(data?.error || "Could not sign in. Try again.");
         setLoading(false);
         return;
       }
@@ -45,7 +48,42 @@ export default function AdminLoginPage() {
           <span className="text-[13px] text-[#6b7689]">Sign in to the Stylee Land admin · অ্যাডমিনে লগইন করুন</span>
         </div>
 
+        <div role="group" aria-label="Who is signing in" className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-[#f1f4f8] p-1">
+          {(["admin", "manager"] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={mode === m}
+              onClick={() => {
+                setMode(m);
+                setPassword("");
+                setError(null);
+              }}
+              className={`rounded-lg px-3 py-2.5 text-[13px] font-semibold ${mode === m ? "bg-white text-[#0c2747] shadow-sm" : "text-[#6b7689] hover:text-[#0c2747]"}`}
+            >
+              {m === "admin" ? "Admin login" : "Manager login"}
+            </button>
+          ))}
+        </div>
+
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          {mode === "manager" && (
+            <div>
+              <label htmlFor="username" className="mb-1.5 block text-xs font-medium text-[#6b7689]">
+                Username
+              </label>
+              <input
+                id="username"
+                autoFocus
+                autoCapitalize="none"
+                autoComplete="username"
+                spellCheck={false}
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="w-full rounded-xl border border-[#e3e8ef] bg-[#f7f9fc] px-4 py-3 text-sm text-[#0c2747] outline-none focus:border-accent/60"
+              />
+            </div>
+          )}
           <div>
             <label htmlFor="password" className="mb-1.5 block text-xs font-medium text-[#6b7689]">
               Password
@@ -53,7 +91,8 @@ export default function AdminLoginPage() {
             <input
               id="password"
               type="password"
-              autoFocus
+              autoFocus={mode === "admin"}
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-xl border border-[#e3e8ef] bg-[#f7f9fc] px-4 py-3 text-sm text-[#0c2747] outline-none focus:border-accent/60"
@@ -65,7 +104,7 @@ export default function AdminLoginPage() {
 
           <button
             type="submit"
-            disabled={loading || !password}
+            disabled={loading || !password || (mode === "manager" && !username.trim())}
             className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#0c2747] px-4 py-3 hover:bg-[#1d63c9] text-sm font-semibold text-white transition-opacity disabled:opacity-70"
           >
             {loading && (

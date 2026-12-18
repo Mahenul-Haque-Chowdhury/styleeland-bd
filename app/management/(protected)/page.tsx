@@ -1,4 +1,7 @@
+import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { allowed, requirementFor } from "@/lib/adminAccess";
+import { getViewer } from "@/lib/adminSession";
 import { StatCard } from "@/components/admin/StatCard";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { EmptyState } from "@/components/admin/TableChrome";
@@ -62,6 +65,8 @@ async function getData() {
 }
 
 export default async function AdminDashboard() {
+  const viewer = await getViewer();
+  if (!viewer || !allowed(viewer, requirementFor("/management"))) redirect("/management/login");
   const { summary, recent, daily, error } = await getData();
   const { revenue, pending, uniqueCustomers, ordersThisWeek, revenueThisWeek } = summary;
 

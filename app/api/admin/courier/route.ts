@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { apiError } from "@/lib/apiError";
 import { FULFILLED, orderAmount, queueConfirmedPurchase } from "@/lib/confirmedPurchase";
 import { createConsignment, getBalance, getStatusByConsignment, steadfastConfigured } from "@/lib/steadfast";
+import { guard } from "@/lib/adminSession";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,9 @@ const orderSelect = {
 } as const;
 
 // GET: orders ready to send, orders already sent, balance.
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = await guard(req);
+  if (denied) return denied;
   try {
     const configured = steadfastConfigured();
     const [ready, sent] = await Promise.all([
@@ -49,6 +52,8 @@ export async function GET() {
 
 // POST { action: "send" | "refresh", orderIds: string[] }
 export async function POST(req: NextRequest) {
+  const denied = await guard(req);
+  if (denied) return denied;
   let body: { action?: string; orderIds?: unknown };
   try {
     body = await req.json();

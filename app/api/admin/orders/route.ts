@@ -4,8 +4,11 @@ import { apiError } from "@/lib/apiError";
 import { Prisma } from "@prisma/client";
 import { ADMIN_PAGE_SIZE, clampPage, requestedPage } from "@/lib/adminPagination";
 import { orderFilters, phoneKeySql } from "@/lib/adminOrderQueries";
+import { guard } from "@/lib/adminSession";
 
 export async function GET(req: Request) {
+  const denied = await guard(req);
+  if (denied) return denied;
   const seenThrough = new Date().toISOString();
   const params = new URL(req.url).searchParams;
   let where: Prisma.OrderWhereInput;

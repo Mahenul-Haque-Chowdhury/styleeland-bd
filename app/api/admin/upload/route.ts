@@ -2,11 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { r2Configured, uploadToR2, deleteFromR2, keyFromUrl } from "@/lib/r2";
 import { apiError } from "@/lib/apiError";
 import { optimizeUpload, variantUrls } from "@/lib/imageOptimize";
+import { guard } from "@/lib/adminSession";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 const MAX_SIZE = 8 * 1024 * 1024;
 
 export async function POST(req: NextRequest) {
+  const denied = await guard(req);
+  if (denied) return denied;
   if (!r2Configured()) {
     return NextResponse.json({ error: "R2 is not configured. Set R2_* environment variables." }, { status: 500 });
   }
@@ -49,6 +52,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const denied = await guard(req);
+  if (denied) return denied;
   if (!r2Configured()) {
     return NextResponse.json({ error: "R2 is not configured." }, { status: 500 });
   }

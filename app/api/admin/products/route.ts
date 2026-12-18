@@ -3,8 +3,11 @@ import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { apiError } from "@/lib/apiError";
 import { sanitizeRichText } from "@/lib/richText";
+import { guard } from "@/lib/adminSession";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = await guard(req);
+  if (denied) return denied;
   try {
     const products = await prisma.product.findMany({ orderBy: [{ group: "asc" }, { sortOrder: "asc" }] });
     return NextResponse.json({ products });
@@ -14,6 +17,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await guard(req);
+  if (denied) return denied;
   let body: Record<string, unknown>;
   try {
     body = await req.json();

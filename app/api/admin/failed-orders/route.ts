@@ -2,10 +2,13 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { apiError } from "@/lib/apiError";
 import { isCheckoutId } from "@/lib/incompleteOrders";
+import { guard } from "@/lib/adminSession";
 
 const statuses = ["OPEN", "CONTACTED", "DISMISSED", "CONVERTED"];
 
 export async function GET(req: Request) {
+  const denied = await guard(req);
+  if (denied) return denied;
   const seenThrough = new Date().toISOString();
   const params = new URL(req.url).searchParams;
   const status = params.get("status") || "ACTIVE";
@@ -28,6 +31,8 @@ export async function GET(req: Request) {
 }
 
 export async function PATCH(req: Request) {
+  const denied = await guard(req);
+  if (denied) return denied;
   try {
     const body = await req.json();
     if (!isCheckoutId(body.id) || !["OPEN", "CONTACTED", "DISMISSED"].includes(body.status) || typeof body.internalNote !== "string") {

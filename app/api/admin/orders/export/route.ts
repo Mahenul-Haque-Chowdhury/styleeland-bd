@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { orderFilters } from "@/lib/adminOrderQueries";
+import { guard } from "@/lib/adminSession";
 
 function csvRow(values: (string | number | null)[]) {
   return values.map((value) => {
@@ -10,6 +11,8 @@ function csvRow(values: (string | number | null)[]) {
 }
 
 export async function GET(req: Request) {
+  const denied = await guard(req);
+  if (denied) return denied;
   let where;
   try { where = orderFilters(new URL(req.url).searchParams); }
   catch { return Response.json({ error: "Invalid order status" }, { status: 400 }); }

@@ -2,8 +2,11 @@ import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { apiError } from "@/lib/apiError";
+import { guard } from "@/lib/adminSession";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = await guard(req);
+  if (denied) return denied;
   try {
     const slides = await prisma.heroSlide.findMany({ orderBy: { sortOrder: "asc" } });
     return NextResponse.json({ slides });
@@ -12,7 +15,9 @@ export async function GET() {
   }
 }
 
-export async function POST() {
+export async function POST(req: Request) {
+  const denied = await guard(req);
+  if (denied) return denied;
   try {
     const count = await prisma.heroSlide.count();
     if (count >= 3) {

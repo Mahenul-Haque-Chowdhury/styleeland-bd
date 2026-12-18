@@ -4,10 +4,13 @@ import { prisma } from "@/lib/prisma";
 import { apiError } from "@/lib/apiError";
 import { ADMIN_PAGE_SIZE, requestedPage } from "@/lib/adminPagination";
 import { orderValueSql, phoneKeySql } from "@/lib/adminOrderQueries";
+import { guard } from "@/lib/adminSession";
 
 type Customer = { phone: string; name: string; addr: string; orders: number; spent: number; lastOrder: string };
 
 export async function GET(req: Request) {
+  const denied = await guard(req);
+  if (denied) return denied;
   const params = new URL(req.url).searchParams;
   const query = (params.get("q") ?? "").trim().slice(0, 150).toLowerCase();
   const page = requestedPage(params);

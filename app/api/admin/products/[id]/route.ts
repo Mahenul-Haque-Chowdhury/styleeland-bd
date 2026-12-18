@@ -5,8 +5,11 @@ import { deleteFromR2, keyFromUrl } from "@/lib/r2";
 import { variantUrls } from "@/lib/heroImage";
 import { apiError } from "@/lib/apiError";
 import { sanitizeRichText } from "@/lib/richText";
+import { guard } from "@/lib/adminSession";
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await guard(req);
+  if (denied) return denied;
   const { id } = await params;
 
   let body: Record<string, unknown>;
@@ -49,7 +52,9 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   }
 }
 
-export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await guard(req);
+  if (denied) return denied;
   const { id } = await params;
 
   try {

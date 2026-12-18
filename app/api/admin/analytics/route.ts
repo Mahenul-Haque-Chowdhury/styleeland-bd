@@ -5,6 +5,7 @@ import { metaConfigured, fetchMeta } from "@/lib/analytics/meta";
 import { searchConsoleConfigured, fetchSearchConsole } from "@/lib/analytics/searchConsole";
 import { isoDaysAgo } from "@/lib/analytics/google";
 import type { AnalyticsResponse, SourceStatus } from "@/lib/analytics/types";
+import { guard } from "@/lib/adminSession";
 
 // Vendor APIs are slow and rate-limited. Cache each (source, range) combination
 // for 20 minutes; the dashboard's "Refresh" button hits ?refresh=1 to bust the
@@ -48,6 +49,8 @@ const cachedSearchConsole = (days: number) =>
   })();
 
 export async function GET(req: NextRequest) {
+  const denied = await guard(req);
+  if (denied) return denied;
   const url = new URL(req.url);
   const daysParam = Number(url.searchParams.get("days"));
   const days = ALLOWED_DAYS.includes(daysParam) ? daysParam : 14;
