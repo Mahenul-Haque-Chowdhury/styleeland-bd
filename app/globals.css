@@ -14,6 +14,10 @@
   --color-hairline-2: #d2d9e3;
   --color-card-line: #e5e9ef;
   --color-placeholder: #e8ecf2;
+  /* Urgency red, used sparingly: countdown bar, discount badge, savings line. */
+  --color-sale: #e11d2e;
+  --color-sale-dark: #b8101f;
+  --color-sale-tint: #fdecee;
 
   --font-display: var(--font-fraunces);
   --font-sans: var(--font-manrope);
@@ -473,3 +477,12 @@ body {
 
 /* Landing page: keep the order form clear of the sticky header when jumped to. */
 #order { scroll-margin-top: 112px; }
+
+/* Landing page order button: a soft cobalt pulse ring that draws the eye. */
+@keyframes lp-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(29, 99, 201, .4); }
+  70% { box-shadow: 0 0 0 14px rgba(29, 99, 201, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(29, 99, 201, 0); }
+}
+.lp-pulse { animation: lp-pulse 2.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .lp-pulse { animation: none; } }

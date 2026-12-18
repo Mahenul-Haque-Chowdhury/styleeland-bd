@@ -231,11 +231,11 @@ export function LandingOrderForm({
   // the first client render match (the fields are seeded from sessionStorage,
   // which is client-only).
   if (!mounted) {
-    return <div id="order" className="min-h-[560px] border border-hairline bg-white" />;
+    return <div id="order" className="min-h-[560px] rounded-[22px] border border-hairline bg-white" />;
   }
 
   return (
-    <div id="order" className="flex flex-col gap-4 border border-hairline bg-white p-6">
+    <div id="order" className="flex flex-col gap-4 rounded-[22px] border border-hairline bg-white p-5 shadow-[0_18px_40px_-24px_rgba(12,39,71,.35)] sm:p-6">
       <div className="text-center">
         <h2 className="m-0 font-display text-[22px]">
           অর্ডার করতে সঠিক তথ্য দিয়ে ফর্ম পূরণ করুন
@@ -392,7 +392,7 @@ export function LandingOrderForm({
         </div>
         <div className="flex items-center justify-between border-t border-hairline pt-2 text-base font-bold">
           <span>সর্বমোট</span>
-          <span className="font-display text-xl text-accent">{tk(grandTotal)}</span>
+          <span className="font-display text-xl text-ink">{tk(grandTotal)}</span>
         </div>
       </div>
 
@@ -403,8 +403,7 @@ export function LandingOrderForm({
       <button
         onClick={handleSubmit}
         disabled={submitting}
-        className="vs-pressable rounded-full p-4 text-[15px] font-semibold text-paper transition-colors disabled:opacity-60"
-        style={{ background: "#1d63c9" }}
+        className="vs-pressable lp-pulse rounded-full bg-accent p-4 text-[16px] font-bold text-white transition-colors hover:bg-ink disabled:opacity-60"
       >
         {submitting ? "অর্ডার হচ্ছে..." : `অর্ডার confirm করুন ${tk(grandTotal)}`}
       </button>

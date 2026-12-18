@@ -75,16 +75,24 @@ export function FreeDeliveryBar() {
   const s = totalSec % 60;
 
   return (
-    <div className="flex flex-col items-center gap-2 border-y border-accent/25 bg-accent/10 px-4 py-3 text-center">
-      <span className="text-base font-extrabold text-accent sm:text-lg">
-        🚚 ফ্রি ডেলিভারি অফার শেষ হচ্ছে
-      </span>
-      <div className="flex items-end gap-2">
-        <TimeBox value={two(h)} label="ঘণ্টা" />
-        <span className="pb-4 font-mono text-2xl font-extrabold text-ink/40 sm:text-3xl">:</span>
-        <TimeBox value={two(m)} label="মিনিট" />
-        <span className="pb-4 font-mono text-2xl font-extrabold text-ink/40 sm:text-3xl">:</span>
-        <TimeBox value={two(s)} label="সেকেন্ড" />
+    <div className="bg-sale px-4 py-2.5 text-white">
+      <div className="mx-auto flex max-w-[760px] items-center justify-center gap-3">
+        <span className="flex items-center gap-1.5 text-[13.5px] font-bold leading-tight sm:text-[15px]">
+          <span className="relative flex h-2 w-2 flex-none" aria-hidden>
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
+          </span>
+          <span className="whitespace-nowrap">
+            ফ্রি ডেলিভারি<span className="hidden sm:inline"> অফার</span> শেষ হচ্ছে
+          </span>
+        </span>
+        <div className="flex items-center gap-1" role="timer" aria-label="অফার শেষ হতে বাকি সময়">
+          <TimeBox value={two(h)} label="ঘণ্টা" />
+          <span className="font-bold text-white/70">:</span>
+          <TimeBox value={two(m)} label="মিনিট" />
+          <span className="font-bold text-white/70">:</span>
+          <TimeBox value={two(s)} label="সেকেন্ড" />
+        </div>
       </div>
     </div>
   );
@@ -92,11 +100,9 @@ export function FreeDeliveryBar() {
 
 function TimeBox({ value, label }: { value: string; label: string }) {
   return (
-    <div className="flex flex-col items-center gap-1">
-      <span className="min-w-[2.6ch] rounded-md bg-ink px-2 py-1.5 font-mono text-2xl font-extrabold tabular-nums text-white sm:text-3xl">
-        {value}
-      </span>
-      <span className="text-[10px] font-semibold uppercase tracking-wide text-ink/55">{label}</span>
-    </div>
+    <span className="flex min-w-[38px] flex-col items-center rounded-md bg-sale-dark px-1.5 py-1 leading-none">
+      <span className="text-[17px] font-extrabold tabular-nums">{value}</span>
+      <span className="mt-0.5 text-[8.5px] font-semibold text-white/75">{label}</span>
+    </span>
   );
 }
