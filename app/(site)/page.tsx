@@ -1,74 +1,72 @@
-import Link from "next/link";
 import { HomeHero } from "@/components/home/HomeHero";
-import { Departments } from "@/components/home/Departments";
+import { HeroCarousel } from "@/components/HeroCarousel";
+import { ShopByCategory } from "@/components/home/ShopByCategory";
+import { ProductSection } from "@/components/home/ProductSection";
 import { BrandStory } from "@/components/home/BrandStory";
 import { Reviews } from "@/components/home/Reviews";
 import { CategoryPills } from "@/components/home/CategoryPills";
-import { ProductCard } from "@/components/ProductCard";
 import { TrustRow } from "@/components/TrustRow";
-import { getProductsGroupedByGroup, getHeroSlides } from "@/lib/products";
+import { getAllProducts, getGroups, getHeroSlides, getLeadCategoryNames } from "@/lib/products";
 
 // Regenerate the cached home page every 15 min (data is also tag-busted by
 // the admin panel on every mutation -- this is just the time-based floor).
-// Short on purpose: getHeroSlides() now throws on a DB error instead of
+// Short on purpose: getHeroSlides() throws on a DB error instead of
 // returning [], so a transient blip makes the regeneration fail -- and ISR
-// keeps serving the last good page rather than caching an empty hero. A
+// keeps serving the last good page rather than caching a broken one. A
 // 15-min retry heals it quickly; a day-long one did not.
 export const revalidate = 900;
 
+// These two groups order products inside the main sections (and badge the
+// cards). Every other admin group, like Combo Offers, gets its own section.
+const MERGED_GROUPS = /^(best sellers?|new arrivals?)$/i;
+
 export default async function Home() {
   // Sequential, not Promise.all: during a build these share one pooled DB
-  // connection, and running them concurrently (each also fanning out
-  // internally) exhausted the pgbouncer pool and timed out (P2024).
-  const groupedSections = await getProductsGroupedByGroup();
-  const heroSlides = await getHeroSlides();
+  // connection, and running them concurrently exhausted the pool (P2024).
+  const products = await getAllProducts();
+  const lead = await getLeadCategoryNames();
+  const ownGroups = (await getGroups()).filter((g) => !MERGED_GROUPS.test(g));
+  const banners = await getHeroSlides();
 
-  const featured = groupedSections.flatMap((s) => s.products);
+  const women = products.filter((p) => lead.has(p.cat));
+  const rest = products.filter((p) => !lead.has(p.cat) && !(p.group && ownGroups.includes(p.group)));
 
   return (
     <>
-      <HomeHero slides={heroSlides} featured={featured} />
-
+      <HomeHero products={women} />
       <CategoryPills />
 
-      {groupedSections.map((section, i) => {
-        const key = section.name.trim().toLowerCase();
-        const isCombo = key === "combo offers";
-        const viewAllHref = isCombo ? "/combo" : "/shop";
-        const viewAllLabel = isCombo ? "All combos" : key === "best seller" ? "Shop all" : "View all";
-        // Alternate sections sit on a white panel so a long home page has rhythm.
-        const panel = i % 2 === 1;
-        return [
-          <section key={section.name} className={`mx-auto max-w-[1600px] px-3 sm:px-5 ${i === 0 ? "pt-8 sm:pt-10" : "pt-14 sm:pt-16"}`}>
-            <div className={panel ? "rounded-[32px] bg-white px-3 py-8 ring-1 ring-card-line sm:px-8 sm:py-12" : "px-1 sm:px-0"}>
-              <div data-reveal className="mb-8 flex items-end justify-between gap-5 px-1">
-                <div>
-                  <div className="eyebrow mb-2">{String(i + 1).padStart(2, "0")} · Collection</div>
-                  <h2 className="m-0 font-display text-ink" style={{ fontSize: "clamp(30px,3.6vw,52px)", lineHeight: 1 }}>
-                    {section.name}
-                  </h2>
-                </div>
-                <Link
-                  href={viewAllHref}
-                  prefetch={false}
-                  className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-paper py-1.5 pl-4 pr-1.5 text-[13px] font-semibold text-ink ring-1 ring-hairline-2 transition-colors hover:bg-ink hover:text-paper hover:ring-ink"
-                >
-                  {viewAllLabel}
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-paper transition-colors group-hover:bg-accent">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                </Link>
-              </div>
-              <div data-reveal-group className="product-grid grid grid-cols-2 sm:grid-cols-3">
-                {section.products.map((p) => (
-                  <ProductCard key={p.slot} product={p} />
-                ))}
-              </div>
-            </div>
-          </section>,
-        ].concat(i === 0 ? [<Departments key="departments" />] : []);
+      <ProductSection
+        title="Women's collection"
+        sub="Everyday pieces picked for fabric, fit and finish."
+        href="/shop/women"
+        more="Shop all women"
+        products={women}
+      >
+        <ShopByCategory products={women} />
+      </ProductSection>
+
+      {/* Banners from the admin's Frontend page. */}
+      {banners.length > 0 && (
+        <div className="pt-12 sm:pt-16">
+          <HeroCarousel slides={banners} />
+        </div>
+      )}
+
+      <ProductSection title="Men, home & everyday" href="/shop" more="Shop all" products={rest} />
+
+      {ownGroups.map((name) => {
+        const isCombo = /^combo/i.test(name);
+        return (
+          <ProductSection
+            key={name}
+            title={name}
+            sub={isCombo ? "Buy the set and pay less than buying each one." : undefined}
+            href={isCombo ? "/combo" : "/shop"}
+            more={isCombo ? "See all combos" : "Shop all"}
+            products={products.filter((p) => p.group === name)}
+          />
+        );
       })}
 
       <Reviews />

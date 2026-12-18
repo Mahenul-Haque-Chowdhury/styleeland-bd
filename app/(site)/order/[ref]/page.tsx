@@ -110,6 +110,13 @@ export default function OrderConfirmationPage() {
     }
   }
 
+  // The cart page is long, so start at the top once there is something to
+  // read: otherwise the sticky header covers the confirmation heading.
+  const ready = checkedHandoff || Boolean(order);
+  useEffect(() => {
+    if (ready) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [ready]);
+
   // Right after checkout, the cart page stashes the phone number used for
   // the order in sessionStorage so this page can show the order
   // immediately without asking the customer to re-type their phone. A
@@ -160,9 +167,9 @@ export default function OrderConfirmationPage() {
   if (!order) {
     return (
       <section className="mx-auto max-w-[520px] px-4 pb-16 pt-10">
-       <div className="rounded-[28px] bg-white p-6 ring-1 ring-card-line sm:p-8">
+       <div className="rounded-md bg-white p-6 ring-1 ring-card-line sm:p-8">
         <div className="mb-6 text-center">
-          <div className="mb-3 inline-flex rounded-full bg-accent/10 px-3 py-1 text-[12px] font-semibold text-accent">Order {ref}</div>
+          <div className="mb-3 inline-flex rounded bg-paper px-3 py-1 text-[13px] font-semibold text-ink">Order {ref}</div>
           <h1 className="m-0 font-display text-[28px] text-ink">Verify your phone number</h1>
           <p className="mt-2 text-sm text-muted">Enter the mobile number you used to place this order.</p>
         </div>
@@ -174,16 +181,16 @@ export default function OrderConfirmationPage() {
             type="tel"
             inputMode="numeric"
             aria-label="Mobile number"
-            className="rounded-[14px] border border-hairline-2 bg-paper/60 px-4 py-3.5 text-[15px] outline-none focus:border-accent focus:bg-white"
+            className="rounded-md border border-hairline-2 bg-paper/60 px-4 py-3.5 text-[15px] outline-none focus:border-accent focus:bg-white"
           />
           <button
             type="submit"
             disabled={loading}
-            className="vs-pressable rounded-full bg-ink p-4 text-[15px] font-semibold text-paper hover:bg-accent disabled:opacity-60"
+            className="vs-pressable rounded bg-ink p-4 text-[15px] font-semibold text-paper hover:bg-ink-soft disabled:opacity-60"
           >
             {loading ? "Checking…" : "View order"}
           </button>
-          {error && <p role="alert" className="text-center text-sm text-accent">{error}</p>}
+          {error && <p role="alert" className="text-center text-sm text-sale">{error}</p>}
         </form>
        </div>
       </section>
@@ -192,11 +199,9 @@ export default function OrderConfirmationPage() {
 
   return (
     <section className="mx-auto max-w-[720px] px-4 pb-16 pt-8 text-center sm:pt-10">
-     <div className="relative overflow-hidden rounded-[32px] bg-ink px-5 pb-8 pt-10 text-paper sm:px-10">
-      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/45 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-highlight/20 blur-3xl" />
+     <div className="relative overflow-hidden rounded-md bg-paper px-5 pb-10 pt-10 text-ink sm:px-10">
       <div className="relative">
-      <div className="vs-success-badge relative mx-auto mb-5 flex h-18 w-18 items-center justify-center rounded-full bg-accent text-white shadow-lg">
+      <div className="vs-success-badge relative mx-auto mb-5 flex h-18 w-18 items-center justify-center rounded-full bg-save text-white">
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <path
             className="vs-tick-path"
@@ -208,11 +213,11 @@ export default function OrderConfirmationPage() {
           />
         </svg>
       </div>
-      <h1 className="vs-confirm-step m-0 mb-3 font-display text-paper" style={{ "--step": 0, fontSize: "clamp(30px,4.6vw,44px)", lineHeight: 1.05 } as React.CSSProperties}>
+      <h1 className="vs-confirm-step m-0 mb-3 font-display text-ink" style={{ "--step": 0, fontSize: "clamp(30px,4.6vw,44px)", lineHeight: 1.05 } as React.CSSProperties}>
         Thank you, order placed!
       </h1>
       <p
-        className="vs-confirm-step m-0 mb-7 text-[15px] leading-relaxed text-paper/70"
+        className="vs-confirm-step m-0 mb-7 text-[15px] leading-relaxed text-muted"
         style={{ "--step": 1 } as React.CSSProperties}
       >
         We&apos;ll call you shortly to confirm. Pay cash when it arrives.<br />আমরা শীঘ্রই কল করে অর্ডার কনফার্ম করব।
@@ -222,7 +227,7 @@ export default function OrderConfirmationPage() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => mpTrackDedup("Contact", { channel: "whatsapp", source: "order-confirmation" })}
-        className="vs-confirm-step mx-auto flex w-full max-w-[440px] items-center justify-center gap-2 rounded-full bg-[#25D366] p-3.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.02]"
+        className="vs-confirm-step mx-auto flex w-full max-w-[440px] items-center justify-center gap-2 rounded bg-[#25D366] p-3.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.02]"
         style={{ "--step": 1.5 } as React.CSSProperties}
       >
         <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden>
@@ -234,12 +239,12 @@ export default function OrderConfirmationPage() {
      </div>
 
       <div
-        className="vs-confirm-step relative z-[2] mx-4 -mt-4 mb-7 flex flex-col gap-3.5 rounded-[24px] bg-white p-5 text-left shadow-card-hover ring-1 ring-card-line sm:mx-10 sm:p-6"
+        className="vs-confirm-step relative z-[2] mx-4 -mt-4 mb-7 flex flex-col gap-3.5 rounded-md bg-white p-5 text-left shadow-card-hover ring-1 ring-card-line sm:mx-10 sm:p-6"
         style={{ "--step": 2 } as React.CSSProperties}
       >
         <div className="flex items-center justify-between border-b border-hairline pb-3">
           <span className="text-[13px] text-muted">Order ref</span>
-          <span className="rounded-full bg-paper px-3 py-1 text-[15px] font-bold tabular-nums text-ink">{order.ref}</span>
+          <span className="rounded bg-paper px-3 py-1 text-[15px] font-bold tabular-nums text-ink">{order.ref}</span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-sm text-muted">Product</span>
@@ -255,7 +260,7 @@ export default function OrderConfirmationPage() {
         </div>
         <div className="flex items-center justify-between border-t border-hairline pt-3">
           <span className="text-sm font-semibold">Status</span>
-          <span className="rounded-full bg-accent/10 px-3 py-1 text-[13px] font-semibold text-accent">{statusLabel[order.status] ?? order.status}</span>
+          <span className="rounded bg-paper px-3 py-1 text-[13px] font-semibold text-ink">{statusLabel[order.status] ?? order.status}</span>
         </div>
       </div>
 
@@ -265,11 +270,11 @@ export default function OrderConfirmationPage() {
       >
         <Link
           href="/track-order"
-          className="rounded-full bg-white px-7 py-3.5 text-[14px] font-semibold text-ink ring-1 ring-hairline-2 hover:ring-ink"
+          className="rounded bg-white px-7 py-3.5 text-[14px] font-semibold text-ink ring-1 ring-hairline-2 hover:ring-ink"
         >
           Track your orders
         </Link>
-        <Link href="/shop" className="rounded-full bg-ink px-7 py-3.5 text-[14px] font-semibold text-paper hover:bg-accent">
+        <Link href="/shop" className="rounded bg-ink px-7 py-3.5 text-[14px] font-semibold text-paper hover:bg-ink-soft">
           Keep shopping
         </Link>
       </div>

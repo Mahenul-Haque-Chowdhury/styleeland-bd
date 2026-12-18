@@ -13,10 +13,11 @@
 }
 .admin-theme main { min-width: 0; }
 
-/* Serif page titles in sentence case, matching the storefront voice. */
+/* Page titles in the body font, sentence case. */
 .admin-theme .font-display {
+  font-family: var(--font-manrope), var(--font-bangla), sans-serif;
   text-transform: none !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   letter-spacing: -0.015em !important;
 }
 

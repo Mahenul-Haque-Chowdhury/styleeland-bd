@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { sortLeadFirst } from "@/lib/products";
 
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams.get("q")?.trim() ?? "";
@@ -19,7 +20,7 @@ export async function GET(req: NextRequest) {
     });
     // Same query from different visitors is answered by the CDN, not the DB.
     return NextResponse.json(
-      { products },
+      { products: await sortLeadFirst(products) },
       { headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600" } }
     );
   } catch {

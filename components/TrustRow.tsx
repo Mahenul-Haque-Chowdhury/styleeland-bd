@@ -46,20 +46,20 @@ const items = [
 
 export function TrustRow() {
   return (
-    <section className="mx-auto max-w-[1600px] px-3 py-16 sm:px-5 sm:py-20">
-      <div data-reveal-group className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <section className="mx-auto max-w-[1400px] px-3 py-16 sm:px-5 sm:py-20">
+      <div data-reveal-group className="grid grid-cols-2 gap-x-4 gap-y-9 border-t border-hairline pt-12 lg:grid-cols-4">
         {items.map((item) => (
           <div
             key={item.title}
-            className="flex flex-col gap-4 rounded-[24px] bg-white p-5 ring-1 ring-card-line transition-shadow duration-300 hover:shadow-card-hover sm:p-7"
+            className="flex flex-col items-center gap-3 px-2 text-center"
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-ink text-paper">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden>
+            <span className="flex h-12 w-12 items-center justify-center text-ink">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" aria-hidden>
                 {item.icon}
               </svg>
             </span>
             <div>
-              <div className="mb-1.5 font-display text-[19px] leading-tight text-ink sm:text-[21px]">{item.title}</div>
+              <div className="mb-1 text-[15px] font-bold leading-tight text-ink">{item.title}</div>
               <p className="m-0 text-[13px] leading-relaxed text-muted sm:text-[13.5px]">{item.text}</p>
             </div>
           </div>

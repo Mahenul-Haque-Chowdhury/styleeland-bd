@@ -26,7 +26,7 @@ function SearchResults() {
   const results = result?.query === q ? result.products : [];
 
   return (
-    <section className="mx-auto max-w-[1600px] px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
+    <section className="mx-auto max-w-[1400px] px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
       <PageHeader
         eyebrow="Search results"
         title={q ? `“${q}”` : "Search"}

@@ -108,12 +108,12 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
               <label className="text-[14px] font-semibold text-ink">Size</label>
               <SizeChartButton chart={product.sizeChart ?? ""} productName={product.name} />
             </span>
-            <span className={`text-xs font-bold tracking-[.04em] ${needSize && sizeWarn ? "text-accent" : "text-muted-2"}`}>
+            <span className={`text-xs font-bold tracking-[.04em] ${needSize && sizeWarn ? "text-sale" : "text-muted-2"}`}>
               {selectedIsOutOfStock ? "Out of stock" : needSize ? "সাইজ সিলেক্ট করুন" : `Selected: ${size}`}
             </span>
           </div>
           <div
-            className={`flex flex-wrap gap-2 rounded-[18px] p-1 transition-shadow ${needSize && sizeWarn ? "ring-2 ring-accent ring-offset-2" : ""}`}
+            className={`flex flex-wrap gap-2 rounded-md p-1 transition-shadow ${needSize && sizeWarn ? "ring-2 ring-sale ring-offset-2" : ""}`}
           >
             {product.sizes.map((s) => {
               const oos = outOfStock.has(s);
@@ -125,7 +125,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
                   disabled={oos}
                   aria-pressed={active}
                   title={oos ? "Out of stock" : undefined}
-                  className={`vs-pressable relative flex h-12 min-w-12 items-center justify-center overflow-hidden rounded-full px-4 text-[14px] font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed ${
+                  className={`vs-pressable relative flex h-12 min-w-12 items-center justify-center overflow-hidden rounded px-4 text-[14px] font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed ${
                     oos
                       ? "bg-placeholder text-muted-3"
                       : active
@@ -153,7 +153,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
 
       <div className="flex flex-col gap-2.5">
         <label className="text-[14px] font-semibold text-ink">Quantity</label>
-        <div className="inline-flex h-12 w-fit items-stretch rounded-full bg-paper p-1 ring-1 ring-hairline-2">
+        <div className="inline-flex h-12 w-fit items-stretch rounded bg-paper p-1 ring-1 ring-hairline-2">
           <button
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             disabled={qty <= 1}
@@ -186,7 +186,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
             onClick={handleAddToBag}
             disabled={disabled}
             aria-live="polite"
-            className={`vs-pressable flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-4 text-[13.5px] font-semibold outline-none ring-1 transition-colors focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-45 ${
+            className={`vs-pressable flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded px-3 py-4 text-[13.5px] font-semibold outline-none ring-1 transition-colors focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-45 ${
               added ? "bg-emerald-50 text-emerald-700 ring-emerald-500/40" : "bg-white text-ink ring-ink hover:bg-ink hover:text-paper"
             }`}
           >
@@ -210,7 +210,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
           <button
             onClick={handleBuyNow}
             disabled={disabled}
-            className="vs-pressable flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink p-4 text-[16.5px] font-bold text-paper shadow-card-hover outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-45"
+            className="vs-pressable flex w-full items-center justify-center gap-2 whitespace-nowrap rounded bg-ink p-4 text-[16.5px] font-bold text-paper shadow-card-hover outline-none transition-colors hover:bg-ink-soft focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-45"
           >
             Buy Now
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
@@ -236,7 +236,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
               content_name: product.name,
             });
           }}
-          className="vs-pressable flex w-full items-center justify-center gap-2.5 rounded-full p-4 text-[14.5px] font-semibold text-white outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-45"
+          className="vs-pressable flex w-full items-center justify-center gap-2.5 rounded p-4 text-[14.5px] font-semibold text-white outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-45"
           style={{ backgroundColor: "#25D366" }}
         >
           <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden>
@@ -250,7 +250,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
               onClick={() =>
                 mpTrackDedup("Contact", { channel: "phone", source: "product", content_ids: [product.slot], content_name: product.name })
               }
-              className="vs-pressable flex w-full items-center justify-center gap-2.5 rounded-full bg-white p-4 text-[14.5px] font-semibold text-ink ring-1 ring-hairline-2 outline-none transition-colors hover:ring-ink focus-visible:ring-2 focus-visible:ring-ink"
+              className="vs-pressable flex w-full items-center justify-center gap-2.5 rounded bg-white p-4 text-[14.5px] font-semibold text-ink ring-1 ring-hairline-2 outline-none transition-colors hover:ring-ink focus-visible:ring-2 focus-visible:ring-ink"
             >
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden>
                 <path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2L19 14.5V18a2 2 0 0 1-2.2 2A15.8 15.8 0 0 1 3 6.2 2 2 0 0 1 5 4Z" />

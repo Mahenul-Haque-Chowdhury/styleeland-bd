@@ -67,13 +67,13 @@ export default function TrackOrderPage() {
         <button
           type="submit"
           disabled={loading}
-          className="whitespace-nowrap bg-ink px-6 py-3 text-xs font-bold uppercase tracking-[.16em] text-paper hover:bg-accent disabled:opacity-60"
+          className="whitespace-nowrap bg-ink px-6 py-3 text-xs font-bold uppercase tracking-[.16em] text-paper hover:bg-ink-soft disabled:opacity-60"
         >
           {loading ? "Searching…" : "Track orders"}
         </button>
       </form>
 
-      {error && <p className="mt-5 text-sm text-accent">{error}</p>}
+      {error && <p className="mt-5 text-sm text-sale">{error}</p>}
 
       {orders && orders.length === 0 && (
         <p className="mt-5 text-sm text-muted">No orders found for this number.</p>
@@ -84,7 +84,7 @@ export default function TrackOrderPage() {
           {orders.map((o) => (
             <div key={o.ref} className="animate-vs-rise-slow flex flex-col gap-2 border border-hairline bg-white p-4.5">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-xs font-bold uppercase tracking-[.16em] text-accent">{o.ref}</span>
+                <span className="text-xs font-bold uppercase tracking-[.16em] text-ink">{o.ref}</span>
                 <span className="text-xs font-semibold uppercase tracking-[.14em] text-muted">
                   {statusLabel[o.status] ?? o.status}
                 </span>

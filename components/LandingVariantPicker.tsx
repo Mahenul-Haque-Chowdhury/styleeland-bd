@@ -79,10 +79,10 @@ export function LandingVariantPicker({
                 if (!active) router.push(`/lp/${v.slot}`);
               }}
               aria-pressed={active}
-              className="flex items-center gap-3 rounded-[20px] border p-2.5 pr-4 text-left transition-colors"
+              className="flex items-center gap-3 rounded-md border p-2.5 pr-4 text-left transition-colors"
               style={{
-                borderColor: active ? "#1d63c9" : "#d2d9e3",
-                background: active ? "#eaf1fb" : "#fff",
+                borderColor: active ? "#16181d" : "#d6d7da",
+                background: active ? "#f6f6f6" : "#fff",
               }}
             >
               <div className="relative h-14 w-14 flex-none overflow-hidden rounded-full bg-placeholder ring-1 ring-hairline">
@@ -92,15 +92,15 @@ export function LandingVariantPicker({
                 <div className="truncate text-sm font-bold text-ink">{v.name}</div>
                 {v.cat && <div className="truncate text-[12px] text-muted">{v.cat}</div>}
                 <div className="mt-0.5 flex items-baseline gap-2">
-                  <span className="text-sm font-bold text-accent">{tk(price)}</span>
+                  <span className="text-sm font-bold text-ink">{tk(price)}</span>
                   {was > price && <span className="text-[12px] text-muted-2 line-through">{tk(was)}</span>}
                 </div>
               </div>
               <span
                 className="flex h-5 w-5 flex-none items-center justify-center rounded-full border"
                 style={{
-                  borderColor: active ? "#1d63c9" : "#d2d9e3",
-                  background: active ? "#1d63c9" : "#fff",
+                  borderColor: active ? "#16181d" : "#d6d7da",
+                  background: active ? "#16181d" : "#fff",
                 }}
               >
                 {active && (

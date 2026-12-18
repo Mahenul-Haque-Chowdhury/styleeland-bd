@@ -10,9 +10,8 @@ import { CartPickerModal } from "@/components/CartPickerModal";
 import { getCategories, getSiteSetting } from "@/lib/products";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [categories, menuFeatureImage, whatsappNumber] = await Promise.all([
+  const [categories, whatsappNumber] = await Promise.all([
     getCategories(),
-    getSiteSetting("menuFeatureImage"),
     getSiteSetting("whatsappNumber"),
   ]);
 
@@ -25,7 +24,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           <div className="site-root">
             <div className="min-h-screen pb-16 min-[901px]:pb-0">
               <AnnouncementBar />
-              <Header categories={categories} menuFeatureImage={menuFeatureImage} />
+              <Header categories={categories} />
               {children}
               <Footer />
               <MobileTabBar />

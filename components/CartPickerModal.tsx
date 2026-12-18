@@ -68,7 +68,7 @@ function PickerBody({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`vs-modal-panel m-auto max-h-[92vh] w-full max-w-[460px] overflow-y-auto rounded-t-[28px] bg-white shadow-menu sm:rounded-[28px] ${closing ? "vs-closing" : ""}`}
+        className={`vs-modal-panel m-auto max-h-[92vh] w-full max-w-[460px] overflow-y-auto rounded-t-lg bg-white shadow-menu sm:rounded-md ${closing ? "vs-closing" : ""}`}
       >
         <div className="sticky top-0 z-[1] flex items-center justify-between bg-white/95 p-[18px_22px] backdrop-blur">
           <span className="font-display text-[20px] text-ink">Add to cart</span>
@@ -78,8 +78,8 @@ function PickerBody({
         </div>
 
         <div className="flex flex-col gap-5 p-[4px_22px_26px]">
-          <div className="flex items-center gap-4 rounded-[20px] bg-paper p-3">
-            <div className="relative h-23 w-18.5 flex-none overflow-hidden rounded-[14px] bg-white">
+          <div className="flex items-center gap-4 rounded-md bg-paper p-3">
+            <div className="relative h-23 w-18.5 flex-none overflow-hidden rounded-md bg-white">
               <ProductImage src={product.image} alt={product.name} label="Item" />
             </div>
             <div className="flex min-w-0 flex-col gap-1.5">
@@ -102,7 +102,7 @@ function PickerBody({
                 <SizeChartButton chart={product.sizeChart ?? ""} productName={product.name} />
               </span>
               <div
-                className={`flex flex-wrap gap-2 rounded-[18px] p-1 ${!size && sizeWarn ? "ring-2 ring-accent ring-offset-2" : ""}`}
+                className={`flex flex-wrap gap-2 rounded-md p-1 ${!size && sizeWarn ? "ring-2 ring-sale ring-offset-2" : ""}`}
               >
                 {product.sizes.map((s) => {
                   const disabled = outOfStock.has(s);
@@ -113,7 +113,7 @@ function PickerBody({
                       disabled={disabled}
                       title={disabled ? "Out of stock" : undefined}
                       aria-pressed={size === s}
-                      className={`vs-pressable flex h-12 min-w-12 items-center justify-center rounded-full px-4 text-[14px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed ${
+                      className={`vs-pressable flex h-12 min-w-12 items-center justify-center rounded px-4 text-[14px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed ${
                         disabled
                           ? "bg-placeholder text-muted-3 line-through"
                           : size === s
@@ -126,14 +126,14 @@ function PickerBody({
                   );
                 })}
               </div>
-              {!size && sizeWarn && <span className="text-xs font-bold text-accent">সাইজ সিলেক্ট করুন</span>}
-              {selectedIsOutOfStock && <span className="text-xs text-accent">This size is currently out of stock.</span>}
+              {!size && sizeWarn && <span className="text-xs font-bold text-sale">সাইজ সিলেক্ট করুন</span>}
+              {selectedIsOutOfStock && <span className="text-xs text-sale">This size is currently out of stock.</span>}
             </div>
           )}
 
           <div className="flex flex-col gap-2.25">
             <label className="text-[14px] font-semibold text-ink">Quantity</label>
-            <div className="flex h-12 items-center rounded-full bg-paper p-1 ring-1 ring-hairline-2">
+            <div className="flex h-12 items-center rounded bg-paper p-1 ring-1 ring-hairline-2">
               <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="vs-pressable h-10 w-10 rounded-full text-[17px] text-ink hover:bg-white">
                 −
               </button>
@@ -150,7 +150,7 @@ function PickerBody({
               <div className="flex gap-3">
                 <button
                   onClick={closePicker}
-                  className="vs-pressable flex-1 rounded-full bg-white p-3.5 text-[14px] font-semibold text-ink ring-1 ring-hairline-2 hover:ring-ink"
+                  className="vs-pressable flex-1 rounded bg-white p-3.5 text-[14px] font-semibold text-ink ring-1 ring-hairline-2 hover:ring-ink"
                 >
                   Keep shopping
                 </button>
@@ -159,7 +159,7 @@ function PickerBody({
                     closePicker();
                     router.push("/cart");
                   }}
-                  className="vs-pressable flex flex-1 items-center justify-center rounded-full bg-ink p-3.5 text-[14px] font-semibold text-paper transition-colors hover:bg-accent"
+                  className="vs-pressable flex flex-1 items-center justify-center rounded bg-ink p-3.5 text-[14px] font-semibold text-paper transition-colors hover:bg-ink-soft"
                 >
                   View cart
                 </button>
@@ -169,7 +169,7 @@ function PickerBody({
             <button
               onClick={handleAdd}
               disabled={selectedIsOutOfStock}
-              className="vs-pressable rounded-full bg-ink p-4 text-[15px] font-semibold text-paper shadow-card-hover transition-colors hover:bg-accent disabled:opacity-50"
+              className="vs-pressable rounded bg-ink p-4 text-[15px] font-semibold text-paper shadow-card-hover transition-colors hover:bg-ink-soft disabled:opacity-50"
             >
               Add to cart
             </button>

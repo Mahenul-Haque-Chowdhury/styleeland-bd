@@ -50,7 +50,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const href = (slot: string) => `/shop/${slot.replace(/^cat-/, "")}`;
 
   return (
-    <section className="mx-auto max-w-[1600px] px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
+    <section className="mx-auto max-w-[1400px] px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
       <Breadcrumbs
         items={[
           { label: "Shop", href: "/shop" },

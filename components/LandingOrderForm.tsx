@@ -202,7 +202,7 @@ export function LandingOrderForm({
     const waText = `আসসালামু আলাইকুম, আমার অর্ডার নম্বর ${ref} নিয়ে একটু কথা বলতে চাই।`;
     return (
       <div id="order" className="flex flex-col items-center gap-3.5 border border-hairline bg-white p-8 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-[26px] text-white">✓</div>
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-save text-[26px] text-white">✓</div>
         <h3 className="m-0 font-display text-2xl">অর্ডার কনফার্ম হয়েছে</h3>
         <p className="m-0 max-w-80 text-sm leading-relaxed text-muted">
           অর্ডার টি কনফার্ম করার জন্য খুব শীঘ্রই আপনাকে কল করা হবে। অর্ডার নম্বর{" "}
@@ -213,7 +213,7 @@ export function LandingOrderForm({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => mpTrackDedup("Contact", { channel: "whatsapp", source: "order-confirmation" })}
-          className="mt-1 flex w-full max-w-80 items-center justify-center gap-2 rounded-full bg-[#25D366] p-3.5 text-sm font-bold text-white transition-transform hover:scale-[1.02]"
+          className="mt-1 flex w-full max-w-80 items-center justify-center gap-2 rounded bg-[#25D366] p-3.5 text-sm font-bold text-white transition-transform hover:scale-[1.02]"
         >
           <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden>
             <path d="M16.003 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.257.59 4.46 1.712 6.403L3.2 28.8l6.57-1.723a12.74 12.74 0 0 0 6.233 1.588h.005c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.805-12.8Zm0 23.04h-.004a10.62 10.62 0 0 1-5.412-1.48l-.388-.23-4.03 1.057 1.075-3.93-.253-.403a10.6 10.6 0 0 1-1.625-5.654c0-5.86 4.77-10.63 10.635-10.63 2.84 0 5.51 1.107 7.517 3.117a10.56 10.56 0 0 1 3.112 7.52c0 5.86-4.77 10.63-10.634 10.63Zm5.83-7.96c-.32-.16-1.89-.933-2.183-1.04-.293-.107-.507-.16-.72.16-.213.32-.826 1.04-1.013 1.253-.187.213-.373.24-.693.08-.32-.16-1.35-.498-2.57-1.586-.95-.847-1.592-1.893-1.779-2.213-.187-.32-.02-.493.14-.652.144-.143.32-.373.48-.56.16-.187.213-.32.32-.533.107-.213.053-.4-.027-.56-.08-.16-.72-1.733-.986-2.373-.26-.624-.524-.54-.72-.55l-.613-.01c-.213 0-.56.08-.853.4-.293.32-1.12 1.093-1.12 2.666 0 1.573 1.146 3.093 1.306 3.306.16.213 2.253 3.44 5.46 4.826.763.33 1.36.527 1.824.674.767.244 1.464.21 2.016.127.615-.092 1.89-.773 2.156-1.52.266-.746.266-1.386.186-1.52-.08-.133-.293-.213-.613-.373Z" />
@@ -231,11 +231,11 @@ export function LandingOrderForm({
   // the first client render match (the fields are seeded from sessionStorage,
   // which is client-only).
   if (!mounted) {
-    return <div id="order" className="min-h-[560px] rounded-[22px] border border-hairline bg-white" />;
+    return <div id="order" className="min-h-[560px] rounded-md border border-hairline bg-white" />;
   }
 
   return (
-    <div id="order" className="flex flex-col gap-4 rounded-[22px] border border-hairline bg-white p-5 shadow-[0_18px_40px_-24px_rgba(12,39,71,.35)] sm:p-6">
+    <div id="order" className="flex flex-col gap-4 rounded-md border border-hairline bg-white p-5 shadow-[0_18px_40px_-24px_rgba(22,24,29,.35)] sm:p-6">
       <div className="text-center">
         <h2 className="m-0 font-display text-[22px]">
           অর্ডার করতে সঠিক তথ্য দিয়ে ফর্ম পূরণ করুন
@@ -245,7 +245,7 @@ export function LandingOrderForm({
 
       <div className="flex flex-col gap-2.25">
         <label className="text-[11px] font-bold text-muted">
-          আপনার নাম <span className="text-accent">*</span>
+          আপনার নাম <span className="text-sale">*</span>
         </label>
         <input
           value={name}
@@ -258,7 +258,7 @@ export function LandingOrderForm({
 
       <div className="flex flex-col gap-2.25">
         <label className="text-[11px] font-bold text-muted">
-          আপনার মোবাইল নাম্বার <span className="text-accent">*</span>
+          আপনার মোবাইল নাম্বার <span className="text-sale">*</span>
         </label>
         <input
           value={phone}
@@ -269,7 +269,7 @@ export function LandingOrderForm({
           placeholder="01XXXXXXXXX"
           className={inputCls}
         />
-        <span className={`text-xs ${phone.length > 0 && !isValidBdPhone(phone) ? "text-accent" : "text-muted"}`}>
+        <span className={`text-xs ${phone.length > 0 && !isValidBdPhone(phone) ? "text-sale" : "text-muted"}`}>
           সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন
           {phone.length > 0 && !isValidBdPhone(phone) && ` (${phone.length}/11)`}
         </span>
@@ -278,7 +278,7 @@ export function LandingOrderForm({
 
       <div className="flex flex-col gap-2.25">
         <label className="text-[11px] font-bold text-muted">
-          আপনার সম্পূর্ণ ঠিকানা <span className="text-accent">*</span>
+          আপনার সম্পূর্ণ ঠিকানা <span className="text-sale">*</span>
         </label>
         <textarea
           value={addr}
@@ -298,11 +298,11 @@ export function LandingOrderForm({
             <SizeChartButton chart={product.sizeChart ?? ""} productName={product.name} />
           </div>
           <label className="text-[15px] font-extrabold text-ink">
-            সাইজ সিলেক্ট করুন <span className="text-accent">*</span>
+            সাইজ সিলেক্ট করুন <span className="text-sale">*</span>
           </label>
           <div
             className="flex flex-wrap gap-2.5 p-1"
-            style={touched && !size ? { outline: "2px solid #1d63c9", outlineOffset: 2 } : undefined}
+            style={touched && !size ? { outline: "2px solid #e11d2e", outlineOffset: 2 } : undefined}
           >
             {product.sizes.map((s) => {
               const oos = outOfStock.has(s);
@@ -314,11 +314,11 @@ export function LandingOrderForm({
                   onClick={() => !oos && setSize(s)}
                   disabled={oos}
                   aria-pressed={active}
-                  className="min-w-14 p-[13px_18px] text-lg font-extrabold transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+                  className="min-w-14 rounded p-[13px_18px] text-lg font-extrabold transition-colors disabled:cursor-not-allowed disabled:opacity-40"
                   style={{
-                    border: `2px solid ${active ? "#0c2747" : "#C9C4BA"}`,
-                    background: active ? "#0c2747" : "#fff",
-                    color: active ? "#f4f6f9" : "#0c2747",
+                    border: `2px solid ${active ? "#16181d" : "#d6d7da"}`,
+                    background: active ? "#16181d" : "#fff",
+                    color: active ? "#ffffff" : "#16181d",
                   }}
                 >
                   {s}
@@ -336,7 +336,7 @@ export function LandingOrderForm({
       ) : (
       <div className="flex flex-col gap-2.25">
         <label className="text-[11px] font-bold text-muted">
-          ডেলিভারি এরিয়া <span className="text-accent">*</span>
+          ডেলিভারি এরিয়া <span className="text-sale">*</span>
         </label>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {(["inside", "outside"] as DeliveryZone[]).map((z) => {
@@ -345,7 +345,7 @@ export function LandingOrderForm({
               <label
                 key={z}
                 className="flex cursor-pointer items-center justify-between gap-2 border p-[13px_14px]"
-                style={{ borderColor: on ? "#1d63c9" : "#d2d9e3", background: on ? "#eaf1fb" : "#fff" }}
+                style={{ borderColor: on ? "#16181d" : "#d6d7da", background: on ? "#f6f6f6" : "#fff" }}
               >
                 <span className="flex items-center gap-2.5">
                   <input
@@ -356,7 +356,7 @@ export function LandingOrderForm({
                       setManualZone(z);
                       trackInitiateCheckout();
                     }}
-                    className="h-4 w-4 accent-accent"
+                    className="h-4 w-4 accent-ink"
                   />
                   <span className="text-sm font-semibold">
                     {z === "inside" ? "ঢাকার ভিতরে" : "ঢাকার বাহিরে"}
@@ -371,7 +371,7 @@ export function LandingOrderForm({
       )}
 
       <div className="mt-1 flex flex-col gap-2 border border-hairline bg-paper p-4">
-        <div className="text-[11px] font-bold uppercase tracking-[.16em] text-accent">আপনার অর্ডার</div>
+        <div className="text-[11px] font-bold uppercase tracking-[.16em] text-muted">আপনার অর্ডার</div>
         <div className="flex items-center justify-between text-sm">
           <span className="pr-3 text-ink">{product.name}</span>
           <span className="font-semibold">{tk(unitPrice)}</span>
@@ -403,7 +403,7 @@ export function LandingOrderForm({
       <button
         onClick={handleSubmit}
         disabled={submitting}
-        className="vs-pressable lp-pulse rounded-full bg-accent p-4 text-[16px] font-bold text-white transition-colors hover:bg-ink disabled:opacity-60"
+        className="vs-pressable lp-pulse rounded bg-ink p-4 text-[16px] font-bold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
       >
         {submitting ? "অর্ডার হচ্ছে..." : `অর্ডার confirm করুন ${tk(grandTotal)}`}
       </button>

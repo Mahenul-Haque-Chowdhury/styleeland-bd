@@ -57,14 +57,14 @@ export function ColorPicker({
     <div className="flex flex-col gap-2.5">
       <div className="flex items-baseline justify-between">
         <span className="text-[14px] font-semibold text-ink">Colour</span>
-        <span className={`text-xs font-bold tracking-[.04em] ${warn && !value ? "text-accent" : "text-muted-2"}`}>
+        <span className={`text-xs font-bold tracking-[.04em] ${warn && !value ? "text-sale" : "text-muted-2"}`}>
           {single ? colors[0] : value ? value : "কালার সিলেক্ট করুন"}
         </span>
       </div>
       <div
         role={single ? undefined : "radiogroup"}
         aria-label="Colour"
-        className={`flex flex-wrap gap-2 rounded-[18px] p-1 transition-shadow ${warn && !value ? "ring-2 ring-accent ring-offset-2" : ""}`}
+        className={`flex flex-wrap gap-2 rounded-md p-1 transition-shadow ${warn && !value ? "ring-2 ring-sale ring-offset-2" : ""}`}
       >
         {colors.map((c) => {
           const on = single || value === c;
@@ -76,7 +76,7 @@ export function ColorPicker({
               aria-checked={single ? undefined : on}
               disabled={single}
               onClick={() => onChange(c)}
-              className={`vs-pressable flex h-11 items-center gap-2 rounded-full pl-1.5 pr-4 text-[13.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default ${
+              className={`vs-pressable flex h-11 items-center gap-2 rounded pl-1.5 pr-4 text-[13.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default ${
                 on ? "bg-ink text-paper" : "bg-paper text-ink ring-1 ring-hairline-2 hover:ring-ink"
               }`}
             >
@@ -130,7 +130,7 @@ export function SizeChartButton({ chart, productName }: { chart: string; product
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent underline-offset-4 hover:underline"
+        className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink underline underline-offset-4 hover:underline"
       >
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
           <path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4" />
@@ -145,7 +145,7 @@ export function SizeChartButton({ chart, productName }: { chart: string; product
               aria-modal="true"
               aria-label={`Size chart for ${productName}`}
               onClick={(e) => e.stopPropagation()}
-              className="vs-scale-in max-h-[88vh] w-full max-w-[560px] overflow-auto rounded-t-[28px] bg-white p-6 shadow-menu sm:rounded-[28px] sm:p-7"
+              className="vs-scale-in max-h-[88vh] w-full max-w-[560px] overflow-auto rounded-t-lg bg-white p-6 shadow-menu sm:rounded-md sm:p-7"
             >
               <div className="mb-5 flex items-start justify-between gap-4">
                 <div>
@@ -161,7 +161,7 @@ export function SizeChartButton({ chart, productName }: { chart: string; product
                   ×
                 </button>
               </div>
-              <div className="overflow-x-auto rounded-[16px] ring-1 ring-card-line">
+              <div className="overflow-x-auto rounded-md ring-1 ring-card-line">
                 <table className="w-full border-collapse text-[13.5px]">
                   <thead>
                     <tr className="bg-ink text-paper">

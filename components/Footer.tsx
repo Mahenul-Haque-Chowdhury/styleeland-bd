@@ -66,9 +66,9 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="bg-ink text-paper/78">
+    <footer className="border-t border-hairline bg-paper text-muted">
       <div
-        className="mx-auto grid max-w-[1600px] gap-10 p-[56px_20px_32px]"
+        className="mx-auto grid max-w-[1400px] gap-10 p-[56px_20px_32px]"
         style={{ gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))" }}
       >
         <div className="flex flex-col items-start gap-3.5">
@@ -80,7 +80,7 @@ export async function Footer() {
             className="h-24 w-24"
           />
           <p className="m-0 max-w-62.5 text-[13.5px] leading-relaxed">
-            Hand-picked fashion for the whole family, from Gazipur since 2018. Every piece checked by hand.
+            Women&apos;s fashion first, with picks for men and home. From Gazipur since 2018. Every piece checked by hand.
           </p>
           <div className="mt-1.5 flex gap-2.5">
             {social.filter((s) => s.href !== "#").map((s) => (
@@ -90,7 +90,7 @@ export async function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.name}
-                className="flex h-9 w-9 items-center justify-center border border-paper/25 text-paper transition-colors hover:border-paper/60 hover:text-accent"
+                className="flex h-9 w-9 items-center justify-center border border-hairline-2 text-ink transition-colors hover:border-ink hover:text-ink"
               >
                 {s.icon}
               </a>
@@ -99,65 +99,52 @@ export async function Footer() {
         </div>
 
         <div className="flex flex-col gap-3">
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-[.22em] text-paper">Information</div>
+          <div className="mb-1 font-display text-[19px] text-ink">Information</div>
           {infoLinks.map((l) => (
-            <a key={l.label} href={l.href} className="vs-underline self-start text-[13.5px] text-paper/78">
+            <a key={l.label} href={l.href} className="vs-underline self-start text-[13.5px] text-muted">
               {l.label}
             </a>
           ))}
         </div>
 
         <div className="flex flex-col gap-3">
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-[.22em] text-paper">Category</div>
+          <div className="mb-1 font-display text-[19px] text-ink">Category</div>
           {catLinks.map((l) => (
-            <a key={l.href} href={l.href} className="vs-underline self-start text-[13.5px] text-paper/78">
+            <a key={l.href} href={l.href} className="vs-underline self-start text-[13.5px] text-muted">
               {l.label}
             </a>
           ))}
         </div>
 
         <div className="flex flex-col gap-3.5">
-          <div className="text-[11px] font-bold uppercase tracking-[.22em] text-paper">Contact</div>
+          <div className="font-display text-[19px] text-ink">Contact</div>
           <p className="m-0 text-[13px] leading-relaxed">
-            <strong className="text-paper">Email</strong>
+            <strong className="text-ink">Email</strong>
             <br />
-            <a href="mailto:styleeland24@gmail.com" className="vs-underline self-start text-paper/78 hover:text-paper">
+            <a href="mailto:styleeland24@gmail.com" className="vs-underline self-start text-muted hover:text-ink">
               styleeland24@gmail.com
             </a>
           </p>
           <p className="m-0 text-[13px] leading-relaxed">
-            <strong className="text-paper">WhatsApp &amp; Call</strong>
+            <strong className="text-ink">WhatsApp &amp; Call</strong>
             <br />
-            <a href="tel:+8801577184053" className="vs-underline self-start text-paper/78 hover:text-paper">
+            <a href="tel:+8801577184053" className="vs-underline self-start text-muted hover:text-ink">
               01577184053
             </a>
           </p>
           <p className="m-0 text-[13px] leading-relaxed">
-            <strong className="text-paper">Address</strong>
+            <strong className="text-ink">Address</strong>
             <br />
             Majukhan, Pubail, Gazipur
           </p>
         </div>
 
-        <div className="flex flex-col gap-3.5">
-          <div className="text-[11px] font-bold uppercase tracking-[.22em] text-paper">Discounts in your inbox</div>
-          <p className="m-0 text-[13px] leading-relaxed">Offers first, restocks first. No spam.</p>
-          <div className="flex border border-paper/28">
-            <input
-              placeholder="Email address"
-              className="min-w-0 flex-1 border-none bg-transparent p-[13px_14px] text-[13.5px] text-paper outline-none"
-            />
-            <button className="border-none bg-paper px-4.5 text-[11px] font-bold uppercase tracking-[.16em] text-ink hover:bg-accent hover:text-paper">
-              Join
-            </button>
-          </div>
-        </div>
       </div>
-      <div className="mx-auto flex max-w-[1600px] flex-wrap justify-between gap-2.5 border-t border-paper/14 p-[18px_20px] text-xs text-paper/55">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-2.5 border-t border-hairline-2 p-[18px_20px] text-xs text-muted">
         <span>© 2026 Stylee Land. All rights reserved.</span>
         <span>
           Powered by{" "}
-          <a href="https://grayvally.tech" target="_blank" rel="noopener noreferrer" className="font-semibold text-paper/80 hover:text-paper">
+          <a href="https://grayvally.tech" target="_blank" rel="noopener noreferrer" className="font-semibold text-muted hover:text-ink">
             GrayVally Software Solutions
           </a>
         </span>

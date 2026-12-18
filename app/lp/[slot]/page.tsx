@@ -63,7 +63,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
   const cta = (
     <a
       href="#order"
-      className="lp-pulse group mx-auto flex w-full max-w-[560px] items-center justify-center gap-2.5 rounded-full bg-accent p-4.5 text-lg font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink"
+      className="lp-pulse group mx-auto flex w-full max-w-[560px] items-center justify-center gap-2.5 rounded bg-ink p-4.5 text-lg font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink-soft"
     >
       অর্ডার করতে চাই
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
@@ -73,21 +73,21 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
   );
 
   return (
-    <div className="site-root min-h-screen bg-paper pb-24">
+    <div className="site-root min-h-screen bg-white pb-24">
       {/* Focused header for ad traffic: brand, website link and contact. No full menu. */}
-      <header className="sticky top-0 z-50 bg-ink/95 shadow-[0_8px_30px_-12px_rgba(6,22,44,.6)] backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-hairline bg-white">
         <div className="mx-auto flex h-[64px] max-w-[760px] items-center gap-3 px-4">
           <Link href="/" aria-label="Stylee Land BD, home" className="flex min-w-0 items-center gap-2.5">
             <Image src="/styleeland-badge.png" alt="" width={400} height={400} className="h-11 w-11 flex-none" priority />
             <span className="flex min-w-0 flex-col leading-none">
-              <span className="truncate font-display text-[19px] text-paper">Stylee Land</span>
-              <span className="mt-1 text-[9px] font-semibold uppercase tracking-[.26em] text-accent-tint">BD · Est. 2018</span>
+              <span className="truncate font-display text-[22px] text-ink">Stylee Land</span>
+              <span className="mt-1 text-[9px] font-semibold uppercase tracking-[.26em] text-muted-2">BD · Est. 2018</span>
             </span>
           </Link>
           <div className="ml-auto flex flex-none items-center gap-2">
             <Link
               href="/"
-              className="inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold text-paper ring-1 ring-paper/25 transition-colors hover:bg-paper hover:text-ink"
+              className="inline-flex h-10 items-center gap-1.5 rounded px-4 text-[13px] font-semibold text-ink ring-1 ring-hairline-2 transition-colors hover:ring-ink"
             >
               Visit website
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
@@ -107,10 +107,10 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
             </a>
           </div>
         </div>
-        <ul className="no-scrollbar m-0 flex list-none justify-center gap-5 overflow-x-auto border-t border-paper/10 px-4 py-1.5 text-[11.5px] font-medium text-paper/85">
+        <ul className="no-scrollbar m-0 flex list-none justify-center gap-5 overflow-x-auto border-t border-hairline bg-paper px-4 py-1.5 text-[12px] font-semibold text-ink">
           {["ক্যাশ অন ডেলিভারি", "সারা দেশে ডেলিভারি", "দেখে নিয়ে টাকা দিন"].map((t) => (
             <li key={t} className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden className="text-accent-tint">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden className="text-save">
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
               {t}
@@ -125,7 +125,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
         {/* Headline */}
         {off > 0 && (
           <p className="m-0 mb-3 flex justify-center">
-            <span className="rounded-full bg-sale-tint px-3 py-1 text-[12px] font-bold text-sale">🔥 অফার মূল্যে পাচ্ছেন</span>
+            <span className="rounded bg-sale-tint px-3 py-1 text-[12px] font-bold text-sale">🔥 অফার মূল্যে পাচ্ছেন</span>
           </p>
         )}
         <h1
@@ -157,7 +157,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
         {/* Measurements (uploaded image; the image itself carries the heading) */}
         {product.lpMeasurementImage?.trim() && (
           <div className="mt-9">
-            <div className="relative w-full overflow-hidden rounded-[22px] border border-hairline bg-white">
+            <div className="relative w-full overflow-hidden rounded-md border border-hairline bg-white">
               {/* height driven by the image's own aspect ratio */}
               <Image
                 src={product.lpMeasurementImage}
@@ -200,7 +200,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-white/95 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md sm:hidden">
         <a
           href="#order"
-          className="flex items-center justify-center gap-2 rounded-full bg-accent p-3.5 text-[16px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(29,99,201,.7)]"
+          className="flex items-center justify-center gap-2 rounded bg-ink p-3.5 text-[16px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(22,24,29,.5)]"
         >
           অর্ডার করুন
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" aria-hidden>

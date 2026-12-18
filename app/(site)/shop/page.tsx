@@ -16,7 +16,7 @@ export default async function ShopPage() {
   const cats = Array.from(new Set(all.map((p) => p.cat).filter(Boolean)));
 
   return (
-    <section className="mx-auto max-w-[1600px] px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
+    <section className="mx-auto max-w-[1400px] px-4 pb-16 pt-6 sm:px-5 sm:pt-8">
       <PageHeader
         eyebrow="The full collection"
         title="Shop everything"

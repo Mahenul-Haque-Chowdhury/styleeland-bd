@@ -130,7 +130,7 @@ export default function CartPage() {
 
   const itemCount = lines.reduce((n, l) => n + l.qty, 0);
   const field =
-    "w-full rounded-[14px] border border-hairline-2 bg-paper/60 px-4 py-3.5 text-[15px] text-ink outline-none transition-colors placeholder:text-muted-3 focus:border-accent focus:bg-white";
+    "w-full rounded-md border border-hairline-2 bg-paper/60 px-4 py-3.5 text-[15px] text-ink outline-none transition-colors placeholder:text-muted-3 focus:border-accent focus:bg-white";
   const label = "text-[13px] font-semibold text-ink";
 
   if (!mounted) {
@@ -153,8 +153,8 @@ export default function CartPage() {
   if (lines.length === 0) {
     return (
       <section className="mx-auto max-w-[640px] px-4 pb-16 pt-10">
-        <div className="vs-fade-in rounded-[28px] bg-white px-6 py-14 text-center ring-1 ring-card-line">
-          <span aria-hidden className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-accent/10 text-accent">
+        <div className="vs-fade-in rounded-md bg-white px-6 py-14 text-center ring-1 ring-card-line">
+          <span aria-hidden className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-paper text-ink">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="M6 7h12l-1 13H7L6 7Z" />
               <path d="M9 7a3 3 0 0 1 6 0" />
@@ -162,7 +162,7 @@ export default function CartPage() {
           </span>
           <h1 className="m-0 font-display text-[30px] text-ink">Your cart is empty</h1>
           <p className="m-0 mt-2 text-sm text-muted">আপনার কার্টে কিছু নেই। Find something you love.</p>
-          <Link href="/shop" className="mt-7 inline-flex rounded-full bg-ink px-7 py-3.5 text-[14px] font-semibold text-paper hover:bg-accent">
+          <Link href="/shop" className="mt-7 inline-flex rounded bg-ink px-7 py-3.5 text-[14px] font-semibold text-paper hover:bg-ink-soft">
             Start shopping
           </Link>
         </div>
@@ -194,7 +194,7 @@ export default function CartPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_400px] lg:gap-8">
         <div className="flex flex-col gap-6">
           {/* Items */}
-          <div className="rounded-[26px] bg-white p-4 ring-1 ring-card-line sm:p-6">
+          <div className="rounded-md bg-white p-4 ring-1 ring-card-line sm:p-6">
             <div className="mb-4 flex items-baseline justify-between px-1">
               <h2 className="m-0 font-display text-[22px] text-ink">Items</h2>
               <span className="text-[13px] text-muted-2">{itemCount} {itemCount === 1 ? "item" : "items"}</span>
@@ -204,7 +204,7 @@ export default function CartPage() {
                 <li key={l.key} className="flex gap-4 py-4 first:pt-0 last:pb-0">
                   <Link
                     href={`/product/${l.product.slot}`}
-                    className="relative h-24 w-20 flex-none overflow-hidden rounded-[16px] bg-paper ring-1 ring-card-line"
+                    className="relative h-24 w-20 flex-none overflow-hidden rounded-md bg-paper ring-1 ring-card-line"
                   >
                     <ProductImage src={l.product.image} alt={l.product.name} label="Item" />
                   </Link>
@@ -215,8 +215,8 @@ export default function CartPage() {
                           {l.product.name}
                         </Link>
                         <span className="mt-1 flex flex-wrap gap-1.5">
-                          <span className="inline-flex rounded-full bg-paper px-2.5 py-0.5 text-[12px] text-muted">Size {l.size}</span>
-                          {l.color && <span className="inline-flex rounded-full bg-paper px-2.5 py-0.5 text-[12px] text-muted">{l.color}</span>}
+                          <span className="inline-flex rounded bg-paper px-2.5 py-0.5 text-[12px] text-muted">Size {l.size}</span>
+                          {l.color && <span className="inline-flex rounded bg-paper px-2.5 py-0.5 text-[12px] text-muted">{l.color}</span>}
                         </span>
                       </div>
                       <button
@@ -230,7 +230,7 @@ export default function CartPage() {
                       </button>
                     </div>
                     <div className="flex items-center justify-between gap-3">
-                      <div className="inline-flex h-9 items-center rounded-full bg-paper p-0.5 ring-1 ring-hairline-2">
+                      <div className="inline-flex h-9 items-center rounded bg-paper p-0.5 ring-1 ring-hairline-2">
                         <button
                           onClick={() => setQty(l.key, l.qty - 1)}
                           aria-label="Decrease quantity"
@@ -258,7 +258,7 @@ export default function CartPage() {
           </div>
 
           {/* Delivery details */}
-          <div className="rounded-[26px] bg-white p-5 ring-1 ring-card-line sm:p-7">
+          <div className="rounded-md bg-white p-5 ring-1 ring-card-line sm:p-7">
             <h2 className="m-0 font-display text-[22px] text-ink">Delivery details</h2>
             <p className="m-0 mb-5 mt-1 text-[13px] text-muted-2">ডেলিভারির তথ্য দিন · We call to confirm before dispatch.</p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -278,7 +278,7 @@ export default function CartPage() {
                   placeholder="01XXXXXXXXX"
                   className={field}
                 />
-                <span className={`text-[12px] ${phone.length > 0 && !isValidBdPhone(phone) ? "text-accent" : "text-muted-2"}`}>
+                <span className={`text-[12px] ${phone.length > 0 && !isValidBdPhone(phone) ? "text-sale" : "text-muted-2"}`}>
                   সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন
                   {phone.length > 0 && !isValidBdPhone(phone) && ` (${phone.length}/11)`}
                 </span>
@@ -306,7 +306,7 @@ export default function CartPage() {
 
             <div className="mt-6">
               {freeDelivery ? (
-                <div className="flex items-center justify-center gap-2 rounded-[16px] bg-emerald-50 px-4 py-3.5 text-sm font-bold text-emerald-700 ring-1 ring-emerald-500/30">
+                <div className="flex items-center justify-center gap-2 rounded-md bg-emerald-50 px-4 py-3.5 text-sm font-bold text-emerald-700 ring-1 ring-emerald-500/30">
                   🚚 এই অর্ডারে ডেলিভারি চার্জ ফ্রি
                 </div>
               ) : (
@@ -318,7 +318,7 @@ export default function CartPage() {
                       return (
                         <label
                           key={z}
-                          className={`flex cursor-pointer items-center justify-between gap-2 rounded-[16px] px-4 py-3.5 ring-1 transition-all duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
+                          className={`flex cursor-pointer items-center justify-between gap-2 rounded-md px-4 py-3.5 ring-1 transition-all duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
                             on ? "bg-ink text-paper ring-ink" : "bg-paper/60 text-ink ring-hairline-2 hover:ring-ink"
                           }`}
                         >
@@ -345,48 +345,47 @@ export default function CartPage() {
 
         {/* Summary */}
         <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
-          <div className="relative overflow-hidden rounded-[26px] bg-ink p-6 text-paper">
-            <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-accent/40 blur-3xl" />
+          <div className="rounded-md border border-hairline-2 bg-paper p-6 text-ink">
             <div className="relative">
-              <h2 className="m-0 mb-5 font-display text-[22px] text-paper">Order summary</h2>
+              <h2 className="m-0 mb-5 font-display text-[22px] text-ink">Order summary</h2>
               <div className="flex flex-col gap-3 text-[14px]">
                 <div className="flex items-center justify-between">
-                  <span className="text-paper/65">Subtotal</span>
+                  <span className="text-muted">Subtotal</span>
                   <span className="font-semibold tabular-nums">{formatTk(subtotalNum)}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-paper/65">
+                  <span className="text-muted">
                     Delivery{!freeDelivery && zone ? ` · ${zone === "inside" ? "Inside" : "Outside"} Dhaka` : ""}
                   </span>
                   {freeDelivery ? (
-                    <span className="font-bold text-emerald-300">ফ্রি</span>
+                    <span className="font-bold text-save">ফ্রি</span>
                   ) : (
                     <span className="font-semibold tabular-nums">{zone ? formatTk(deliveryFee) : "Select zone"}</span>
                   )}
                 </div>
-                <div className="mt-2 flex items-end justify-between border-t border-paper/15 pt-4">
+                <div className="mt-2 flex items-end justify-between border-t border-hairline-2 pt-4">
                   <span className="text-[14px] font-semibold">Total</span>
                   <span className="text-[30px] font-extrabold leading-none tabular-nums">{formatTk(grandTotal)}</span>
                 </div>
               </div>
 
-              <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-[16px] bg-paper/8 p-3.5 ring-1 ring-paper/15">
-                <input type="checkbox" checked={cod} onChange={(e) => setCod(e.target.checked)} className="mt-0.5 h-4.5 w-4.5 flex-none accent-accent" />
-                <span className="text-[12.5px] leading-relaxed text-paper/75">
-                  I confirm this order and will pay <strong className="text-paper">{formatTk(grandTotal)}</strong> in cash when the courier arrives.
+              <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-md bg-white p-3.5 ring-1 ring-hairline-2">
+                <input type="checkbox" checked={cod} onChange={(e) => setCod(e.target.checked)} className="mt-0.5 h-4.5 w-4.5 flex-none accent-ink" />
+                <span className="text-[12.5px] leading-relaxed text-muted">
+                  I confirm this order and will pay <strong className="text-ink">{formatTk(grandTotal)}</strong> in cash when the courier arrives.
                 </span>
               </label>
 
               <button
                 onClick={handleCheckout}
                 disabled={submitting}
-                className={`vs-pressable mt-4 flex w-full items-center justify-center gap-2 rounded-full p-4 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper disabled:opacity-60 ${
-                  valid ? "bg-accent text-white hover:bg-accent/90" : "bg-paper text-ink hover:bg-white"
+                className={`vs-pressable mt-4 flex w-full items-center justify-center gap-2 rounded p-4 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-60 ${
+                  valid ? "bg-ink text-white hover:bg-ink-soft" : "bg-white text-ink ring-1 ring-ink hover:bg-ink hover:text-white"
                 }`}
               >
                 {submitting ? "Placing order…" : "Confirm order · অর্ডার করুন"}
               </button>
-              <p role={submitError ? "alert" : undefined} className={`m-0 mt-3 text-center text-[12px] ${submitError || (touched && !valid) ? "text-accent-tint" : "text-paper/55"}`}>
+              <p role={submitError ? "alert" : undefined} className={`m-0 mt-3 text-center text-[12px] ${submitError || (touched && !valid) ? "font-semibold text-sale" : "text-muted"}`}>
                 {submitError
                   ? submitError
                   : touched && !valid
@@ -402,7 +401,7 @@ export default function CartPage() {
               ["⚡", "Ships in 12h"],
               ["🔁", "Easy returns"],
             ].map(([i, t]) => (
-              <li key={t} className="rounded-[16px] bg-white px-2 py-3 ring-1 ring-card-line">
+              <li key={t} className="rounded-md bg-white px-2 py-3 ring-1 ring-card-line">
                 <span aria-hidden className="block text-lg">{i}</span>
                 <span className="mt-1 block text-[11.5px] font-semibold text-ink">{t}</span>
               </li>

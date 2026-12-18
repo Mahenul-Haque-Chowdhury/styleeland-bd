@@ -6,7 +6,7 @@ import { mobileVariantUrl } from "@/lib/heroImage";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import type { HeroSlideData } from "@/lib/products";
 
-const scrim = "linear-gradient(to top,rgba(6,22,44,.78) 0%,rgba(6,22,44,.25) 45%,rgba(6,22,44,0) 75%)";
+const scrim = "linear-gradient(to top,rgba(16,18,22,.78) 0%,rgba(16,18,22,.25) 45%,rgba(16,18,22,0) 75%)";
 
 export function HeroCarousel({
   slides,
@@ -20,8 +20,7 @@ export function HeroCarousel({
 }) {
   const [slide, setSlide] = useState(0);
   const count = slides.length;
-  // In compact mode the home hero panel owns the page's <h1>.
-  const Title = compact ? "h2" : "h1";
+  const Title = "h2";
 
   useEffect(() => {
     if (!autoplay || count < 2) return;
@@ -32,13 +31,13 @@ export function HeroCarousel({
   if (count === 0) return null;
 
   return (
-    <section className={compact ? "h-full" : "px-3 pt-3 sm:px-5 sm:pt-5"}>
-      <div className={`relative mx-auto overflow-hidden rounded-[28px] bg-ink ${compact ? "h-full" : "max-w-[1600px]"}`}>
+    <section className={compact ? "h-full" : "px-3 sm:px-5"}>
+      <div className={`relative mx-auto overflow-hidden rounded-md bg-ink ${compact ? "h-full" : "max-w-[1400px]"}`}>
         {slides.map((s, i) => (
           <div
             key={s.id}
             aria-hidden={i !== slide}
-            className={`relative w-full ${compact ? "h-full min-h-[420px]" : "h-[56vh] max-h-[540px] min-h-[360px]"} transition-opacity duration-1000 ease-out ${
+            className={`relative w-full ${compact ? "h-full min-h-[420px]" : "h-[46vh] max-h-[440px] min-h-[320px]"} transition-opacity duration-1000 ease-out ${
               i === slide ? "opacity-100" : "pointer-events-none absolute inset-0 opacity-0"
             }`}
             onContextMenu={(e) => s.image && e.preventDefault()}
@@ -60,7 +59,7 @@ export function HeroCarousel({
             {s.image && (
               <div
                 className="pointer-events-none absolute inset-0 md:hidden"
-                style={{ background: "linear-gradient(to top,rgba(6,22,44,.92) 0%,rgba(6,22,44,.7) 38%,rgba(6,22,44,0) 70%)" }}
+                style={{ background: "linear-gradient(to top,rgba(16,18,22,.92) 0%,rgba(16,18,22,.7) 38%,rgba(16,18,22,0) 70%)" }}
               />
             )}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-5 p-6 sm:p-10 md:p-14">
@@ -78,7 +77,7 @@ export function HeroCarousel({
                 {s.ctaLabel && s.ctaHref && (
                   <a
                     href={s.ctaHref}
-                    className="vs-pressable pointer-events-auto inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-paper px-7 py-3.5 text-[13px] font-semibold text-ink transition-colors hover:bg-accent hover:text-paper"
+                    className="vs-pressable pointer-events-auto inline-flex items-center gap-2 whitespace-nowrap rounded bg-paper px-7 py-3.5 text-[13px] font-semibold text-ink transition-colors hover:bg-ink-soft hover:text-paper"
                   >
                     {s.ctaLabel}
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
@@ -92,7 +91,7 @@ export function HeroCarousel({
         ))}
 
         {count > 1 && (
-          <div className="absolute right-6 top-6 z-3 flex items-center gap-3 rounded-full bg-ink/35 px-4 py-2 backdrop-blur-md sm:right-10 sm:top-10">
+          <div className="absolute right-6 top-6 z-3 flex items-center gap-3 rounded bg-ink/35 px-4 py-2 backdrop-blur-md sm:right-10 sm:top-10">
             <span className="text-[12px] font-semibold tabular-nums text-paper">
               {String(slide + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
             </span>
@@ -102,7 +101,7 @@ export function HeroCarousel({
                   key={i}
                   onClick={() => setSlide(i)}
                   aria-label={`Go to slide ${i + 1}`}
-                  className={`h-1.5 rounded-full border-none p-0 transition-all duration-500 ${
+                  className={`h-1.5 rounded border-none p-0 transition-all duration-500 ${
                     slide === i ? "w-6 bg-paper" : "w-1.5 bg-paper/40"
                   }`}
                 />

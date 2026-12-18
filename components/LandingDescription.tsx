@@ -49,7 +49,7 @@ export function LandingDescription({ text, plain = false }: { text: string; plai
   const isHtml = !plain && /<(?!br\b)[a-z][^>]*>/i.test(text);
 
   return (
-    <section className="mt-8 overflow-hidden rounded-[22px] border border-hairline bg-white">
+    <section className="mt-8 overflow-hidden rounded-md border border-hairline bg-white">
       <h2 className="m-0 border-b border-hairline px-5 py-4 font-display text-[22px] text-ink">প্রোডাক্টের বিস্তারিত</h2>
       {isHtml ? (
         <div
@@ -71,7 +71,7 @@ export function LandingDescription({ text, plain = false }: { text: string; plai
               <ul key={i} className="m-0 flex list-none flex-col gap-3 p-0">
                 {b.items.map((it, j) => (
                   <li key={j} className="flex gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-accent/10 text-accent">
+                    <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-save-tint text-save">
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" aria-hidden>
                         <path d="M5 12.5l4.5 4.5L19 7.5" />
                       </svg>

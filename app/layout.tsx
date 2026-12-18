@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Fraunces, Manrope, Hind_Siliguri } from "next/font/google";
+import { Barlow_Condensed, Manrope, Hind_Siliguri } from "next/font/google";
 import { ScrollRevealInit } from "@/components/ScrollRevealInit";
 import { RouteProgress } from "@/components/RouteProgress";
 import { Analytics } from "@/components/Analytics";
 import { MetaPixel } from "@/components/MetaPixel";
 import "./globals.css";
 
-// Display: Fraunces, a soft high-contrast serif (optical-size axis on).
+// Display: Barlow Condensed, for bold retail headings.
 // Body: Manrope, a clean geometric sans.
-const fraunces = Fraunces({
+const barlow = Barlow_Condensed({
   subsets: ["latin"],
-  axes: ["opsz", "SOFT"],
-  variable: "--font-fraunces",
+  weight: ["600", "700"],
+  variable: "--font-barlow",
 });
 
 const manrope = Manrope({
@@ -31,7 +31,7 @@ const hindSiliguri = Hind_Siliguri({
 const siteUrl = "https://styleeland.com";
 const title = "Stylee Land BD: Elegance, Hung With Care";
 const description =
-  "Hand-picked fashion for men, women and kids from Gazipur since 2018. Cash on delivery all over Bangladesh.";
+  "Women's fashion first, with picks for men, kids and home, from Gazipur since 2018. Cash on delivery all over Bangladesh.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${manrope.variable} ${hindSiliguri.variable}`}>
+    <html lang="en" className={`${barlow.variable} ${manrope.variable} ${hindSiliguri.variable}`}>
       <body suppressHydrationWarning>
         <Suspense fallback={null}>
           <RouteProgress />

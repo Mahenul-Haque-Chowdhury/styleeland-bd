@@ -38,7 +38,7 @@ const CACHE_TAGS = ["products"];
 // `revalidate` and keep background regeneration (and its DB hits) rare.
 const REVALIDATE_SECONDS = 86400;
 
-export const getProductsByGroup = unstable_cache(
+const getProductsByGroupCached = unstable_cache(
   async (groupName: string): Promise<Product[]> =>
     safe(
       () => prisma.product.findMany({ where: { group: groupName, active: true }, orderBy: { sortOrder: "asc" } }),
@@ -69,7 +69,7 @@ export const getProductsGroupedByGroup = unstable_cache(
   { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
 );
 
-export const getAllProducts = unstable_cache(
+const getAllProductsCached = unstable_cache(
   async (): Promise<Product[]> =>
     safe(
       () => prisma.product.findMany({ where: { active: true }, orderBy: [{ group: "asc" }, { sortOrder: "asc" }] }),
@@ -98,8 +98,36 @@ const getCategoriesCached = unstable_cache(
   { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
 );
 
+/** The shop is women-led: this department comes first in every menu and list. */
+export const LEAD_DEPARTMENT = /^(women|ladies)\b/i;
+
+function leadFirst<T>(rows: T[], isLead: (row: T) => boolean): T[] {
+  return [...rows.filter(isLead), ...rows.filter((r) => !isLead(r))];
+}
+
 export async function getCategories(): Promise<CategoryRow[]> {
-  return safe(getCategoriesCached, []);
+  const rows = await safe(getCategoriesCached, []);
+  return leadFirst(rows, (c) => LEAD_DEPARTMENT.test(c.parent ?? c.name));
+}
+
+/** Names of every women's category, for telling women's products apart. */
+export async function getLeadCategoryNames(): Promise<Set<string>> {
+  const rows = await getCategories();
+  return new Set(rows.filter((c) => LEAD_DEPARTMENT.test(c.parent ?? c.name)).map((c) => c.name));
+}
+
+/** Women's products first, otherwise keeping the given order. */
+export async function sortLeadFirst(products: Product[]): Promise<Product[]> {
+  const lead = await getLeadCategoryNames();
+  return leadFirst(products, (p) => lead.has(p.cat));
+}
+
+export async function getAllProducts(): Promise<Product[]> {
+  return sortLeadFirst(await getAllProductsCached());
+}
+
+export async function getProductsByGroup(groupName: string): Promise<Product[]> {
+  return sortLeadFirst(await getProductsByGroupCached(groupName));
 }
 
 const FRONTEND_CACHE_TAGS = ["frontend"];

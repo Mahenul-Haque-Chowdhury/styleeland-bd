@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Hand-picked fashion for the whole family since 2018. Cash on delivery all over Bangladesh.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f4f6f9",
-    theme_color: "#0c2747",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     icons: [
       { src: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       { src: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },

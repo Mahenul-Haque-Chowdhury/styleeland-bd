@@ -51,7 +51,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
   if (!product || !product.active) notFound();
 
   const [related, whatsappNumber] = await Promise.all([
-    getRelatedProducts(product, 4),
+    getRelatedProducts(product, 5),
     getSiteSetting("whatsappNumber"),
   ]);
   const showCountdown = productHasCountdown(product);
@@ -63,7 +63,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
   const saved = Number.isFinite(savedAmount) && savedAmount > 0 ? formatTk(savedAmount) : null;
 
   return (
-    <section className="mx-auto max-w-[1320px] px-4 pb-20 pt-6 sm:px-5 sm:pt-8">
+    <section className="mx-auto max-w-[1240px] px-4 pb-20 pt-6 sm:px-5 sm:pt-8">
       {showCountdown && (
         <div className="mb-5">
           <FreeDeliveryBar />
@@ -85,14 +85,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
         />
 
         <div className="flex flex-col gap-6 md:sticky md:top-24 md:self-start">
-          <div className="rounded-[26px] bg-white p-6 shadow-card ring-1 ring-card-line sm:p-7">
+          <div className="rounded-md bg-white p-6 ring-1 ring-hairline-2 sm:p-7">
             <a
               href={`/shop/${slugify(product.cat)}`}
-              className="inline-flex rounded-full bg-accent/10 px-3 py-1 text-[11.5px] font-semibold text-accent hover:bg-accent/15"
+              className="text-[13px] font-semibold text-muted-2 hover:text-ink"
             >
               {product.cat}
             </a>
-            <h1 className="m-0 mt-3 font-display text-ink" style={{ fontSize: "clamp(28px,3.4vw,40px)", lineHeight: 1.08 }}>
+            <h1 className="m-0 mt-2 font-bold tracking-[-.015em] text-ink" style={{ fontSize: "clamp(23px,2.4vw,30px)", lineHeight: 1.2 }}>
               {product.name}
             </h1>
 
@@ -100,8 +100,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
               <span className="text-[30px] font-extrabold leading-none tracking-[-.01em] tabular-nums text-ink">{price}</span>
               {was && <span className="text-[16px] text-muted-2 line-through tabular-nums">{was}</span>}
               {pct && (
-                <span className="rounded-full bg-ink px-3 py-1 text-[11.5px] font-semibold text-paper">
-                  {pct}% off{saved ? ` · save ${saved}` : ""}
+                <span className="rounded-sm bg-sale-tint px-2.5 py-1 text-[13px] font-bold text-sale">
+                  {pct}% off{saved ? `, save ${saved}` : ""}
                 </span>
               )}
             </div>
@@ -118,8 +118,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
               ["Nationwide", "Every district in BD"],
               ["Checked by hand", "Every piece, every time"],
             ].map(([k, v]) => (
-              <li key={k} className="flex items-start gap-2.5 rounded-[18px] bg-white p-3.5 ring-1 ring-card-line">
-                <span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+              <li key={k} className="flex items-start gap-2.5 rounded-md bg-white p-3.5 ring-1 ring-card-line">
+                <span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-save-tint text-save">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="m5 12 5 5 9-10" /></svg>
                 </span>
                 <span>
@@ -133,9 +133,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
       </div>
 
       {product.description?.trim() && (
-        <div className="mt-14 grid gap-6 rounded-[28px] bg-white p-6 ring-1 ring-card-line sm:p-10 md:grid-cols-[260px_1fr]">
+        <div className="mt-14 grid gap-6 rounded-md bg-white p-6 ring-1 ring-card-line sm:p-10 md:grid-cols-[260px_1fr]">
           <div data-reveal>
-            <div className="eyebrow mb-2">Details</div>
             <h2 className="m-0 font-display text-[28px] leading-tight text-ink">About this piece</h2>
           </div>
           <div
@@ -149,12 +148,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
       {related.length > 0 && (
         <div className="mt-16">
           <div data-reveal className="mb-7">
-            <div className="eyebrow mb-2">Pairs well with</div>
             <h2 className="m-0 font-display text-ink" style={{ fontSize: "clamp(28px,3vw,40px)", lineHeight: 1 }}>
               You may also like
             </h2>
           </div>
-          <div data-reveal-group className="product-grid grid grid-cols-2 sm:grid-cols-4">
+          <div data-reveal-group className="product-grid grid grid-cols-2 sm:grid-cols-3">
             {related.map((p) => (
               <ProductCard key={p.slot} product={p} />
             ))}
