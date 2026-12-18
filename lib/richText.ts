@@ -5,9 +5,13 @@
 
 const ALLOWED = new Set(["b", "strong", "i", "em"]);
 
+// Must be idempotent: text is sanitised in the editor and again on the server,
+// and innerHTML is already escaped. Existing entities are kept as they are, so
+// "&" does not grow into "&amp;amp;" on every save.
 function escapeText(s: string): string {
   return s
-    .replace(/&/g, "&amp;")
+    .replace(/&(?:amp;)+/g, "&amp;")
+    .replace(/&(?!(?:amp|lt|gt|quot|nbsp|#39);)/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 }

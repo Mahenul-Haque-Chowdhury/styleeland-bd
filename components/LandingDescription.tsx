@@ -1,21 +1,33 @@
 // components/LandingDescription.tsx
 // Turns a product's plain-text description into a clean card for the landing page:
-//   "* Title: body"  -> bullet with a bold title
+//   "* Title: body", "✅ text", "✔️ text" -> bullet (bold title if there is one)
 //   "Short line?" / "Short line:" -> subheading
 //   anything else     -> paragraph
-// Descriptions that contain HTML tags are rendered as before (the admin
-// editor allows <b>/<i>), just inside the same card.
+// WhatsApp/Facebook leftovers (**bold** marks, hashtag lines) are dropped.
+// The admin editor saves line breaks as <br> and escapes & < >, so those are
+// turned back into plain text first. Descriptions with real formatting
+// (<b>, <i>...) are rendered as HTML inside the same card.
 
 type Block =
   | { kind: "h"; text: string }
   | { kind: "p"; text: string }
   | { kind: "ul"; items: { title: string; body: string }[] };
 
-const BULLET = /^\s*(?:[*•\-–✓✔]|\d+[.)])\s+/;
+const BULLET = /^\s*(?:[✅✔✓☑•]\uFE0F?\s*|(?:[*\-–]|\d+[.)])\s+)/u;
+const HASHTAGS = /^(?:#[^\s#]+\s*)+$/;
+
+const breaksToLines = (html: string) => html.replace(/<br\s*\/?>/gi, "\n");
+
+// &amp; goes last so "&amp;lt;" becomes "&lt;", not "<". React escapes the output.
+const decode = (t: string) =>
+  t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/&(?:amp;)+/g, "&");
 
 function parse(raw: string): Block[] {
   const blocks: Block[] = [];
-  const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
+  const lines = raw
+    .split("\n")
+    .map((l) => l.replace(/\*\*/g, "").trim().replace(/^\*(\S.*\S)\*$/, "$1"))
+    .filter((l) => l && !HASHTAGS.test(l));
   // The card has its own heading, so drop a leading "Product Details" line.
   if (lines[0] && /^product details:?$/i.test(lines[0])) lines.shift();
 
@@ -37,7 +49,8 @@ function parse(raw: string): Block[] {
 }
 
 export function LandingDescription({ text }: { text: string }) {
-  const isHtml = /<[a-z][\s\S]*>/i.test(text);
+  const lines = breaksToLines(text);
+  const isHtml = /<[a-z][\s\S]*>/i.test(lines);
 
   return (
     <section className="mt-8 overflow-hidden rounded-[22px] border border-hairline bg-white">
@@ -49,7 +62,7 @@ export function LandingDescription({ text }: { text: string }) {
         />
       ) : (
         <div className="flex flex-col gap-3.5 px-5 py-5">
-          {parse(text).map((b, i) =>
+          {parse(decode(lines)).map((b, i) =>
             b.kind === "h" ? (
               <h3 key={i} className="m-0 mt-1 text-[16px] font-bold text-ink">
                 {b.text}
