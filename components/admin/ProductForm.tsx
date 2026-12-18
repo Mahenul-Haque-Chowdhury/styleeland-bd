@@ -673,15 +673,30 @@ export function ProductForm({
           </div>
 
           {/* Landing page (/lp/[slot]) content */}
-          <div className="rounded-2xl border border-[#e3e8ef] bg-white p-6">
-            <div className="mb-1 text-sm font-bold uppercase tracking-[.14em] text-[#0c2747]">Landing page (বাংলা)</div>
-            <p className="mb-5 text-[11px] text-[#9aa4b4]">
-              Shown on <span className="text-[#6b7689]">/lp/{draft.slot || "[slot]"}</span>, the ad landing page. All
-              optional; empty sections are hidden.
+          <section aria-labelledby="lp-heading" className="overflow-hidden rounded-2xl border-2 border-[#1d63c9] bg-[#f3f7fd]">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0c2747] px-6 py-4">
+              <div className="min-w-0">
+                <h2 id="lp-heading" className="m-0 text-lg font-bold text-white">Landing page (বাংলা)</h2>
+                <p className="m-0 mt-0.5 break-all text-xs text-[#b8cdee]">/lp/{draft.slot || "[slot]"}</p>
+              </div>
+              {mode === "edit" && product?.slot && (
+                <a
+                  href={`/lp/${product.slot}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-none rounded-lg bg-white px-4 py-2 text-xs font-bold text-[#0c2747] hover:bg-[#b8cdee]"
+                >
+                  View page ↗
+                </a>
+              )}
+            </div>
+            <div className="p-6">
+            <p className="mb-5 mt-0 text-[13px] text-[#4e5768]">
+              The page your ads link to. Everything here is optional; empty sections are hidden.
             </p>
 
             <div className="mb-5">
-              <label className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
+              <label className="mb-1.5 block text-[13px] font-bold text-[#0c2747]">
                 Headline (Bangla)
               </label>
               <textarea
@@ -691,11 +706,11 @@ export function ProductForm({
                 placeholder="মাত্র ১৩৯৯ টাকায় ২পিস এক্সপোর্ট কোয়ালিটির কার্গো প্যান্ট কম্বো অফারে!"
                 className={inputClass(false)}
               />
-              <p className="mt-1.5 text-[11px] text-[#9aa4b4]">Empty = product name is used.</p>
+              <p className="mt-1.5 text-xs text-[#4e5768]">Empty = product name is used.</p>
             </div>
 
             <div className="mb-5">
-              <label className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
+              <label className="mb-1.5 block text-[13px] font-bold text-[#0c2747]">
                 Measurements image
               </label>
               {draft.lpMeasurementImage ? (
@@ -731,11 +746,11 @@ export function ProductForm({
               >
                 {uploadingMeasure ? "Uploading…" : draft.lpMeasurementImage ? "Replace image" : "Upload image"}
               </button>
-              <p className="mt-1.5 text-[11px] text-[#9aa4b4]">The size chart photo shown under &ldquo;Measurements&rdquo;.</p>
+              <p className="mt-1.5 text-xs text-[#4e5768]">The size chart photo shown under &ldquo;Measurements&rdquo;.</p>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
+              <label className="mb-1.5 block text-[13px] font-bold text-[#0c2747]">
                 Product Details bullets
               </label>
               <textarea
@@ -747,12 +762,13 @@ export function ProductForm({
                 }
                 className={inputClass(false)}
               />
-              <p className="mt-1.5 text-[11px] text-[#9aa4b4]">
-                One bullet per line, format: <span className="text-[#6b7689]">Bold title | description</span>. Empty = the
+              <p className="mt-1.5 text-xs text-[#4e5768]">
+                One bullet per line, format: <span className="font-bold text-[#0c2747]">Bold title | description</span>. Empty = the
                 Product Description above is used instead.
               </p>
             </div>
-          </div>
+            </div>
+          </section>
 
           <div className="flex gap-3">
             <button
