@@ -25,10 +25,10 @@ export function BrandStory() {
           </p>
         </div>
         <div className="relative flex justify-center gap-3 lg:flex-col">
-          <Link href="/about" className="rounded-full bg-paper px-6 py-3 text-center text-[14px] font-semibold text-ink hover:bg-accent hover:text-paper">
+          <Link prefetch={false} href="/about" className="rounded-full bg-paper px-6 py-3 text-center text-[14px] font-semibold text-ink hover:bg-accent hover:text-paper">
             About us
           </Link>
-          <Link href="/track-order" className="rounded-full px-6 py-3 text-center text-[14px] font-semibold text-paper ring-1 ring-paper/30 hover:bg-paper/10">
+          <Link prefetch={false} href="/track-order" className="rounded-full px-6 py-3 text-center text-[14px] font-semibold text-paper ring-1 ring-paper/30 hover:bg-paper/10">
             Track an order
           </Link>
         </div>

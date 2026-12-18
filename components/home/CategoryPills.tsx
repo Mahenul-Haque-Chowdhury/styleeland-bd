@@ -16,13 +16,13 @@ export async function CategoryPills() {
     <nav aria-label="Shop by category" className="mx-auto max-w-[1600px] px-3 pt-3 sm:px-5 sm:pt-4">
       <ul className="no-scrollbar m-0 flex list-none items-center gap-2 overflow-x-auto rounded-full bg-white p-1.5 ring-1 ring-card-line">
         <li className="shrink-0">
-          <Link href="/shop" className="flex items-center rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-paper hover:bg-accent">
+          <Link prefetch={false} href="/shop" className="flex items-center rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-paper hover:bg-accent">
             Shop all
           </Link>
         </li>
         {groups.map((c) => (
           <li key={c.slot} className="shrink-0">
-            <Link href={href(c.slot)} className="flex items-center rounded-full bg-paper px-4 py-2 text-[13px] font-semibold text-ink ring-1 ring-hairline-2 hover:bg-ink hover:text-paper hover:ring-ink">
+            <Link prefetch={false} href={href(c.slot)} className="flex items-center rounded-full bg-paper px-4 py-2 text-[13px] font-semibold text-ink ring-1 ring-hairline-2 hover:bg-ink hover:text-paper hover:ring-ink">
               {short(c.name)}
             </Link>
           </li>
@@ -30,7 +30,7 @@ export async function CategoryPills() {
         <li aria-hidden className="mx-1 h-5 w-px shrink-0 bg-hairline-2" />
         {subs.map((c) => (
           <li key={c.slot} className="shrink-0">
-            <Link href={href(c.slot)} className="flex items-center rounded-full px-3.5 py-2 text-[13px] font-medium text-muted hover:bg-paper hover:text-ink">
+            <Link prefetch={false} href={href(c.slot)} className="flex items-center rounded-full px-3.5 py-2 text-[13px] font-medium text-muted hover:bg-paper hover:text-ink">
               {short(c.name)}
             </Link>
           </li>

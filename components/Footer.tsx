@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BADGE_SRC } from "@/lib/badge";
 import { getCategories } from "@/lib/products";
 
 const infoLinks = [
@@ -73,7 +74,7 @@ export async function Footer() {
       >
         <div className="flex flex-col items-start gap-3.5">
           <Image
-            src="/styleeland-badge.png"
+            src={BADGE_SRC}
             alt="Stylee Land BD"
             width={400}
             height={400}

@@ -263,13 +263,13 @@ export default function OrderConfirmationPage() {
         className="vs-confirm-step flex flex-col gap-3 sm:flex-row sm:justify-center"
         style={{ "--step": 3 } as React.CSSProperties}
       >
-        <Link
+        <Link prefetch={false}
           href="/track-order"
           className="rounded-full bg-white px-7 py-3.5 text-[14px] font-semibold text-ink ring-1 ring-hairline-2 hover:ring-ink"
         >
           Track your orders
         </Link>
-        <Link href="/shop" className="rounded-full bg-ink px-7 py-3.5 text-[14px] font-semibold text-paper hover:bg-accent">
+        <Link prefetch={false} href="/shop" className="rounded-full bg-ink px-7 py-3.5 text-[14px] font-semibold text-paper hover:bg-accent">
           Keep shopping
         </Link>
       </div>

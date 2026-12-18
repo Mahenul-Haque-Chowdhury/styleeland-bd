@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { BADGE_SRC } from "@/lib/badge";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ImagePlaceholder } from "./ImagePlaceholder";
@@ -138,12 +139,11 @@ export function Header({
 
         <Link href="/" prefetch={false} aria-label="Stylee Land BD, home" className="group flex flex-none items-center gap-2.5">
           <Image
-            src="/styleeland-badge.png"
+            src={BADGE_SRC}
             alt=""
             width={400}
             height={400}
             className="h-[48px] w-[48px] drop-shadow-[0_2px_6px_rgba(0,0,0,.35)] transition-transform duration-500 group-hover:rotate-[-8deg] sm:h-[52px] sm:w-[52px]"
-            priority
           />
           <span className="flex flex-col leading-none">
             <span className="font-display text-[21px] tracking-[-.01em] text-paper sm:text-[23px]" style={{ fontVariationSettings: '"SOFT" 60, "opsz" 96' }}>
@@ -295,7 +295,7 @@ export function Header({
             {/* Header row */}
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <span className="flex items-center gap-2.5">
-                <Image src="/styleeland-badge.png" alt="" width={400} height={400} className="h-12 w-12" />
+                <Image src={BADGE_SRC} alt="" width={400} height={400} className="h-12 w-12" />
                 <span className="flex flex-col leading-none">
                   <span className="font-display text-[20px] text-paper">Stylee Land</span>
                   <span className="mt-1 text-[9.5px] font-semibold uppercase tracking-[.28em] text-accent-tint">BD · Est. 2018</span>

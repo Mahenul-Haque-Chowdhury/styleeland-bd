@@ -115,20 +115,20 @@ export function LandingOrderForm({
     });
   }
 
-  // Meta InitiateCheckout, once, when the customer starts filling the form.
+  // Meta InitiateCheckout, once, when the landing-page order form is shown.
   const icTracked = useRef(false);
-  function trackInitiateCheckout() {
-    refreshMatch();
-    if (icTracked.current) return;
+  useEffect(() => {
+    if (icTracked.current || !mounted) return;
     icTracked.current = true;
     mpTrackDedup("InitiateCheckout", {
       content_ids: [product.slot],
       content_name: product.name,
+      content_type: "product",
       num_items: 1,
       value: Math.round(unitPrice),
       currency: "BDT",
     });
-  }
+  }, [mounted, product.slot, product.name, unitPrice]);
 
   async function handleSubmit() {
     if (!valid) {
@@ -250,7 +250,7 @@ export function LandingOrderForm({
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          onFocus={trackInitiateCheckout}
+          onFocus={refreshMatch}
           placeholder="আপনার পুরো নাম"
           className={inputCls}
         />
@@ -263,7 +263,7 @@ export function LandingOrderForm({
         <input
           value={phone}
           onChange={(e) => setPhone(normalizePhoneInput(e.target.value))}
-          onFocus={trackInitiateCheckout}
+          onFocus={refreshMatch}
           type="tel"
           inputMode="numeric"
           placeholder="01XXXXXXXXX"
@@ -283,7 +283,7 @@ export function LandingOrderForm({
         <textarea
           value={addr}
           onChange={(e) => setAddr(e.target.value)}
-          onFocus={trackInitiateCheckout}
+          onFocus={refreshMatch}
           rows={2}
           placeholder="বাড়ি, রোড, এলাকা, জেলা"
           className={`resize-y ${inputCls}`}
@@ -354,7 +354,7 @@ export function LandingOrderForm({
                     checked={on}
                     onChange={() => {
                       setManualZone(z);
-                      trackInitiateCheckout();
+                      refreshMatch();
                     }}
                     className="h-4 w-4 accent-accent"
                   />

@@ -78,7 +78,7 @@ export async function Departments() {
                 i < 2 ? "col-span-2 min-h-[190px] lg:col-span-1 lg:min-h-[230px]" : "min-h-[190px] lg:min-h-[230px]"
               }`}
             >
-              <Link href={href(g.slot)} className="absolute inset-0 z-0" aria-label={`Shop ${g.name}`} />
+              <Link prefetch={false} href={href(g.slot)} className="absolute inset-0 z-0" aria-label={`Shop ${g.name}`} />
               {g.image ? (
                 <>
                   <Image

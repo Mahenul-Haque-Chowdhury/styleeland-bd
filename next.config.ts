@@ -9,6 +9,7 @@ const IMMUTABLE = "public, max-age=31536000, immutable";
 // Brand icons are generated from assets/brand/badge.png by scripts/make-icons.mjs.
 const staticAssets = [
   "og.jpg",
+  "styleeland-badge.png",
   "icon-maskable-512.png",
   "favicon.ico",
   "favicon-16x16.png",
@@ -19,6 +20,22 @@ const staticAssets = [
 ];
 
 const nextConfig: NextConfig = {
+  // Fewer files per page view: Vercel's Hobby plan caps CDN requests. CSS is
+  // inlined into the HTML, and each page's JavaScript is merged into a few
+  // files, weighted to the pages where ad visits start. Both are experimental
+  // Next options: re-test the storefront after a Next upgrade.
+  experimental: {
+    inlineCss: true,
+    turbopackChunking: {
+      maxChunkCountPerGroup: 1,
+      minChunkSize: 1_000_000,
+      maxMergeChunkSize: 1_000_000,
+      requestCost: 1_000_000,
+      firstPageLoadPriority: 0.9,
+      priorityRoutes: [/^\/lp\//, /^\/$/, /^\/product\//, /^\/shop/, /^\/cart/],
+    },
+  },
+
   images: {
     // Serve images straight from R2/Cloudflare instead of routing every one
     // through Vercel's /_next/image optimizer. Each optimized variant (per
@@ -64,6 +81,10 @@ const nextConfig: NextConfig = {
       {
         source: `/:path(${staticAssets.join("|")})`,
         headers: [{ key: "Cache-Control", value: IMMUTABLE }],
+      },
+      {
+        source: "/categories/:file",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
       },
     ];
   },

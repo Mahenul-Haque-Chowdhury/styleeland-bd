@@ -162,7 +162,7 @@ export default function CartPage() {
           </span>
           <h1 className="m-0 font-display text-[30px] text-ink">Your cart is empty</h1>
           <p className="m-0 mt-2 text-sm text-muted">আপনার কার্টে কিছু নেই। Find something you love.</p>
-          <Link href="/shop" className="mt-7 inline-flex rounded-full bg-ink px-7 py-3.5 text-[14px] font-semibold text-paper hover:bg-accent">
+          <Link prefetch={false} href="/shop" className="mt-7 inline-flex rounded-full bg-ink px-7 py-3.5 text-[14px] font-semibold text-paper hover:bg-accent">
             Start shopping
           </Link>
         </div>
@@ -202,7 +202,7 @@ export default function CartPage() {
             <ul className="m-0 flex list-none flex-col divide-y divide-hairline p-0">
               {lines.map((l) => (
                 <li key={l.key} className="flex gap-4 py-4 first:pt-0 last:pb-0">
-                  <Link
+                  <Link prefetch={false}
                     href={`/product/${l.product.slot}`}
                     className="relative h-24 w-20 flex-none overflow-hidden rounded-[16px] bg-paper ring-1 ring-card-line"
                   >
@@ -211,7 +211,7 @@ export default function CartPage() {
                   <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <Link href={`/product/${l.product.slot}`} className="line-clamp-2 text-[14.5px] font-semibold leading-snug text-ink">
+                        <Link prefetch={false} href={`/product/${l.product.slot}`} className="line-clamp-2 text-[14.5px] font-semibold leading-snug text-ink">
                           {l.product.name}
                         </Link>
                         <span className="mt-1 flex flex-wrap gap-1.5">

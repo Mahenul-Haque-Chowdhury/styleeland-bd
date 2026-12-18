@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import { mpTrack } from "@/lib/metaPixel";
+import { mpTrackDedup } from "@/lib/metaPixel";
 
 /**
  * Meta Pixel loader. The id is passed from the root layout (server) reading a
@@ -30,19 +30,15 @@ export function MetaPixel({ pixelId }: { pixelId?: string }) {
   useEffect(() => {
     if (disabled) return;
     // The Pixel script loads `afterInteractive`, so on the very first view
-    // `fbq` may not be ready when this effect first runs. `fbq` queues calls
-    // once its stub exists; if even the stub isn't up yet, retry briefly.
-    // searchParams is included so a query-only change (e.g. filters) still
-    // registers as a page view.
-    // Browser-only PageView (no CAPI relay): a server copy per page view was
-    // one Vercel function call per view, the biggest share of our Hobby-plan
-    // usage, for an event Meta barely uses for optimisation.
+    // `fbq` may not be ready when this effect first runs; retry briefly.
+    // The query string is included so a query-only change (e.g. filters)
+    // still registers as a page view.
     const url = `${pathname}?${search}`;
     if (sentFor.current === url) return;
     const fire = () => {
       if (sentFor.current === url) return;
       sentFor.current = url;
-      mpTrack("PageView");
+      mpTrackDedup("PageView");
     };
     if (typeof window.fbq === "function") {
       fire();

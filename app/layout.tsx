@@ -21,11 +21,14 @@ const manrope = Manrope({
   variable: "--font-manrope",
 });
 
-// Bangla: Hind Siliguri, used for the bilingual admin labels.
+// Bangla: Hind Siliguri, used for the bilingual admin labels only. Not
+// preloaded: that made every shopper download six font files they never see.
+// The admin pages still load it on use.
 const hindSiliguri = Hind_Siliguri({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600"],
   variable: "--font-bangla",
+  preload: false,
 });
 
 const siteUrl = "https://styleeland.com";

@@ -91,8 +91,16 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
       setSizeWarn(true);
       return;
     }
-    // InitiateCheckout is fired once by the cart page when it opens, so it is
-    // not fired here as well (that double-counted every Buy Now).
+    // Same as Dream Loom: Buy Now is an intent to check out, so it sends its
+    // own InitiateCheckout; the cart page sends one for the cart as a whole.
+    mpTrackDedup("InitiateCheckout", {
+      content_ids: [product.slot],
+      content_name: product.name,
+      content_type: "product",
+      num_items: qty,
+      value: Math.round(priceToNumber(product.price) * qty),
+      currency: "BDT",
+    });
     addToCart(product, size, qty, color);
     router.push("/cart");
   }

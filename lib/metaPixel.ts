@@ -139,14 +139,37 @@ export function fbCookies(): { fbp?: string; fbc?: string } {
   return { fbp: readCookie("_fbp"), fbc: readCookie("_fbc") };
 }
 
+/*
+  Short-window de-dupe: skip an identical event on the same page fired again
+  within a few seconds (fast back/forward, a Suspense re-mount, React strict
+  mode). Keyed by event name + pathname; the query string is ignored.
+*/
+const RECENT_MS = 4000;
+const recent = new Map<string, number>();
+
+function firedRecently(event: MetaEvent): boolean {
+  if (typeof window === "undefined") return false;
+  const key = `${event}|${window.location.pathname}`;
+  const now = Date.now();
+  if (now - (recent.get(key) ?? 0) < RECENT_MS) return true;
+  recent.set(key, now);
+  if (recent.size > 40) {
+    for (const [k, t] of recent) if (now - t > RECENT_MS) recent.delete(k);
+  }
+  return false;
+}
+
 /**
  * Fire a Pixel event AND relay a matching event to the server so CAPI sends
  * its own copy under the same `eventID` (Meta dedups the pair). Fire-and-
  * forget: a failed relay never blocks the UI. Use for PageView / AddToCart /
  * InitiateCheckout / ViewContent. Purchase is handled server-side directly
  * off the order row (see the orders API route).
+ *
+ * A no-op if the same event fired for this page in the last few seconds.
  */
 export function mpTrackDedup(event: MetaEvent, params?: Params): string {
+  if (firedRecently(event)) return "";
   const eventId = mpTrack(event, params);
   if (typeof window === "undefined") return eventId;
   try {

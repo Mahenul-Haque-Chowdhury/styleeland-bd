@@ -27,6 +27,8 @@ export async function uploadToR2(key: string, body: Buffer, contentType: string)
       Key: key,
       Body: body,
       ContentType: contentType,
+      // Keys carry a timestamp, so a file never changes under its URL.
+      CacheControl: "public, max-age=31536000, immutable",
     })
   );
   return `${r2PublicUrl}/${key}`;

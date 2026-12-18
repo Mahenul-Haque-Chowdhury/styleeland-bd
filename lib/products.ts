@@ -22,11 +22,21 @@ export function slugify(name: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+// A build opens many pages against a one-connection pool, so a query can time
+// out waiting its turn (P2024). Retry first. If it still fails during a build,
+// throw: a failed build leaves the last good version live, while the fallback
+// would be cached and publish a shop with no products. At runtime the fallback
+// keeps the page up.
 async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
-  try {
-    return await fn();
-  } catch {
-    return fallback;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      if (attempt < 3) continue;
+      console.error("[products] query failed after 3 tries:", err);
+      if (process.env.NEXT_PHASE === "phase-production-build") throw err;
+      return fallback;
+    }
   }
 }
 

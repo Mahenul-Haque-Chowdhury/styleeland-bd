@@ -52,7 +52,7 @@ export function HomeHero({ slides, featured }: { slides: HeroSlideData[]; featur
             <p className="m-0 mt-2 text-[13.5px] text-paper/55">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
 
             <div className="mt-5 flex flex-wrap gap-2.5">
-              <Link
+              <Link prefetch={false}
                 href="/shop"
                 className="vs-pressable inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3 text-[14px] font-semibold text-ink transition-colors hover:bg-accent hover:text-paper"
               >
@@ -61,7 +61,7 @@ export function HomeHero({ slides, featured }: { slides: HeroSlideData[]; featur
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/combo"
                 className="vs-pressable inline-flex items-center rounded-full px-5 py-3 text-[14px] font-semibold text-paper ring-1 ring-paper/30 transition-colors hover:bg-paper/10"
               >
@@ -78,10 +78,10 @@ export function HomeHero({ slides, featured }: { slides: HeroSlideData[]; featur
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-paper/10" />
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[66%] -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-paper/15" />
             <div className="absolute left-1/2 top-1/2 w-[44%] max-w-[220px] -translate-x-1/2 -translate-y-1/2 drop-shadow-2xl">
-              <Image src="/styleeland-badge.png" alt="" width={600} height={600} priority className="h-auto w-full" />
+              <Image src="/styleeland-badge.png" alt="" width={600} height={600} className="h-auto w-full" />
             </div>
             {picks.map((p, i) => (
-              <Link
+              <Link prefetch={false}
                 key={p.slot}
                 href={`/product/${p.slot}`}
                 className={`group absolute flex w-[40%] max-w-[210px] flex-col overflow-hidden rounded-[22px] bg-white shadow-menu transition-transform duration-500 hover:-translate-y-1 ${
