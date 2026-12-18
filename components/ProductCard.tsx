@@ -18,13 +18,13 @@ export function ProductCard({ product, dark = false }: { product: Product; dark?
   return (
     <div className="group flex flex-col">
       <div className="relative overflow-hidden rounded-[20px] bg-white ring-1 ring-card-line transition-shadow duration-300 group-hover:shadow-card-hover">
-        <a href={href} className="relative block aspect-[4/5]">
+        <a href={href} className="relative block aspect-square">
           <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]">
             <ProductImage
               src={product.image}
               alt={product.name}
               label={dark ? "Combo photo" : "Product photo"}
-              fit="contain"
+              fit="cover"
             />
           </div>
         </a>

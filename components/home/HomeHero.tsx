@@ -88,8 +88,8 @@ export function HomeHero({ slides, featured }: { slides: HeroSlideData[]; featur
                   i === 0 ? "bottom-0 left-0 -rotate-3" : "right-0 top-0 rotate-3"
                 }`}
               >
-                <span className="relative block aspect-[4/5] bg-paper">
-                  <Image src={thumbUrl(p.image as string)} alt={p.name} fill sizes="210px" className="object-contain" />
+                <span className="relative block aspect-square bg-paper">
+                  <Image src={thumbUrl(p.image as string)} alt={p.name} fill sizes="210px" className="object-cover" />
                 </span>
                 <span className="flex items-center justify-between gap-2 px-3.5 py-2.5">
                   <span className="truncate text-[12.5px] font-semibold text-ink">{p.name}</span>
