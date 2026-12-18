@@ -1,14 +1,16 @@
 // components/home/Departments.tsx
+import Image from "next/image";
 import Link from "next/link";
 import { getCategories } from "@/lib/products";
 
-// Tiles are typographic on purpose: the old site's category images are
-// promo banners with baked-in text, which clash with this layout.
+// Each tile shows its department photo (Category.image): subject on the right,
+// empty space on the left for the name. `scrim` fades the tile colour in behind
+// the text. Without a photo the tile falls back to a line icon.
 const TONES = [
-  { bg: "bg-ink", glow: "bg-accent/50", icon: "text-paper/25", eyebrow: "text-accent-tint", text: "text-paper", btn: "bg-paper text-ink", pill: "bg-paper/10 text-paper ring-1 ring-paper/15 hover:bg-paper hover:text-ink" },
-  { bg: "bg-accent", glow: "bg-accent-tint/50", icon: "text-white/30", eyebrow: "text-white/75", text: "text-white", btn: "bg-white text-accent", pill: "bg-white/15 text-white ring-1 ring-white/20 hover:bg-white hover:text-accent" },
-  { bg: "bg-white ring-1 ring-card-line", glow: "bg-accent-tint/40", icon: "text-accent/25", eyebrow: "text-accent", text: "text-ink", btn: "bg-ink text-paper", pill: "bg-paper text-ink ring-1 ring-hairline-2 hover:bg-ink hover:text-paper" },
-  { bg: "bg-ink-soft", glow: "bg-highlight/40", icon: "text-paper/25", eyebrow: "text-accent-tint", text: "text-paper", btn: "bg-paper text-ink", pill: "bg-paper/10 text-paper ring-1 ring-paper/15 hover:bg-paper hover:text-ink" },
+  { bg: "bg-ink", scrim: "from-ink/85 via-ink/30", glow: "bg-accent/50", icon: "text-paper/25", eyebrow: "text-accent-tint", text: "text-paper", btn: "bg-paper text-ink", pill: "bg-paper/10 text-paper ring-1 ring-paper/15 hover:bg-paper hover:text-ink" },
+  { bg: "bg-accent", scrim: "from-ink-soft/80 via-ink-soft/25", glow: "bg-accent-tint/50", icon: "text-white/30", eyebrow: "text-white/75", text: "text-white", btn: "bg-white text-accent", pill: "bg-white/15 text-white ring-1 ring-white/20 hover:bg-white hover:text-accent" },
+  { bg: "bg-white ring-1 ring-card-line", scrim: "from-white/90 via-white/35", glow: "bg-accent-tint/40", icon: "text-accent/25", eyebrow: "text-accent", text: "text-ink", btn: "bg-ink text-paper", pill: "bg-paper text-ink ring-1 ring-hairline-2 hover:bg-ink hover:text-paper" },
+  { bg: "bg-ink-soft", scrim: "from-ink/85 via-ink/30", glow: "bg-highlight/40", icon: "text-paper/25", eyebrow: "text-accent-tint", text: "text-paper", btn: "bg-paper text-ink", pill: "bg-paper/10 text-paper ring-1 ring-paper/15 hover:bg-paper hover:text-ink" },
 ];
 
 function iconFor(name: string) {
@@ -77,21 +79,36 @@ export async function Departments() {
               }`}
             >
               <Link href={href(g.slot)} className="absolute inset-0 z-0" aria-label={`Shop ${g.name}`} />
-              <div aria-hidden className={`pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full blur-3xl ${tone.glow}`} />
-              <svg
-                aria-hidden
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={`pointer-events-none absolute -bottom-6 -right-6 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-rotate-6 group-hover:scale-105 ${tone.icon} ${
-                  "h-[62%] w-[62%]"
-                }`}
-              >
-                {iconFor(g.name)}
-              </svg>
+              {g.image ? (
+                <>
+                  <Image
+                    src={g.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 400px"
+                    className="pointer-events-none object-cover object-right transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]"
+                  />
+                  <div aria-hidden className={`pointer-events-none absolute inset-0 bg-gradient-to-tr to-transparent to-75% ${tone.scrim}`} />
+                </>
+              ) : (
+                <>
+                  <div aria-hidden className={`pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full blur-3xl ${tone.glow}`} />
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="0.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className={`pointer-events-none absolute -bottom-6 -right-6 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-rotate-6 group-hover:scale-105 ${tone.icon} ${
+                      "h-[62%] w-[62%]"
+                    }`}
+                  >
+                    {iconFor(g.name)}
+                  </svg>
+                </>
+              )}
 
               <div className="pointer-events-none relative flex h-full flex-col justify-between gap-6 p-5 sm:p-7">
                 <div className="flex items-start justify-between gap-3">
@@ -110,7 +127,7 @@ export async function Departments() {
                 </div>
                 <div className="flex flex-col gap-4">
                   <h3
-                    className={`m-0 max-w-[12ch] font-display ${tone.text}`}
+                    className={`m-0 max-w-[8ch] font-display ${tone.text}`}
                     style={{ fontSize: "clamp(26px,2.4vw,36px)", lineHeight: 0.98 }}
                   >
                     {g.name.replace(/\s*accessories$/i, "").replace("LifeStyle", "Lifestyle")}

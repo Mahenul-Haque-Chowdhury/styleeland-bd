@@ -210,7 +210,7 @@ export function Header({
                       className="relative block min-h-[220px] overflow-hidden rounded-2xl bg-ink"
                     >
                       {(g.image || menuFeatureImage) ? (
-                        <Image src={(g.image || menuFeatureImage)!} alt="" fill sizes="190px" className="object-cover" />
+                        <Image src={(g.image || menuFeatureImage)!} alt="" fill sizes="190px" className="object-cover object-[82%_50%]" />
                       ) : (
                         <ImagePlaceholder label={g.name} />
                       )}
