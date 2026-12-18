@@ -44,7 +44,7 @@ const getProductsByGroupCached = unstable_cache(
       () => prisma.product.findMany({ where: { group: groupName, active: true }, orderBy: { sortOrder: "asc" } }),
       []
     ),
-  ["get-products-by-group"],
+  ["get-products-by-group-v2"],
   { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
 );
 
@@ -65,7 +65,7 @@ export const getProductsGroupedByGroup = unstable_cache(
       .map((g) => ({ name: g.name, products: products.filter((p) => p.group === g.name) }))
       .filter((r) => r.products.length > 0);
   },
-  ["get-products-grouped-by-group"],
+  ["get-products-grouped-by-group-v2"],
   { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
 );
 
@@ -75,7 +75,7 @@ const getAllProductsCached = unstable_cache(
       () => prisma.product.findMany({ where: { active: true }, orderBy: [{ group: "asc" }, { sortOrder: "asc" }] }),
       []
     ),
-  ["get-all-products"],
+  ["get-all-products-v2"],
   { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
 );
 
@@ -250,7 +250,7 @@ export const findProductBySlot = unstable_cache(
   // boundary/500 is far cheaper than silently 404ing an ad landing page.
   async (slot: string): Promise<Product | null> =>
     withRetry(() => prisma.product.findUnique({ where: { slot } })),
-  ["find-product-by-slot"],
+  ["find-product-by-slot-v2"],
   { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
 );
 
