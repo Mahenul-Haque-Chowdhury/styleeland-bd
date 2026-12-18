@@ -8,7 +8,7 @@ import { priceToNumber, formatTk } from "@/lib/products";
 const PREFERRED = ["ladies-blazer-premium-look", "tank-top-multicolour-rack-edit", "bootcut-denim-pant"];
 
 /** Light, photo-led hero: women's pieces straight from the catalogue. */
-export function HomeHero({ products }: { products: Product[] }) {
+export function HomeHero({ products, priority }: { products: Product[]; priority: boolean }) {
   const withPhoto = products.filter((p) => p.image);
   const chosen = PREFERRED.map((s) => withPhoto.find((p) => p.slot === s)).filter((p): p is Product => Boolean(p));
   const picks = [...chosen, ...withPhoto.filter((p) => !chosen.includes(p))].slice(0, 3);
@@ -50,7 +50,8 @@ export function HomeHero({ products }: { products: Product[] }) {
                   src={p.image as string}
                   alt={p.name}
                   fill
-                  priority
+                  priority={priority}
+                  loading={priority ? undefined : "eager"}
                   sizes={i === 0 ? "(max-width: 1023px) 67vw, 540px" : "(max-width: 1023px) 33vw, 270px"}
                   className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
                 />

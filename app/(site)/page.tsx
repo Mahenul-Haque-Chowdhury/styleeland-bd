@@ -34,10 +34,11 @@ export default async function Home() {
 
   return (
     <>
-      {/* Women's slide first, then the banners from the admin's Frontend page. */}
+      {/* The first admin banner opens the page, then the women's slide, then any other banners. */}
       <HeroSlider>
-        <HomeHero products={women} />
-        {banners.map((b) => (
+        {banners[0] && <HeroBanner slide={banners[0]} priority />}
+        <HomeHero products={women} priority={banners.length === 0} />
+        {banners.slice(1).map((b) => (
           <HeroBanner key={b.id} slide={b} />
         ))}
       </HeroSlider>

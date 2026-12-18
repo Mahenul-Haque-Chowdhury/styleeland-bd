@@ -4,11 +4,11 @@ import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import type { HeroSlideData } from "@/lib/products";
 
 /** One banner from the admin's Frontend page, filling its hero slide. */
-export function HeroBanner({ slide: s }: { slide: HeroSlideData }) {
+export function HeroBanner({ slide: s, priority = false }: { slide: HeroSlideData; priority?: boolean }) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-ink">
       {s.image ? (
-        <HeroImage src={s.image} alt={s.eyebrow || s.title || ""} priority={false} className="select-none object-cover" />
+        <HeroImage src={s.image} alt={s.eyebrow || s.title || ""} priority={priority} className="select-none object-cover" />
       ) : (
         <ImagePlaceholder label="Hero banner, 1920x840" />
       )}
