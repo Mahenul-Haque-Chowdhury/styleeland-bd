@@ -2,48 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { swatchFor } from "@/lib/swatch";
 import { parseSizeChart } from "@/lib/sizeChart";
 import { SizeChartTable } from "./SizeChartTable";
-
-// Rough swatch colours for common names; anything unknown (or "Mixed",
-// "Black + Navy" combos) falls back to a split/neutral swatch.
-const SWATCH: Record<string, string> = {
-  black: "#111418",
-  white: "#ffffff",
-  "off white": "#f3efe6",
-  red: "#c62f2f",
-  blue: "#2f5fb3",
-  "light blue": "#9cc0e6",
-  "deep blue": "#1d3c7a",
-  navy: "#1b2a4a",
-  green: "#3d8a5a",
-  olive: "#6b6b3a",
-  khaki: "#8f7048",
-  ash: "#a7a9ac",
-  grey: "#8d9196",
-  "heather grey": "#c6c8cc",
-  pink: "#e79bb5",
-  orange: "#e9853b",
-  mustard: "#d1a22c",
-  mauve: "#a77c95",
-  buttercup: "#f2cf55",
-  beige: "#e3c28c",
-  "light green": "#b5c8b0",
-  "light pink": "#f6c3de",
-  "olive green": "#4a6630",
-  "navy blue": "#111c40",
-  "dusty rose": "#c4607c",
-};
-
-function swatchFor(name: string): string {
-  const parts = name
-    .toLowerCase()
-    .split("+")
-    .map((p) => SWATCH[p.trim()]);
-  if (parts.length === 2 && parts[0] && parts[1]) return `linear-gradient(135deg, ${parts[0]} 50%, ${parts[1]} 50%)`;
-  const one = SWATCH[name.toLowerCase().trim()] ?? Object.entries(SWATCH).find(([k]) => name.toLowerCase().startsWith(k))?.[1];
-  return one ?? "conic-gradient(#c62f2f, #d1a22c, #3d8a5a, #2f5fb3, #a77c95, #c62f2f)";
-}
 
 /** Colour chips. With one colour it just shows it (nothing to choose). */
 export function ColorPicker({
@@ -75,6 +36,7 @@ export function ColorPicker({
       >
         {colors.map((c) => {
           const on = single || value === c;
+          const swatch = swatchFor(c);
           return (
             <button
               key={c}
@@ -83,15 +45,13 @@ export function ColorPicker({
               aria-checked={single ? undefined : on}
               disabled={single}
               onClick={() => onChange(c)}
-              className={`vs-pressable flex h-11 items-center gap-2 rounded pl-1.5 pr-4 text-[13.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default ${
+              className={`vs-pressable flex h-11 items-center gap-2 rounded pr-4 ${swatch ? "pl-1.5" : "pl-4"} text-[13.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default ${
                 on ? "bg-ink text-paper" : "bg-paper text-ink ring-1 ring-hairline-2 hover:ring-ink"
               }`}
             >
-              <span
-                aria-hidden
-                className="h-8 w-8 flex-none rounded-full ring-1 ring-inset ring-black/10"
-                style={{ background: swatchFor(c) }}
-              />
+              {swatch && (
+                <span aria-hidden className="h-8 w-8 flex-none rounded-full ring-1 ring-inset ring-black/10" style={{ background: swatch }} />
+              )}
               {c}
             </button>
           );

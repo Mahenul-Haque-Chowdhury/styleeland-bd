@@ -12,6 +12,7 @@ import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { richTextToPlain } from "@/lib/richText";
 import { apiPost, apiPatch, apiDelete } from "@/lib/adminApi";
 import { slugify } from "@/lib/products";
+import { swatchFor } from "@/lib/swatch";
 
 export type AdminProduct = {
   id: string;
@@ -627,6 +628,20 @@ export function ProductForm({
                   placeholder="Black, White, Navy"
                   className={inputClass(false)}
                 />
+                {draft.colors.length > 0 && (
+                  <ul className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0" aria-label="Colour circles customers see">
+                    {draft.colors.map((c, i) => {
+                      const swatch = swatchFor(c);
+                      return (
+                        <li key={i} className="flex items-center gap-1.5 rounded-md border border-[#e3e8ef] bg-[#f1f4f8] px-2 py-1 text-xs font-semibold text-[#0c2747]">
+                          {swatch && <span aria-hidden className="h-5 w-5 rounded-full ring-1 ring-inset ring-black/10" style={{ background: swatch }} />}
+                          {c}
+                          {!swatch && <span className="font-normal text-[#b45309]">no circle: colour not recognised</span>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
                 <p className="mt-1.5 text-[11px] text-[#9aa4b4]">
                   Separate with commas. 2+ colours: the customer must pick one. 1 colour: shown, no choice. Empty: no colour.
                 </p>
