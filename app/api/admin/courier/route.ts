@@ -57,7 +57,7 @@ export async function GET(req: Request) {
   }
 }
 
-// POST { action: "send" | "refresh", orderIds: string[] }
+// POST { action: "send" | "refresh" | "unlink", orderIds: string[] }
 export async function POST(req: NextRequest) {
   const denied = await guard(req);
   if (denied) return denied;
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
   }
   const ids = Array.isArray(body.orderIds) ? body.orderIds.filter((x): x is string => typeof x === "string").slice(0, 100) : [];
   if (ids.length === 0) return NextResponse.json({ error: "Select at least one order" }, { status: 400 });
-  if (!steadfastConfigured()) {
+  if (body.action !== "unlink" && !steadfastConfigured()) {
     return NextResponse.json({ error: "Add STEADFAST_API_KEY and STEADFAST_SECRET_KEY to .env first" }, { status: 400 });
   }
 
@@ -129,6 +129,24 @@ export async function POST(req: NextRequest) {
         } catch (e) {
           results.push({ id: o.id, ref: o.ref, ok: false, message: e instanceof Error ? e.message : "Failed" });
         }
+      }
+    } else if (body.action === "unlink") {
+      // The parcel was deleted in Steadfast, which doesn't tell us. Forget it,
+      // so the order can be sent again.
+      const orders = await prisma.order.findMany({ where: { id: { in: ids }, courierConsignmentId: { not: null } } });
+      for (const o of orders) {
+        if (o.status === "DELIVERED") {
+          results.push({ id: o.id, ref: o.ref, ok: false, message: "Already delivered, so it stays in Sent." });
+          continue;
+        }
+        const { count } = await prisma.order.updateMany({
+          where: { id: o.id, courierConsignmentId: o.courierConsignmentId, status: o.status },
+          data: {
+            courierConsignmentId: null, courierTrackingCode: null, courierStatus: null, courierSentAt: null, courierCheckedAt: null,
+            ...(o.status === "SHIPPED" ? { status: "CONFIRMED" as const } : {}),
+          },
+        });
+        results.push(count ? { id: o.id, ref: o.ref, ok: true } : { id: o.id, ref: o.ref, ok: false, message: "This order just changed. Reload and try again." });
       }
     } else {
       return NextResponse.json({ error: "Unknown action" }, { status: 400 });

@@ -78,8 +78,13 @@ export default function CourierPage() {
     });
   }
 
-  async function run(action: "send" | "refresh", ids: string[]) {
+  async function run(action: "send" | "refresh" | "unlink", ids: string[]) {
     if (ids.length === 0) return;
+    if (
+      action === "unlink" &&
+      !confirm(`Remove ${ids.length} order(s) from Sent?\n\nOnly do this if you already deleted the parcel in Steadfast. This does not delete it there. The order goes back to Ready to send.`)
+    )
+      return;
     if (action === "send" && !confirm(`Send ${ids.length} order(s) to Steadfast? · ${ids.length}টি অর্ডার স্টেডফাস্টে পাঠাবেন?`)) return;
     setBusy(true);
     setResults(null);
@@ -188,6 +193,15 @@ export default function CourierPage() {
                 {busy ? "Sending…" : `Send to Steadfast (${selected.size})`} · <span className="bn">পাঠান</span>
               </button>
             ) : tab === "sent" ? (
+              <>
+              <button
+                onClick={() => void run("unlink", [...selected])}
+                disabled={busy || selected.size === 0}
+                title="Use this after deleting a parcel in Steadfast"
+                className="rounded-full border border-rose-200 bg-white px-4 py-2 text-[13px] font-semibold text-rose-600 hover:bg-rose-50 disabled:opacity-40"
+              >
+                Remove from Sent ({selected.size}) · <span className="bn">সরান</span>
+              </button>
               <button
                 onClick={() => void run("refresh", selected.size ? [...selected] : rows.map((r) => r.id))}
                 disabled={busy || rows.length === 0 || !data?.configured}
@@ -196,6 +210,7 @@ export default function CourierPage() {
                 {busy ? "Updating…" : selected.size ? `Update status (${selected.size})` : "Update all statuses"} ·{" "}
                 <span className="bn">স্ট্যাটাস আপডেট</span>
               </button>
+              </>
             ) : null}
           </div>
         </div>
