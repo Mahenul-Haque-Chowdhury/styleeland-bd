@@ -43,7 +43,7 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
               src={images[index]}
               alt={alt}
               fill
-              sizes="(max-width: 768px) 100vw, 520px"
+              sizes="(max-width: 768px) 100vw, 600px"
               className="vs-img-fade is-loaded object-contain"
               priority
             />
@@ -87,7 +87,7 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
 
       {/* Thumbnail rail -- horizontal, mobile only */}
       {multi && (
-        <div className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto px-5 md:hidden">
+        <div className="no-scrollbar -mx-4 flex gap-2.5 overflow-x-auto px-4 sm:-mx-5 sm:px-5 md:hidden">
           {images.map((src, i) => (
             <button
               key={i}

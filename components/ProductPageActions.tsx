@@ -98,14 +98,14 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="@container flex flex-col gap-5">
       <ColorPicker colors={colors} value={color} onChange={setColor} warn={sizeWarn} />
 
       {hasSizes && (
         <div className="flex flex-col gap-2.5">
           <div className="flex items-baseline justify-between">
             <span className="flex items-baseline gap-3">
-              <label className="text-[14px] font-semibold text-ink">Size</label>
+              <span className="text-[13px] font-semibold text-ink">Size</span>
               <SizeChartButton chart={product.sizeChart ?? ""} productName={product.name} />
             </span>
             <span className={`text-xs font-bold tracking-[.04em] ${needSize && sizeWarn ? "text-sale" : "text-muted-2"}`}>
@@ -125,7 +125,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
                   disabled={oos}
                   aria-pressed={active}
                   title={oos ? "Out of stock" : undefined}
-                  className={`vs-pressable relative flex h-12 min-w-12 items-center justify-center overflow-hidden rounded px-4 text-[14px] font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed ${
+                  className={`vs-pressable relative flex h-10 min-w-12 items-center justify-center overflow-hidden rounded px-3.5 text-[13px] font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed ${
                     oos
                       ? "bg-placeholder text-muted-3"
                       : active
@@ -152,41 +152,39 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
       )}
 
       <div className="flex flex-col gap-2.5">
-        <label className="text-[14px] font-semibold text-ink">Quantity</label>
-        <div className="inline-flex h-12 w-fit items-stretch rounded bg-paper p-1 ring-1 ring-hairline-2">
-          <button
-            onClick={() => setQty((q) => Math.max(1, q - 1))}
-            disabled={qty <= 1}
-            aria-label="Decrease quantity"
-            className="vs-pressable flex w-10 items-center justify-center rounded-full text-ink outline-none transition-colors hover:bg-ink hover:text-paper focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink disabled:pointer-events-none disabled:text-muted-3"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M5 12h14" />
-            </svg>
-          </button>
-          <span className="flex min-w-10 items-center justify-center text-[15px] font-bold tabular-nums">
-            {qty}
-          </span>
-          <button
-            onClick={() => setQty((q) => Math.min(10, q + 1))}
-            disabled={qty >= 10}
-            aria-label="Increase quantity"
-            className="vs-pressable flex w-10 items-center justify-center rounded-full text-ink outline-none transition-colors hover:bg-ink hover:text-paper focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink disabled:pointer-events-none disabled:text-muted-3"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-2.5 pt-1">
-        <div className="grid grid-cols-[2fr_3fr] gap-2.5">
+        {/* Quantity and both buttons share a row when the card is wide enough. */}
+        <div className="flex flex-wrap gap-2.5 @md:flex-nowrap">
+          <div role="group" aria-label="Quantity" className="inline-flex h-11 w-fit flex-none items-stretch rounded bg-paper p-1 ring-1 ring-hairline-2">
+            <button
+              onClick={() => setQty((q) => Math.max(1, q - 1))}
+              disabled={qty <= 1}
+              aria-label="Decrease quantity"
+              className="vs-pressable flex w-9 items-center justify-center rounded-full text-ink outline-none transition-colors hover:bg-ink hover:text-paper focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink disabled:pointer-events-none disabled:text-muted-3"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M5 12h14" />
+              </svg>
+            </button>
+            <span className="flex min-w-8 items-center justify-center text-[14px] font-bold tabular-nums">
+              {qty}
+            </span>
+            <button
+              onClick={() => setQty((q) => Math.min(10, q + 1))}
+              disabled={qty >= 10}
+              aria-label="Increase quantity"
+              className="vs-pressable flex w-9 items-center justify-center rounded-full text-ink outline-none transition-colors hover:bg-ink hover:text-paper focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink disabled:pointer-events-none disabled:text-muted-3"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+          </div>
+          <div className="grid w-full min-w-0 grid-cols-[2fr_3fr] gap-2.5 @md:flex-1">
           <button
             onClick={handleAddToBag}
             disabled={disabled}
             aria-live="polite"
-            className={`vs-pressable flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded px-3 py-4 text-[13.5px] font-semibold outline-none ring-1 transition-colors focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-45 ${
+            className={`vs-pressable flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded px-3 h-11 text-[13px] font-semibold outline-none ring-1 transition-colors focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-45 ${
               added ? "bg-emerald-50 text-emerald-700 ring-emerald-500/40" : "bg-white text-ink ring-ink hover:bg-ink hover:text-paper"
             }`}
           >
@@ -210,15 +208,17 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
           <button
             onClick={handleBuyNow}
             disabled={disabled}
-            className="vs-pressable flex w-full items-center justify-center gap-2 whitespace-nowrap rounded bg-ink p-4 text-[16.5px] font-bold text-paper shadow-card-hover outline-none transition-colors hover:bg-ink-soft focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-45"
+            className="vs-pressable flex w-full items-center justify-center gap-2 whitespace-nowrap rounded bg-ink h-11 px-3 text-[14.5px] font-bold text-paper shadow-card-hover outline-none transition-colors hover:bg-ink-soft focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-45"
           >
             Buy Now
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </button>
+          </div>
         </div>
 
+        <div className="grid gap-2.5 @md:grid-cols-2">
         <a
           href={disabled ? undefined : waHref}
           target="_blank"
@@ -236,7 +236,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
               content_name: product.name,
             });
           }}
-          className="vs-pressable flex w-full items-center justify-center gap-2.5 rounded p-4 text-[14.5px] font-semibold text-white outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-45"
+          className="vs-pressable flex w-full items-center justify-center gap-2 rounded h-11 px-3 text-[13px] font-semibold text-white outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-45"
           style={{ backgroundColor: "#25D366" }}
         >
           <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden>
@@ -250,7 +250,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
               onClick={() =>
                 mpTrackDedup("Contact", { channel: "phone", source: "product", content_ids: [product.slot], content_name: product.name })
               }
-              className="vs-pressable flex w-full items-center justify-center gap-2.5 rounded bg-white p-4 text-[14.5px] font-semibold text-ink ring-1 ring-hairline-2 outline-none transition-colors hover:ring-ink focus-visible:ring-2 focus-visible:ring-ink"
+              className="vs-pressable flex w-full items-center justify-center gap-2 rounded bg-white h-11 px-3 text-[13px] font-semibold text-ink ring-1 ring-hairline-2 outline-none transition-colors hover:ring-ink focus-visible:ring-2 focus-visible:ring-ink"
             >
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden>
                 <path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2L19 14.5V18a2 2 0 0 1-2.2 2A15.8 15.8 0 0 1 3 6.2 2 2 0 0 1 5 4Z" />
@@ -258,6 +258,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
               <span className="whitespace-nowrap">কল করে অর্ডার</span>
               <span className="whitespace-nowrap tabular-nums text-muted-2">· {callLocal}</span>
             </a>
+        </div>
       </div>
     </div>
   );

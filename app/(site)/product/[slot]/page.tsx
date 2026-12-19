@@ -4,6 +4,9 @@ import { findProductBySlot, getRelatedProducts, getAllProducts, getSiteSetting, 
 import { ProductCarousel } from "@/components/ProductCarousel";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductPageActions } from "@/components/ProductPageActions";
+import { ProductDetails } from "@/components/ProductDetails";
+import { SizeChartTable } from "@/components/SizeChartTable";
+import { parseSizeChart } from "@/lib/sizeChart";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FreeDeliveryBar } from "@/components/FreeDeliveryBar";
 
@@ -54,6 +57,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
     getRelatedProducts(product, 5),
     getSiteSetting("whatsappNumber"),
   ]);
+  const sizeChart = parseSizeChart(product.sizeChart ?? "");
   const showCountdown = productHasCountdown(product);
   const price = formatTk(priceToNumber(product.price));
   const was = priceToNumber(product.was) > priceToNumber(product.price) ? formatTk(priceToNumber(product.was)) : null;
@@ -63,7 +67,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
   const saved = Number.isFinite(savedAmount) && savedAmount > 0 ? formatTk(savedAmount) : null;
 
   return (
-    <section className="mx-auto max-w-[1240px] px-4 pb-20 pt-6 sm:px-5 sm:pt-8">
+    <section className="mx-auto max-w-[1400px] px-4 pb-20 pt-6 sm:px-5 sm:pt-8">
       {showCountdown && (
         <div className="mb-5">
           <FreeDeliveryBar />
@@ -77,73 +81,62 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
         ]}
       />
 
-      <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-[1fr_440px] lg:grid-cols-[1fr_480px]">
-        <ProductCarousel
-          images={product.images.length > 0 ? product.images : product.image ? [product.image] : []}
-          alt={product.name}
-          offBadge={product.off}
-        />
+      {/* Photos stay in view on the left; buying options and the size
+          chart are in one card on the right. */}
+      <div className="grid grid-cols-1 gap-x-7 gap-y-6 md:grid-cols-2">
+        <div className="min-w-0">
+          <ProductCarousel
+            images={product.images.length > 0 ? product.images : product.image ? [product.image] : []}
+            alt={product.name}
+            offBadge={product.off}
+          />
+        </div>
 
-        <div className="flex flex-col gap-6 md:sticky md:top-24 md:self-start">
-          <div className="rounded-md bg-white p-6 ring-1 ring-hairline-2 sm:p-7">
-            <a
-              href={`/shop/${slugify(product.cat)}`}
-              className="text-[13px] font-semibold text-muted-2 hover:text-ink"
-            >
-              {product.cat}
-            </a>
-            <h1 className="m-0 mt-2 font-bold tracking-[-.015em] text-ink" style={{ fontSize: "clamp(23px,2.4vw,30px)", lineHeight: 1.2 }}>
-              {product.name}
-            </h1>
+        <div className="min-w-0 self-start rounded-md bg-white p-4 ring-1 ring-hairline-2 sm:p-6">
+          <a href={`/shop/${slugify(product.cat)}`} className="text-[12px] font-semibold text-muted-2 hover:text-ink">
+            {product.cat}
+          </a>
+          <h1 className="m-0 mt-1 text-[20px] font-bold leading-tight tracking-[-.01em] text-ink lg:text-[23px]">
+            {product.name}
+          </h1>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-hairline pb-6">
-              <span className="text-[30px] font-extrabold leading-none tracking-[-.01em] tabular-nums text-ink">{price}</span>
-              {was && <span className="text-[16px] text-muted-2 line-through tabular-nums">{was}</span>}
-              {pct && (
-                <span className="rounded-sm bg-sale-tint px-2.5 py-1 text-[13px] font-bold text-sale">
-                  {pct}% off{saved ? `, save ${saved}` : ""}
-                </span>
-              )}
-            </div>
-
-            <div className="pt-6">
-              <ProductPageActions product={product} whatsappNumber={whatsappNumber ?? ""} />
-            </div>
+          <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+            <span className="text-[23px] font-extrabold leading-none tabular-nums text-ink">{price}</span>
+            {was && <span className="text-[14px] text-muted-2 line-through tabular-nums">{was}</span>}
+            {pct && (
+              <span className="rounded-sm bg-sale-tint px-2 py-1 text-[12px] font-bold leading-none text-sale">
+                {pct}% off{saved ? `, save ${saved}` : ""}
+              </span>
+            )}
           </div>
 
-          <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0">
-            {[
-              ["Cash on delivery", "Pay when it arrives"],
-              ["Ships in 12 hours", "Packed the same day"],
-              ["Nationwide", "Every district in BD"],
-              ["Checked by hand", "Every piece, every time"],
-            ].map(([k, v]) => (
-              <li key={k} className="flex items-start gap-2.5 rounded-md bg-white p-3.5 ring-1 ring-card-line">
-                <span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-save-tint text-save">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="m5 12 5 5 9-10" /></svg>
-                </span>
-                <span>
-                  <span className="block text-[13px] font-semibold text-ink">{k}</span>
-                  <span className="block text-[12px] text-muted-2">{v}</span>
-                </span>
+          <div className="mt-5">
+            <ProductPageActions product={product} whatsappNumber={whatsappNumber ?? ""} />
+          </div>
+
+          <ul className="m-0 mt-5 grid list-none grid-cols-2 gap-x-4 gap-y-2 rounded-md bg-paper p-3.5 text-[12px] font-semibold text-ink ring-1 ring-card-line">
+            {["Cash on delivery", "Ships in 12 hours", "Nationwide delivery", "Checked by hand"].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden className="flex-none text-save">
+                  <path d="m5 12 5 5 9-10" />
+                </svg>
+                {t}
               </li>
             ))}
           </ul>
+
+          {sizeChart && (
+            <div className="mt-5 border-t border-hairline pt-5">
+              <h2 className="m-0 mb-3 text-[14px] font-bold text-ink">Size chart · সাইজ চার্ট</h2>
+              <SizeChartTable chart={sizeChart} />
+            </div>
+          )}
         </div>
       </div>
 
-      {product.description?.trim() && (
-        <div className="mt-14 grid gap-6 rounded-md bg-white p-6 ring-1 ring-card-line sm:p-10 md:grid-cols-[260px_1fr]">
-          <div data-reveal>
-            <h2 className="m-0 font-display text-[28px] leading-tight text-ink">About this piece</h2>
-          </div>
-          <div
-            data-reveal
-            className="max-w-180 whitespace-pre-line text-[15px] leading-relaxed text-muted [&_b]:font-bold [&_b]:text-ink [&_em]:italic [&_i]:italic [&_strong]:font-bold [&_strong]:text-ink"
-            dangerouslySetInnerHTML={{ __html: product.description }}
-          />
-        </div>
-      )}
+      <div className="mt-7">
+        <ProductDetails description={product.description ?? ""} />
+      </div>
 
       {related.length > 0 && (
         <div className="mt-16">

@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { parseSizeChart } from "@/lib/sizeChart";
+import { SizeChartTable } from "./SizeChartTable";
 
 // Rough swatch colours for common names; anything unknown (or "Mixed",
 // "Black + Navy" combos) falls back to a split/neutral swatch.
@@ -99,18 +101,6 @@ export function ColorPicker({
   );
 }
 
-/** Parse the admin's CSV size chart: first line is the header. */
-export function parseSizeChart(text: string): { head: string[]; rows: string[][] } | null {
-  const lines = (text ?? "")
-    .split("\n")
-    .map((l) => l.trim())
-    .filter(Boolean)
-    .map((l) => l.split(",").map((c) => c.trim()));
-  if (lines.length < 2) return null;
-  const [head, ...rows] = lines;
-  return { head, rows: rows.map((r) => head.map((_, i) => r[i] ?? "")) };
-}
-
 /** "Size chart" link that opens a modal table. Renders nothing without a chart. */
 export function SizeChartButton({ chart, productName }: { chart: string; productName: string }) {
   const [open, setOpen] = useState(false);
@@ -166,31 +156,8 @@ export function SizeChartButton({ chart, productName }: { chart: string; product
                   ×
                 </button>
               </div>
-              <div className="overflow-x-auto rounded-md ring-1 ring-card-line">
-                <table className="w-full border-collapse text-[13.5px]">
-                  <thead>
-                    <tr className="bg-ink text-paper">
-                      {data.head.map((h) => (
-                        <th key={h} className="whitespace-nowrap px-3.5 py-2.5 text-left font-semibold">
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.rows.map((r, i) => (
-                      <tr key={i} className="odd:bg-white even:bg-paper">
-                        {r.map((c, j) => (
-                          <td key={j} className={`whitespace-nowrap px-3.5 py-2.5 tabular-nums ${j === 0 ? "font-semibold text-ink" : "text-muted"}`}>
-                            {c || "·"}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="m-0 mt-4 text-[12px] text-muted-2">Measurements in inches. Not sure? Message us on WhatsApp and we&apos;ll help you pick.</p>
+              <SizeChartTable chart={data} />
+              <p className="m-0 mt-4 text-[12px] text-muted-2">Not sure? Message us on WhatsApp and we&apos;ll help you pick.</p>
             </div>
           </div>,
           document.body

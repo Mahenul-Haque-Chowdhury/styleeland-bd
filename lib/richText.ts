@@ -75,3 +75,8 @@ export function richTextToPlain(html: string): string {
     // Last, so "&amp;lt;" becomes "&lt;" and not "<".
     .replace(/&(?:amp;)+/g, "&");
 }
+
+/** Plain text typed in the admin -> the stored form (escaped, <br> breaks). */
+export function plainToRichText(text: string): string {
+  return escapeText(text).replace(/\n{3,}/g, "\n\n").trim().replace(/\n/g, "<br>");
+}

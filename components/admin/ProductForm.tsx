@@ -1,13 +1,15 @@
 "use client";
 
 import { shrinkUpload } from "@/lib/shrinkUpload";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { useToast } from "@/components/admin/Toast";
+import { DescriptionEditor } from "@/components/admin/DescriptionEditor";
+import { SizeChartEditor } from "@/components/admin/SizeChartEditor";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
-import { sanitizeRichText, richTextToPlain } from "@/lib/richText";
+import { richTextToPlain } from "@/lib/richText";
 import { apiPost, apiPatch, apiDelete } from "@/lib/adminApi";
 import { slugify } from "@/lib/products";
 
@@ -610,7 +612,7 @@ export function ProductForm({
               )}
             </div>
 
-            <div className="mb-5 grid gap-5 md:grid-cols-2">
+            <div className="mb-5 flex flex-col gap-5">
               <div>
                 <label htmlFor="pf-colors" className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
                   Colours · <span className="bn normal-case tracking-normal">কালার</span>
@@ -630,33 +632,31 @@ export function ProductForm({
                 </p>
               </div>
               <div>
-                <label htmlFor="pf-chart" className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
+                <div className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
                   Size chart · <span className="bn normal-case tracking-normal">সাইজ চার্ট</span>
-                </label>
-                <textarea
-                  id="pf-chart"
+                </div>
+                <SizeChartEditor
                   value={draft.sizeChart}
-                  onChange={(e) => setDraft((d) => ({ ...d, sizeChart: e.target.value }))}
-                  rows={5}
-                  placeholder={"Size, Chest, Length\n38, 40, 27\n40, 42, 28"}
-                  className={`${inputClass(false)} font-mono text-[12.5px]`}
+                  sizes={noSizes ? [] : draft.sizes}
+                  onChange={(sizeChart) => setDraft((d) => ({ ...d, sizeChart }))}
                 />
                 <p className="mt-1.5 text-[11px] text-[#9aa4b4]">
-                  First line is the header. One row per size, values separated by commas, in inches. Empty: no size chart.
+                  Enter measurements in inches. Customers can switch to CM, which is converted automatically.
                 </p>
               </div>
             </div>
 
             <div className="mb-5">
-              <label className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
+              <label htmlFor="pf-description" className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">
                 Product Description
               </label>
-              <RichTextEditor
+              <DescriptionEditor
                 value={draft.description}
+                sizes={noSizes ? [] : draft.sizes}
                 onChange={(html) => setDraft((d) => ({ ...d, description: html }))}
               />
               <p className="mt-1.5 text-[11px] text-[#9aa4b4]">
-                Shown on the product page under &ldquo;Product Description&rdquo;. Only bold and italic are supported.
+                Click a button to add that kind of line. Emojis show as you type them. Hashtag lines and &ldquo;Order Now&rdquo; are hidden on the product page.
               </p>
             </div>
 
@@ -984,60 +984,6 @@ function Field({ label, error, children }: { label: string; error?: string; chil
       <label className="text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">{label}</label>
       {children}
       {error && <span className="text-xs text-rose-600">{error}</span>}
-    </div>
-  );
-}
-
-/**
- * Bold/italic-only rich text editor. Emits sanitized HTML (only <b>/<i>).
- * The contentEditable div is only seeded from `value` on mount and when the
- * incoming value differs from what the user is typing, to avoid caret jumps.
- */
-function RichTextEditor({ value, onChange }: { value: string; onChange: (html: string) => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (el && el.innerHTML !== value) el.innerHTML = value;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  function exec(cmd: "bold" | "italic") {
-    ref.current?.focus();
-    document.execCommand(cmd, false);
-    if (ref.current) onChange(sanitizeRichText(ref.current.innerHTML));
-  }
-
-  const btn =
-    "flex h-8 w-8 items-center justify-center rounded border border-[#D4D4D8] text-sm text-[#33405a] hover:bg-[#e3e8ef]";
-
-  return (
-    <div className="rounded-lg border border-[#e3e8ef] bg-white">
-      <div className="flex gap-1.5 border-b border-[#e3e8ef] bg-[#f1f4f8] p-1.5">
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => exec("bold")} className={btn} title="Bold" aria-label="Bold">
-          <span className="font-bold">B</span>
-        </button>
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => exec("italic")} className={btn} title="Italic" aria-label="Italic">
-          <span className="italic font-serif">I</span>
-        </button>
-      </div>
-      <div
-        ref={ref}
-        contentEditable
-        suppressContentEditableWarning
-        onInput={(e) => onChange(sanitizeRichText((e.target as HTMLDivElement).innerHTML))}
-        onBlur={(e) => {
-          const clean = sanitizeRichText((e.target as HTMLDivElement).innerHTML);
-          (e.target as HTMLDivElement).innerHTML = clean;
-          onChange(clean);
-        }}
-        onPaste={(e) => {
-          e.preventDefault();
-          const text = e.clipboardData.getData("text/plain");
-          document.execCommand("insertText", false, text);
-        }}
-        className="min-h-35 max-h-90 overflow-y-auto px-3.5 py-2.5 text-sm leading-relaxed text-[#0c2747] outline-none [&_b]:font-bold [&_strong]:font-bold [&_i]:italic [&_em]:italic"
-      />
     </div>
   );
 }
