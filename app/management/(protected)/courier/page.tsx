@@ -33,6 +33,42 @@ function fmtDate(s: string | null) {
   return new Date(s).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dhaka" });
 }
 
+function CopyButton({ value, label }: { value: string; label: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+
+  useEffect(() => {
+    if (state === "idle") return;
+    const timer = setTimeout(() => setState("idle"), 1500);
+    return () => clearTimeout(timer);
+  }, [state]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value);
+      setState("copied");
+    } catch {
+      setState("failed");
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => void copy()}
+      aria-label={`Copy ${label} ${value}`}
+      className={`shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-semibold ${
+        state === "copied"
+          ? "border-[#bfe6d8] bg-[#e3f5ee] text-[#0f7d61]"
+          : state === "failed"
+            ? "border-rose-200 bg-rose-50 text-rose-600"
+            : "border-[#d5dce6] bg-white text-[#4e5768] hover:bg-[#f4f6f9]"
+      }`}
+    >
+      <span aria-live="polite">{state === "copied" ? "Copied" : state === "failed" ? "Not copied" : "Copy"}</span>
+    </button>
+  );
+}
+
 export default function CourierPage() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -286,13 +322,21 @@ export default function CourierPage() {
                         <>
                           <td className="px-4 py-3.5">
                             {r.courierTrackingCode ? (
-                              <a href={trackingUrl(r.courierTrackingCode)} target="_blank" rel="noreferrer" className="font-semibold text-[#1d63c9] hover:underline">
-                                {r.courierTrackingCode}
-                              </a>
+                              <div className="flex items-center gap-2 whitespace-nowrap">
+                                <a href={trackingUrl(r.courierTrackingCode)} target="_blank" rel="noreferrer" className="font-semibold text-[#1d63c9] hover:underline">
+                                  {r.courierTrackingCode}
+                                </a>
+                                <CopyButton value={r.courierTrackingCode} label="tracking number" />
+                              </div>
                             ) : (
                               "-"
                             )}
-                            <div className="mt-0.5 text-[11.5px] text-[#8b95a7]">CID {r.courierConsignmentId}</div>
+                            {r.courierConsignmentId && (
+                              <div className="mt-1.5 flex items-center gap-2 whitespace-nowrap text-[11.5px] text-[#8b95a7]">
+                                <span>CID {r.courierConsignmentId}</span>
+                                <CopyButton value={r.courierConsignmentId} label="CID" />
+                              </div>
+                            )}
                           </td>
                           <td className="px-4 py-3.5">
                             {st && (
