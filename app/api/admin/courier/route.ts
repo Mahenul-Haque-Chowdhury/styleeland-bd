@@ -13,15 +13,22 @@ const orderSelect = {
   courierConsignmentId: true, courierTrackingCode: true, courierStatus: true, courierSentAt: true, courierCheckedAt: true,
 } as const;
 
-// GET: orders ready to send, orders already sent, balance.
+// GET: confirmed orders ready to send, orders still to be confirmed, orders
+// already sent, balance.
 export async function GET(req: Request) {
   const denied = await guard(req);
   if (denied) return denied;
   try {
     const configured = steadfastConfigured();
-    const [ready, sent] = await Promise.all([
+    const [ready, pending, sent] = await Promise.all([
       prisma.order.findMany({
-        where: { courierConsignmentId: null, status: { in: ["PENDING", "CONFIRMED"] } },
+        where: { courierConsignmentId: null, status: "CONFIRMED" },
+        orderBy: { createdAt: "desc" },
+        take: 200,
+        select: orderSelect,
+      }),
+      prisma.order.findMany({
+        where: { courierConsignmentId: null, status: "PENDING" },
         orderBy: { createdAt: "desc" },
         take: 200,
         select: orderSelect,
@@ -44,7 +51,7 @@ export async function GET(req: Request) {
     }
     const withCod = <T extends { total: string; qty: number; deliveryFee: number }>(rows: T[]) =>
       rows.map((r) => ({ ...r, codAmount: orderAmount(r) }));
-    return NextResponse.json({ configured, ready: withCod(ready), sent: withCod(sent), balance, balanceError });
+    return NextResponse.json({ configured, ready: withCod(ready), pending: withCod(pending), sent: withCod(sent), balance, balanceError });
   } catch (err) {
     return apiError(err, "Could not load courier data");
   }
@@ -72,6 +79,12 @@ export async function POST(req: NextRequest) {
     if (body.action === "send") {
       const orders = await prisma.order.findMany({ where: { id: { in: ids }, courierConsignmentId: null } });
       for (const o of orders) {
+        // Only book parcels the customer has agreed to.
+        if (o.status !== "CONFIRMED") {
+          const message = o.status === "PENDING" ? "Not confirmed yet. Mark it Confirmed on the Orders page first." : `Already marked ${o.status.toLowerCase()}, so it was not sent.`;
+          results.push({ id: o.id, ref: o.ref, ok: false, message });
+          continue;
+        }
         try {
           const c = await createConsignment({
             invoice: o.ref,

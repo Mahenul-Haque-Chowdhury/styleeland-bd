@@ -10,8 +10,15 @@ type Row = {
   courierConsignmentId: string | null; courierTrackingCode: string | null; courierStatus: string | null;
   courierSentAt: string | null; courierCheckedAt: string | null;
 };
-type Data = { configured: boolean; ready: Row[]; sent: Row[]; balance: number | null; balanceError: string | null };
+type Data = { configured: boolean; ready: Row[]; pending: Row[]; sent: Row[]; balance: number | null; balanceError: string | null };
+type Tab = "ready" | "pending" | "sent";
 type Result = { id: string; ref: string; ok: boolean; message?: string };
+
+const TABS: { key: Tab; label: string; bn: string; empty: string; emptyBn: string }[] = [
+  { key: "ready", label: "Ready to send", bn: "পাঠানো বাকি", empty: "No confirmed orders waiting", emptyBn: "পাঠানোর মতো কোনো অর্ডার নেই" },
+  { key: "pending", label: "Not confirmed yet", bn: "কনফার্ম হয়নি", empty: "No orders waiting for confirmation", emptyBn: "কনফার্ম বাকি নেই" },
+  { key: "sent", label: "Sent", bn: "পাঠানো হয়েছে", empty: "Nothing sent yet", emptyBn: "এখনো কোনো অর্ডার পাঠানো হয়নি" },
+];
 
 const toneCls: Record<string, string> = {
   gray: "bg-[#eef1f5] text-[#4e5768]",
@@ -29,7 +36,7 @@ function fmtDate(s: string | null) {
 export default function CourierPage() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [tab, setTab] = useState<"ready" | "sent">("ready");
+  const [tab, setTab] = useState<Tab>("ready");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [results, setResults] = useState<Result[] | null>(null);
@@ -59,7 +66,7 @@ export default function CourierPage() {
     };
   }, [reloadKey]);
 
-  const rows = useMemo(() => (data ? (tab === "ready" ? data.ready : data.sent) : []), [data, tab]);
+  const rows = useMemo(() => (data ? data[tab] : []), [data, tab]);
   const allSelected = rows.length > 0 && rows.every((r) => selected.has(r.id));
 
   function toggle(id: string) {
@@ -147,19 +154,19 @@ export default function CourierPage() {
       <div className="rounded-2xl border border-[#e3e8ef] bg-white">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3e8ef] p-3">
           <div className="flex rounded-full bg-[#f1f4f8] p-1">
-            {(["ready", "sent"] as const).map((t) => (
+            {TABS.map((t) => (
               <button
-                key={t}
+                key={t.key}
                 onClick={() => {
-                  setTab(t);
+                  setTab(t.key);
                   setSelected(new Set());
                 }}
-                className={`rounded-full border-none px-4 py-2 text-[13px] font-semibold transition-colors ${tab === t ? "bg-white text-[#0c2747] shadow-sm" : "bg-transparent text-[#6b7689]"}`}
+                className={`rounded-full border-none px-4 py-2 text-[13px] font-semibold transition-colors ${tab === t.key ? "bg-white text-[#0c2747] shadow-sm" : "bg-transparent text-[#6b7689]"}`}
               >
-                {t === "ready" ? "Ready to send" : "Sent"}{" "}
-                <span className="bn font-normal opacity-70">· {t === "ready" ? "পাঠানো বাকি" : "পাঠানো হয়েছে"}</span>{" "}
+                {t.label}{" "}
+                <span className="bn font-normal opacity-70">· {t.bn}</span>{" "}
                 <span className="ml-1 rounded-full bg-[#e6eefb] px-2 py-0.5 text-[11px] text-[#1d63c9]">
-                  {data ? (t === "ready" ? data.ready.length : data.sent.length) : 0}
+                  {data ? data[t.key].length : 0}
                 </span>
               </button>
             ))}
@@ -180,7 +187,7 @@ export default function CourierPage() {
               >
                 {busy ? "Sending…" : `Send to Steadfast (${selected.size})`} · <span className="bn">পাঠান</span>
               </button>
-            ) : (
+            ) : tab === "sent" ? (
               <button
                 onClick={() => void run("refresh", selected.size ? [...selected] : rows.map((r) => r.id))}
                 disabled={busy || rows.length === 0 || !data?.configured}
@@ -189,19 +196,26 @@ export default function CourierPage() {
                 {busy ? "Updating…" : selected.size ? `Update status (${selected.size})` : "Update all statuses"} ·{" "}
                 <span className="bn">স্ট্যাটাস আপডেট</span>
               </button>
-            )}
+            ) : null}
           </div>
         </div>
+
+        {tab === "pending" && rows.length > 0 && (
+          <p className="m-0 border-b border-amber-200 bg-amber-50 px-4 py-3 text-[13px] text-amber-800">
+            Call the customer first. When you mark the order Confirmed on the Orders page, it moves to Ready to send.
+            <span className="bn block">আগে কাস্টমারকে কল করুন। অর্ডার Confirmed করলে এটি পাঠানোর তালিকায় চলে আসবে।</span>
+          </p>
+        )}
 
         {!data ? (
           <div className="p-10 text-center text-sm text-[#6b7689]">Loading…</div>
         ) : rows.length === 0 ? (
           <div className="p-12 text-center">
             <div className="font-display text-[19px] text-[#0c2747]">
-              {tab === "ready" ? "No orders waiting" : "Nothing sent yet"}
+              {TABS.find((t) => t.key === tab)?.empty}
             </div>
             <div className="bn mt-1 text-[13px] text-[#8b95a7]">
-              {tab === "ready" ? "পাঠানোর মতো কোনো অর্ডার নেই" : "এখনো কোনো অর্ডার পাঠানো হয়নি"}
+              {TABS.find((t) => t.key === tab)?.emptyBn}
             </div>
           </div>
         ) : (
@@ -209,19 +223,19 @@ export default function CourierPage() {
             <table className="w-full min-w-[860px] border-collapse text-sm">
               <thead>
                 <tr className="text-left text-[11.5px] text-[#6b7689]">
-                  <th className="w-10 px-4 py-3">
+                  {tab !== "pending" && <th className="w-10 px-4 py-3">
                     <input
                       type="checkbox"
                       checked={allSelected}
                       onChange={() => setSelected(allSelected ? new Set() : new Set(rows.map((r) => r.id)))}
                       aria-label="Select all"
                     />
-                  </th>
+                  </th>}
                   <th className="px-4 py-3">Order · <span className="bn">অর্ডার</span></th>
                   <th className="px-4 py-3">Customer · <span className="bn">কাস্টমার</span></th>
                   <th className="px-4 py-3">Address · <span className="bn">ঠিকানা</span></th>
                   <th className="px-4 py-3">COD · <span className="bn">টাকা</span></th>
-                  {tab === "ready" ? (
+                  {tab !== "sent" ? (
                     <th className="px-4 py-3">Placed · <span className="bn">তারিখ</span></th>
                   ) : (
                     <>
@@ -236,9 +250,9 @@ export default function CourierPage() {
                   const st = COURIER_STATUS_LABELS[r.courierStatus ?? ""] ?? (r.courierStatus ? { en: r.courierStatus, bn: "", tone: "gray" as const } : null);
                   return (
                     <tr key={r.id} className="border-t border-[#e3e8ef] align-top">
-                      <td className="px-4 py-3.5">
+                      {tab !== "pending" && <td className="px-4 py-3.5">
                         <input type="checkbox" checked={selected.has(r.id)} onChange={() => toggle(r.id)} aria-label={`Select ${r.ref}`} />
-                      </td>
+                      </td>}
                       <td className="px-4 py-3.5">
                         <div className="font-semibold text-[#1d63c9]">{r.ref}</div>
                         <div className="mt-0.5 text-[12px] text-[#6b7689]">
@@ -251,7 +265,7 @@ export default function CourierPage() {
                       </td>
                       <td className="max-w-[260px] px-4 py-3.5 text-[13px] text-[#4e5768]">{r.addr}</td>
                       <td className="px-4 py-3.5 font-semibold tabular-nums text-[#0c2747]">Tk {r.codAmount.toLocaleString("en-US")}</td>
-                      {tab === "ready" ? (
+                      {tab !== "sent" ? (
                         <td className="px-4 py-3.5 text-[12.5px] text-[#6b7689]">{fmtDate(r.createdAt)}</td>
                       ) : (
                         <>
