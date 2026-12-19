@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { orderAmount } from "@/lib/confirmedPurchase";
 
 const apiKey = process.env.RESEND_API_KEY;
 // Wrap the address in a display name so inboxes show "Stylee Land New Order"
@@ -45,8 +46,10 @@ export async function sendOrderNotification(o: OrderEmailData) {
     ["Size", o.size],
     ...(o.color ? [["Colour", o.color] as [string, string]] : []),
     ["Quantity", String(o.qty)],
-    ["Total", `Tk ${o.total}`],
+    // `total` is the price of one piece, and may already start with "Tk".
+    ["Price each", `Tk ${o.total.replace(/^\s*Tk\.?\s*/i, "")}`],
     ["Delivery fee", `Tk ${o.deliveryFee}`],
+    ["Total to collect", `Tk ${orderAmount(o).toLocaleString("en-US")}`],
     ["Customer", o.name],
     ["Phone", o.phone],
     ["Address", o.addr],
