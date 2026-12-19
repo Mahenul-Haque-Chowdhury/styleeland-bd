@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import type { AnalyticsResponse, NamedCount, SourceStatus } from "@/lib/analytics/types";
 import { SessionsRevenueChart, FunnelChart, DistributionDonut } from "./Charts";
 
-const RANGES = [7, 14, 30, 90];
-
 const nf = new Intl.NumberFormat("en-US");
 const pf = (n: number) => `${(n * 100).toFixed(1)}%`;
 const money = (n: number, ccy = "USD") =>
@@ -27,21 +25,38 @@ function Kpi({ label, value, sub }: { label: string; value: string; sub?: string
   );
 }
 
-function NotConfigured({ source, hint }: { source: string; hint: string }) {
-  return (
-    <Card className="p-5">
-      <div className="text-sm font-bold text-[#0c2747]">{source} not connected</div>
-      <p className="mt-1.5 text-xs leading-relaxed text-[#6b7689]">{hint}</p>
-    </Card>
-  );
+type SourceState = "connected" | "off" | "failed";
+
+function state(source: SourceStatus<unknown> | undefined): SourceState | null {
+  if (!source) return null;
+  return !source.configured ? "off" : source.ok ? "connected" : "failed";
 }
 
-function SourceError({ source, error }: { source: string; error: string }) {
+/** Small closed box in the page corner: which outside services are linked, and how to link them. */
+function Connections({ data, fetchError }: { data: AnalyticsResponse | null; fetchError: string | null }) {
+  const sources = [
+    { name: "Google Analytics", status: data?.ga4, hint: "Add GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY and GA4_PROPERTY_ID, then give the service account Viewer access in GA4." },
+    { name: "Search Console", status: data?.searchConsole, hint: "Add SEARCH_CONSOLE_SITE_URL and give the same Google service account access in Search Console." },
+    { name: "Meta Ads", status: data?.meta, hint: "Add META_SYSTEM_USER_TOKEN and META_AD_ACCOUNT_ID (starts with act_). The system user needs ads_read and read_insights." },
+  ];
+  const connected = sources.filter((s) => state(s.status) === "connected").length;
   return (
-    <Card className="border-amber-400/25 bg-amber-400/5 p-5">
-      <div className="text-sm font-bold text-amber-700">{source} request failed</div>
-      <p className="mt-1.5 wrap-break-word text-xs leading-relaxed text-amber-200/70">{error}</p>
-    </Card>
+    <details className="ml-auto mt-8 w-fit max-w-full text-[12px] text-[#6b7689]">
+      <summary className="ml-auto w-fit cursor-pointer rounded-lg px-2 py-1 hover:text-[#0c2747]">Connections{data ? ` ${connected}/${sources.length}` : ""}</summary>
+      <ul className="m-0 mt-2 flex max-w-md list-none flex-col gap-3 rounded-2xl border border-[#e3e8ef] bg-white p-4">
+        {fetchError && <li className="text-rose-700">{fetchError}</li>}
+        {sources.map(({ name, status, hint }) => {
+          const now = state(status);
+          return (
+            <li key={name}>
+              <span className="font-semibold text-[#0c2747]">{name}</span>: {now === "connected" ? "connected" : now === "failed" ? "connected, but the last request failed" : now === "off" ? "not connected" : "checking"}
+              {now === "off" && <div className="mt-0.5 wrap-break-word leading-relaxed">{hint}</div>}
+              {status?.configured && !status.ok && <div className="mt-0.5 wrap-break-word leading-relaxed">{status.error}</div>}
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 }
 
@@ -68,18 +83,14 @@ function RankedList({ title, items, hint }: { title: string; items: NamedCount[]
   );
 }
 
-function ok<T>(s: SourceStatus<T>): s is { configured: true; ok: true; data: T } {
-  return s.configured && s.ok;
+function connected<T>(s: SourceStatus<T> | undefined): T | null {
+  return s?.configured && s.ok ? s.data : null;
 }
 
-export function AnalyticsDashboard() {
-  const [days, setDays] = useState(14);
+/** Visitor and ad numbers from outside services. Shows nothing until one is connected. */
+export function ExternalSources({ days, reloadKey }: { days: number; reloadKey: number }) {
   const [data, setData] = useState<AnalyticsResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
-  // Bumped to trigger a re-fetch (used by the Refresh button).
-  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const refresh = reloadKey > 0;
@@ -89,8 +100,6 @@ export function AnalyticsDashboard() {
     // effect body (matches the fetch pattern used elsewhere in the codebase).
     const run = async () => {
       if (cancelled) return;
-      if (refresh) setRefreshing(true);
-      else setLoading(true);
       setFetchError(null);
       try {
         const res = await fetch(
@@ -103,11 +112,6 @@ export function AnalyticsDashboard() {
         if (!cancelled) {
           setFetchError(e instanceof Error ? e.message : "Could not load analytics");
         }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-          setRefreshing(false);
-        }
       }
     };
 
@@ -118,176 +122,67 @@ export function AnalyticsDashboard() {
     };
   }, [days, reloadKey]);
 
-  const ga4 = data?.ga4;
-  const meta = data?.meta;
-  const sc = data?.searchConsole;
+  const ga4 = connected(data?.ga4);
+  const meta = connected(data?.meta);
+  const sc = connected(data?.searchConsole);
 
   return (
-    <div className="p-4 sm:p-8">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="m-0 font-display text-3xl font-extrabold uppercase tracking-[.01em] text-[#0c2747]">
-            Analytics
-          </h1>
-          <p className="mt-1 text-sm text-[#6b7689]">
-            GA4, Meta Ads and Search Console, cached for 20 minutes
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="flex overflow-hidden rounded-lg border border-[#e3e8ef]">
-            {RANGES.map((r) => (
-              <button
-                key={r}
-                onClick={() => setDays(r)}
-                className={`px-3 py-2 text-xs font-semibold transition-colors ${
-                  days === r ? "bg-accent/15 text-accent" : "text-[#6b7689] hover:bg-[#f1f4f8] hover:text-[#0c2747]"
-                }`}
-              >
-                {r}d
-              </button>
-            ))}
+    <>
+      {(ga4 || meta || sc) && (
+        <div className="mt-10 flex flex-col gap-8">
+          <div>
+            <h2 className="m-0 text-[15px] font-semibold text-[#0c2747]">Visitors and ads</h2>
+            <p className="m-0 mt-1 text-[12px] text-[#6b7689]">Last {days} days, updated every 20 minutes</p>
           </div>
-          <button
-            onClick={() => setReloadKey((k) => k + 1)}
-            disabled={refreshing}
-            className="rounded-lg border border-[#e3e8ef] px-3 py-2 text-xs font-semibold text-[#4e5768] transition-colors hover:bg-[#f1f4f8] hover:text-[#0c2747] disabled:opacity-50"
-          >
-            {refreshing ? "Refreshing…" : "Refresh"}
-          </button>
-        </div>
-      </div>
-
-      {fetchError && (
-        <div className="mb-6 rounded-2xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-700">
-          {fetchError}
-        </div>
-      )}
-
-      {loading && !data && (
-        <div className="rounded-2xl border border-[#e3e8ef] bg-white p-10 text-center text-sm text-[#6b7689]">
-          Loading analytics…
-        </div>
-      )}
-
-      {data && (
-        <div className="flex flex-col gap-8">
-          {/* KPI ROW */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 xl:grid-cols-6">
-            {ok(ga4!) ? (
+            {ga4 && (
               <>
-                <Kpi label="Sessions" value={nf.format(ga4!.data.totals.sessions)} />
-                <Kpi label="Users" value={nf.format(ga4!.data.totals.users)} />
-                <Kpi
-                  label="Revenue (GA4)"
-                  value={money(ga4!.data.totals.revenue)}
-                  sub={`${nf.format(ga4!.data.totals.purchases)} purchases`}
-                />
-                <Kpi label="Conv. rate" value={pf(ga4!.data.totals.conversionRate)} />
+                <Kpi label="Sessions" value={nf.format(ga4.totals.sessions)} />
+                <Kpi label="Users" value={nf.format(ga4.totals.users)} />
+                <Kpi label="Revenue (GA4)" value={money(ga4.totals.revenue)} sub={`${nf.format(ga4.totals.purchases)} purchases`} />
+                <Kpi label="Conv. rate" value={pf(ga4.totals.conversionRate)} />
               </>
-            ) : null}
-            {ok(meta!) ? (
+            )}
+            {meta && (
               <>
-                <Kpi
-                  label="Ad spend"
-                  value={money(meta!.data.totals.spend, meta!.data.currency)}
-                  sub={`ROAS ${meta!.data.totals.roas.toFixed(2)}x`}
-                />
-                <Kpi
-                  label="Meta purchases"
-                  value={nf.format(meta!.data.totals.purchases)}
-                  sub={money(meta!.data.totals.purchaseValue, meta!.data.currency)}
-                />
+                <Kpi label="Ad spend" value={money(meta.totals.spend, meta.currency)} sub={`ROAS ${meta.totals.roas.toFixed(2)}x`} />
+                <Kpi label="Meta purchases" value={nf.format(meta.totals.purchases)} sub={money(meta.totals.purchaseValue, meta.currency)} />
               </>
-            ) : null}
+            )}
+            {sc && (
+              <>
+                <Kpi label="Search clicks" value={nf.format(sc.totals.clicks)} sub={`${pf(sc.totals.ctr)} of views`} />
+                <Kpi label="Search views" value={nf.format(sc.totals.impressions)} sub={`Average position ${sc.totals.position.toFixed(1)}`} />
+              </>
+            )}
           </div>
-
-          {/* TIME SERIES */}
           {ga4 && (
-            <section>
-              <SectionLabel>Sessions &amp; revenue</SectionLabel>
-              {ok(ga4) ? (
-                <Card className="p-5">
-                  <SessionsRevenueChart data={ga4.data.timeseries} />
-                </Card>
-              ) : ga4.configured ? (
-                <SourceError source="GA4" error={ga4.error} />
-              ) : (
-                <NotConfigured
-                  source="GA4"
-                  hint="Add GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY and GA4_PROPERTY_ID to the environment, and grant the service account Viewer access on the GA4 property."
-                />
-              )}
-            </section>
-          )}
-
-          {/* FUNNEL + DISTRIBUTION */}
-          {ok(ga4!) && (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <>
               <section>
-                <SectionLabel>Conversion funnel</SectionLabel>
-                <Card className="p-5">
-                  <FunnelChart steps={ga4!.data.funnel} />
-                </Card>
+                <SectionLabel>Sessions &amp; revenue</SectionLabel>
+                <Card className="p-5"><SessionsRevenueChart data={ga4.timeseries} /></Card>
               </section>
-              <section>
-                <SectionLabel>Traffic sources</SectionLabel>
-                <Card className="p-5">
-                  <DistributionDonut items={ga4!.data.trafficSources} />
-                </Card>
-              </section>
-            </div>
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <section>
+                  <SectionLabel>Conversion funnel</SectionLabel>
+                  <Card className="p-5"><FunnelChart steps={ga4.funnel} /></Card>
+                </section>
+                <section>
+                  <SectionLabel>Traffic sources</SectionLabel>
+                  <Card className="p-5"><DistributionDonut items={ga4.trafficSources} /></Card>
+                </section>
+              </div>
+            </>
           )}
-
-          {/* LISTS */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            {ok(ga4!) && (
-              <RankedList title="Top pages" items={ga4!.data.topPages} hint={`Last ${days} days`} />
-            )}
-            {ok(sc!) ? (
-              <RankedList
-                title="Top search queries"
-                items={sc!.data.topQueries}
-                hint="Search Console"
-              />
-            ) : sc?.configured ? (
-              <SourceError source="Search Console" error={sc.error} />
-            ) : (
-              <NotConfigured
-                source="Search Console"
-                hint="Add SEARCH_CONSOLE_SITE_URL and reuse the Google service account, granted access on the Search Console property."
-              />
-            )}
+            {ga4 && <RankedList title="Top pages" items={ga4.topPages} />}
+            {sc && <RankedList title="Top search queries" items={sc.topQueries} hint="Search Console" />}
+            {meta && <RankedList title="Top campaigns by purchases" items={meta.topCampaigns} />}
           </div>
-
-          {/* SEARCH CONSOLE TOTALS */}
-          {ok(sc!) && (
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              <Kpi label="SC clicks" value={nf.format(sc!.data.totals.clicks)} />
-              <Kpi label="SC impressions" value={nf.format(sc!.data.totals.impressions)} />
-              <Kpi label="SC CTR" value={pf(sc!.data.totals.ctr)} />
-              <Kpi label="Avg position" value={sc!.data.totals.position.toFixed(1)} />
-            </div>
-          )}
-
-          {/* META CAMPAIGNS / STATE */}
-          {meta && (
-            <section>
-              <SectionLabel>Meta campaigns</SectionLabel>
-              {ok(meta) ? (
-                <RankedList title="Top campaigns by purchases" items={meta.data.topCampaigns} />
-              ) : meta.configured ? (
-                <SourceError source="Meta" error={meta.error} />
-              ) : (
-                <NotConfigured
-                  source="Meta Ads"
-                  hint="Add META_SYSTEM_USER_TOKEN and META_AD_ACCOUNT_ID (act_ prefix). The system user needs ads_read + read_insights and must have the ad account and pixel assigned."
-                />
-              )}
-            </section>
-          )}
         </div>
       )}
-    </div>
+      <Connections data={data} fetchError={fetchError} />
+    </>
   );
 }
 

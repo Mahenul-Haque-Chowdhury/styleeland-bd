@@ -3,7 +3,7 @@
 
 export const ADMIN_SECTIONS = [
   { key: "dashboard", label: "Dashboard", bn: "ড্যাশবোর্ড", note: "Sales totals and latest orders", path: "/management", canManage: false },
-  { key: "analytics", label: "Analytics", bn: "অ্যানালিটিক্স", note: "Visitors and ad results", path: "/management/analytics", canManage: false },
+  { key: "analytics", label: "Analytics", bn: "অ্যানালিটিক্স", note: "Sales, customer and product reports", path: "/management/analytics", canManage: false },
   { key: "orders", label: "Orders", bn: "অর্ডার", note: "Customer names, phones and addresses", path: "/management/orders", canManage: true },
   { key: "courier", label: "Courier", bn: "কুরিয়ার", note: "Send parcels to the courier", path: "/management/courier", canManage: true },
   { key: "failed-orders", label: "Failed Order Tracking", bn: "অসম্পূর্ণ অর্ডার", note: "Unfinished checkouts to call back", path: "/management/failed-orders", canManage: true },
