@@ -140,7 +140,7 @@ export function Header({
         </button>
 
         <Link href="/" prefetch={false} aria-label="Stylee Land BD, home" className="flex flex-none items-center gap-2.5">
-          <Image src="/styleeland-badge.png" alt="" width={400} height={400} className="h-11 w-11 min-[901px]:h-[52px] min-[901px]:w-[52px]" priority />
+          <Image src="/styleeland-badge.webp" alt="" width={400} height={400} className="h-11 w-11 min-[901px]:h-[52px] min-[901px]:w-[52px]" priority />
           <span className="flex flex-col leading-none">
             <span className="font-display text-[23px] leading-none text-ink min-[901px]:text-[27px]">Stylee Land</span>
             <span className="mt-1 text-[9px] font-semibold uppercase tracking-[.26em] text-muted-2">BD · Est. 2018</span>
@@ -261,7 +261,7 @@ export function Header({
           >
             <div className="flex items-center justify-between border-b border-hairline px-5 py-3">
               <span className="flex items-center gap-2.5">
-                <Image src="/styleeland-badge.png" alt="" width={400} height={400} className="h-11 w-11" />
+                <Image src="/styleeland-badge.webp" alt="" width={400} height={400} className="h-11 w-11" />
                 <span className="font-display is-brand text-[23px] leading-none text-ink">Stylee Land</span>
               </span>
               <button onClick={() => setNav(false)} aria-label="Close menu" className="vs-pressable -mr-2 flex h-11 w-11 items-center justify-center text-ink">

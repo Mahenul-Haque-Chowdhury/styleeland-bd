@@ -8,6 +8,7 @@ const IMMUTABLE = "public, max-age=31536000, immutable";
 
 // Brand icons are generated from assets/brand/badge.png by scripts/make-icons.mjs.
 const staticAssets = [
+  "styleeland-badge.webp",
   "og.jpg",
   "icon-maskable-512.png",
   "favicon.ico",
@@ -64,6 +65,11 @@ const nextConfig: NextConfig = {
       {
         source: `/:path(${staticAssets.join("|")})`,
         headers: [{ key: "Cache-Control", value: IMMUTABLE }],
+      },
+      {
+        // Category pictures: 30 days, so repeat visits don't re-check each one.
+        source: "/categories/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
       },
     ];
   },

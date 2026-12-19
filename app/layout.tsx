@@ -11,7 +11,7 @@ import "./globals.css";
 // Body: Manrope, a clean geometric sans.
 const barlow = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["700"],
   variable: "--font-barlow",
 });
 
@@ -21,10 +21,12 @@ const manrope = Manrope({
   variable: "--font-manrope",
 });
 
-// Bangla: Hind Siliguri, used for the bilingual admin labels.
+// Bangla: Hind Siliguri. Latin text uses Manrope, so only the Bangla files are
+// preloaded. Each extra weight or subset here is one more request per new
+// visitor against the Vercel Hobby limit.
 const hindSiliguri = Hind_Siliguri({
-  subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600"],
+  subsets: ["bengali"],
+  weight: ["400", "600"],
   variable: "--font-bangla",
 });
 

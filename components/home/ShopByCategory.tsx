@@ -15,7 +15,7 @@ export async function ShopByCategory({ products }: { products: Product[] }) {
   return (
     <div data-reveal-group className="no-scrollbar -mx-3 mb-9 flex snap-x gap-2.5 overflow-x-auto px-3 sm:mx-0 sm:gap-4 sm:px-0">
       {tiles.map((t) => (
-        <Link
+        <Link prefetch={false}
           key={t.slot}
           href={`/shop/${t.slot.replace(/^cat-/, "")}`}
           className="group w-[31%] shrink-0 snap-start sm:w-auto sm:min-w-[130px] sm:flex-1"

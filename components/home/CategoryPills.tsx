@@ -15,11 +15,11 @@ export async function CategoryPills() {
     <nav aria-label="Shop by department" className="border-b border-hairline bg-white">
       <div className="no-scrollbar mx-auto flex max-w-[1400px] overflow-x-auto border-l border-hairline">
         {groups.map((c) => (
-          <Link key={c.slot} href={`/shop/${c.slot.replace(/^cat-/, "")}`} className={`${cell} text-ink`}>
+          <Link prefetch={false} key={c.slot} href={`/shop/${c.slot.replace(/^cat-/, "")}`} className={`${cell} text-ink`}>
             {short(c.name)}
           </Link>
         ))}
-        <Link href="/combo" className={`${cell} text-sale`}>
+        <Link prefetch={false} href="/combo" className={`${cell} text-sale`}>
           Combo offers
         </Link>
       </div>

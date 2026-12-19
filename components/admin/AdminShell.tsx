@@ -88,7 +88,7 @@ export function AdminShell({ viewer, children }: { viewer: Viewer; children: Rea
     const active = item.href === "/management" ? pathname === item.href : pathname.startsWith(item.href);
     const unread = item.href === "/management/orders" ? notifications.orders : item.href === "/management/failed-orders" ? notifications.failedOrders : 0;
     return (
-      <Link
+      <Link prefetch={false}
         key={item.href}
         href={item.href}
         aria-current={active ? "page" : undefined}
@@ -119,8 +119,8 @@ export function AdminShell({ viewer, children }: { viewer: Viewer; children: Rea
   const sidebarContent = (
     <>
       <div className="flex items-center justify-between gap-3 px-5 pb-5 pt-6">
-        <Link href="/management" className="flex items-center gap-3" onClick={() => setNavOpen(false)}>
-          <Image src="/styleeland-badge.png" alt="Stylee Land BD" width={400} height={400} className="h-11 w-11" />
+        <Link prefetch={false} href="/management" className="flex items-center gap-3" onClick={() => setNavOpen(false)}>
+          <Image src="/styleeland-badge.webp" alt="Stylee Land BD" width={400} height={400} className="h-11 w-11" />
           <span className="leading-tight">
             <span className="block font-display text-[17px] text-white">Stylee Land</span>
             <span className="block text-[11px] font-medium tracking-[.08em] text-[#8fa3c2]">Store admin · <span className="bn tracking-normal">অ্যাডমিন</span></span>
@@ -149,7 +149,7 @@ export function AdminShell({ viewer, children }: { viewer: Viewer; children: Rea
         {viewer.role === "manager" && (
           <div className="truncate px-3 py-2 text-[13px] text-[#c9d4e5]">Signed in as <b className="font-semibold">{viewer.name}</b></div>
         )}
-        <Link href="/" target="_blank" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-[#c9d4e5] transition-colors hover:bg-white/8 hover:text-white">
+        <Link prefetch={false} href="/" target="_blank" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-[#c9d4e5] transition-colors hover:bg-white/8 hover:text-white">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M14 4h6v6 M20 4l-9 9 M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
           </svg>
@@ -181,7 +181,7 @@ export function AdminShell({ viewer, children }: { viewer: Viewer; children: Rea
               <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>
           </button>
-          <span className="flex items-center gap-2"><Image src="/styleeland-badge.png" alt="Stylee Land BD" width={400} height={400} className="h-8 w-8" /><span className="font-display text-[15px] text-white">{activeItem.label}</span></span>
+          <span className="flex items-center gap-2"><Image src="/styleeland-badge.webp" alt="Stylee Land BD" width={400} height={400} className="h-8 w-8" /><span className="font-display text-[15px] text-white">{activeItem.label}</span></span>
           <div className="w-9" />
         </header>
 

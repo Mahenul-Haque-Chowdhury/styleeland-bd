@@ -27,10 +27,10 @@ export function HomeHero({ products, priority }: { products: Product[]; priority
           </p>
           <p className="m-0 mt-1.5 text-[15px] text-muted">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/shop/women" className="vs-pressable rounded bg-ink px-7 py-4 text-[15px] font-bold text-white hover:bg-ink-soft">
+            <Link prefetch={false} href="/shop/women" className="vs-pressable rounded bg-ink px-7 py-4 text-[15px] font-bold text-white hover:bg-ink-soft">
               Shop women
             </Link>
-            <Link href="/shop" className="vs-pressable rounded border border-ink px-7 py-4 text-[15px] font-bold text-ink hover:bg-ink hover:text-white">
+            <Link prefetch={false} href="/shop" className="vs-pressable rounded border border-ink px-7 py-4 text-[15px] font-bold text-ink hover:bg-ink hover:text-white">
               Shop all
             </Link>
           </div>
@@ -39,7 +39,7 @@ export function HomeHero({ products, priority }: { products: Product[]; priority
         {picks.length > 0 && (
           <div className="order-1 grid aspect-[3/2] grid-cols-3 grid-rows-2 gap-1.5 sm:gap-2 lg:order-2">
             {picks.map((p, i) => (
-              <Link
+              <Link prefetch={false}
                 key={p.slot}
                 href={`/product/${p.slot}`}
                 className={`group relative overflow-hidden bg-placeholder ${i === 0 ? "col-span-2 row-span-2" : ""} ${

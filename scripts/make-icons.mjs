@@ -34,7 +34,10 @@ const onNavy = async (size, pad) =>
     .toBuffer();
 
 // Header/footer badge (shown up to ~56px, so 256 covers 3x screens).
+// The site uses the WebP (15 KB); browsers keep it for a year (next.config.ts),
+// so give it a new file name if the logo ever changes.
 fs.writeFileSync("public/styleeland-badge.png", await badge(256));
+await sharp(await badge(256)).webp({ quality: 86, effort: 6 }).toFile("public/styleeland-badge.webp");
 
 // Browser tab + PWA. Transparent round badge.
 fs.writeFileSync("public/favicon-16x16.png", await badge(16));

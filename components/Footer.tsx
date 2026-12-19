@@ -73,7 +73,7 @@ export async function Footer() {
       >
         <div className="flex flex-col items-start gap-3.5">
           <Image
-            src="/styleeland-badge.png"
+            src="/styleeland-badge.webp"
             alt="Stylee Land BD"
             width={400}
             height={400}

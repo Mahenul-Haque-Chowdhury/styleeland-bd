@@ -80,15 +80,15 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
       {/* Focused header for ad traffic: brand, website link and contact. No full menu. */}
       <header className="sticky top-0 z-50 border-b border-hairline bg-white">
         <div className="mx-auto flex h-[64px] max-w-[760px] items-center gap-3 px-4">
-          <Link href="/" aria-label="Stylee Land BD, home" className="flex min-w-0 items-center gap-2.5">
-            <Image src="/styleeland-badge.png" alt="" width={400} height={400} className="h-11 w-11 flex-none" priority />
+          <Link prefetch={false} href="/" aria-label="Stylee Land BD, home" className="flex min-w-0 items-center gap-2.5">
+            <Image src="/styleeland-badge.webp" alt="" width={400} height={400} className="h-11 w-11 flex-none" priority />
             <span className="flex min-w-0 flex-col leading-none">
               <span className="truncate font-display text-[22px] text-ink">Stylee Land</span>
               <span className="mt-1 text-[9px] font-semibold uppercase tracking-[.26em] text-muted-2">BD · Est. 2018</span>
             </span>
           </Link>
           <div className="ml-auto flex flex-none items-center gap-2">
-            <Link
+            <Link prefetch={false}
               href="/"
               className="inline-flex h-10 items-center gap-1.5 rounded px-4 text-[13px] font-semibold text-ink ring-1 ring-hairline-2 transition-colors hover:ring-ink"
             >

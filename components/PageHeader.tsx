@@ -59,7 +59,7 @@ export function EmptyState({ text = "New arrivals are on the way. Check back soo
     <div className="rounded-md bg-white px-6 py-16 text-center ring-1 ring-card-line">
       <p className="m-0 font-display text-2xl text-ink">Nothing here yet</p>
       <p className="m-0 mt-2 text-sm text-muted">{text}</p>
-      <Link href="/" className="mt-6 inline-flex rounded bg-ink px-6 py-3 text-[13px] font-semibold text-paper hover:bg-ink-soft">
+      <Link prefetch={false} href="/" className="mt-6 inline-flex rounded bg-ink px-6 py-3 text-[13px] font-semibold text-paper hover:bg-ink-soft">
         Back to home
       </Link>
     </div>
