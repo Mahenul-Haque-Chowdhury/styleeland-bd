@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { prisma } from "./prisma";
+import { colorImagesKey, parseColorImages, type ColorImages } from "./colorImages";
 import type { Product as PrismaProduct } from "@prisma/client";
 
 export type Product = PrismaProduct;
@@ -160,6 +161,21 @@ export const getSiteSetting = unstable_cache(
   ["get-site-setting"],
   { tags: FRONTEND_CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
 );
+
+// Throws on a DB error so an empty map is never cached for a day.
+const getColorImagesCached = unstable_cache(
+  async (productId: string): Promise<ColorImages> => {
+    const row = await prisma.siteSetting.findUnique({ where: { key: colorImagesKey(productId) } });
+    return parseColorImages(row?.value);
+  },
+  ["get-color-images"],
+  { tags: CACHE_TAGS, revalidate: REVALIDATE_SECONDS }
+);
+
+/** Which photo shows each colour of a product (set in the admin). */
+export async function getColorImages(productId: string): Promise<ColorImages> {
+  return safe(() => getColorImagesCached(productId), {});
+}
 
 export const getGroups = unstable_cache(
   async (): Promise<string[]> => {

@@ -7,11 +7,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useToast } from "@/components/admin/Toast";
 import { DescriptionEditor } from "@/components/admin/DescriptionEditor";
+import { ColorPhotoPicker } from "@/components/admin/ColorPhotoPicker";
 import { SizeChartEditor } from "@/components/admin/SizeChartEditor";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { richTextToPlain } from "@/lib/richText";
 import { apiPost, apiPatch, apiDelete } from "@/lib/adminApi";
 import { slugify } from "@/lib/products";
+import type { ColorImages } from "@/lib/colorImages";
 import { swatchFor } from "@/lib/swatch";
 
 export type AdminProduct = {
@@ -27,6 +29,8 @@ export type AdminProduct = {
   sizes: string[];
   outOfStockSizes: string[];
   colors: string[];
+  /** Photo url for each colour name. */
+  colorImages: ColorImages;
   sizeChart: string;
   image: string | null;
   images: string[];
@@ -53,6 +57,7 @@ const BLANK: Draft = {
   sizes: [],
   outOfStockSizes: [],
   colors: [],
+  colorImages: {},
   sizeChart: "",
   image: null,
   images: [],
@@ -301,6 +306,7 @@ export function ProductForm({
           await apiPatch(`/api/admin/products/${data.product.id}`, {
             image: finalDraft.image,
             images: finalDraft.images,
+            colorImages: finalDraft.colorImages,
           });
         }
         toast.push("success", "Product created");
@@ -645,6 +651,12 @@ export function ProductForm({
                 <p className="mt-1.5 text-[11px] text-[#9aa4b4]">
                   Separate with commas. 2+ colours: the customer must pick one. 1 colour: shown, no choice. Empty: no colour.
                 </p>
+                <ColorPhotoPicker
+                  colors={draft.colors}
+                  images={draft.images}
+                  value={draft.colorImages}
+                  onChange={(colorImages) => setDraft((d) => ({ ...d, colorImages }))}
+                />
               </div>
               <div>
                 <div className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[.14em] text-[#6b7689]">

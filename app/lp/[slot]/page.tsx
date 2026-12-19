@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { findProductBySlot, getProductsByCategory, slugify, productHasFreeDelivery, productHasCountdown, getSiteSetting, priceToNumber } from "@/lib/products";
+import { findProductBySlot, getProductsByCategory, getColorImages, slugify, productHasFreeDelivery, productHasCountdown, getSiteSetting, priceToNumber } from "@/lib/products";
+import { ColorPhotoProvider } from "@/components/ColorPhotoProvider";
 import { LandingGallery } from "@/components/LandingGallery";
 import { LandingOrderForm } from "@/components/LandingOrderForm";
 import { LandingVariantPicker } from "@/components/LandingVariantPicker";
@@ -49,6 +50,8 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
   const freeDelivery = productHasFreeDelivery(product);
   const showCountdown = productHasCountdown(product);
   const whatsappNumber = (await getSiteSetting("whatsappNumber")) ?? "";
+
+  const colorImages = await getColorImages(product.id);
 
   const price = priceToNumber(product.price);
   const was = priceToNumber(product.was);
@@ -121,6 +124,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
 
       {showCountdown && <FreeDeliveryBar />}
 
+      <ColorPhotoProvider colorImages={colorImages}>
       <div className="mx-auto max-w-[760px] px-4 pt-7">
         {/* Headline */}
         {off > 0 && (
@@ -187,6 +191,8 @@ export default async function LandingPage({ params }: { params: Promise<{ slot: 
           <LandingOrderForm product={product} freeDelivery={freeDelivery} whatsappNumber={whatsappNumber} />
         </div>
       </div>
+
+      </ColorPhotoProvider>
 
       <footer className="mt-12 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-hairline px-4 py-6 text-center text-[11px] text-muted-2">
         <span>© {new Date().getFullYear()} Stylee Land</span>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { findProductBySlot, getRelatedProducts, getAllProducts, getSiteSetting, productHasCountdown, slugify, priceToNumber, formatTk } from "@/lib/products";
+import { findProductBySlot, getRelatedProducts, getColorImages, getAllProducts, getSiteSetting, productHasCountdown, slugify, priceToNumber, formatTk } from "@/lib/products";
+import { ColorPhotoProvider } from "@/components/ColorPhotoProvider";
 import { ProductCarousel } from "@/components/ProductCarousel";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductPageActions } from "@/components/ProductPageActions";
@@ -53,9 +54,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
   const product = await findProductBySlot(slot);
   if (!product || !product.active) notFound();
 
-  const [related, whatsappNumber] = await Promise.all([
+  const [related, whatsappNumber, colorImages] = await Promise.all([
     getRelatedProducts(product, 5),
     getSiteSetting("whatsappNumber"),
+    getColorImages(product.id),
   ]);
   const sizeChart = parseSizeChart(product.sizeChart ?? "");
   const showCountdown = productHasCountdown(product);
@@ -83,6 +85,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
 
       {/* Photos stay in view on the left; buying options and the size
           chart are in one card on the right. */}
+      <ColorPhotoProvider colorImages={colorImages}>
       <div className="grid grid-cols-1 gap-x-7 gap-y-6 md:grid-cols-2">
         <div className="min-w-0">
           <ProductCarousel
@@ -133,6 +136,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slot: 
           )}
         </div>
       </div>
+
+      </ColorPhotoProvider>
 
       <div className="mt-7">
         <ProductDetails description={product.description ?? ""} />

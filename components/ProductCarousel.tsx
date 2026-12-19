@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useColorPhoto } from "./ColorPhotoProvider";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { thumbUrl } from "@/lib/heroImage";
 
@@ -9,6 +10,15 @@ export function ProductCarousel({ images, alt, offBadge }: { images: string[]; a
   const [index, setIndex] = useState(0);
   const hasImages = images.length > 0;
   const multi = images.length > 1;
+
+  // A colour was chosen: show its photo.
+  const { photo } = useColorPhoto();
+  const [shown, setShown] = useState(photo);
+  if (photo !== shown) {
+    setShown(photo);
+    const i = photo ? images.indexOf(photo.url) : -1;
+    if (i >= 0) setIndex(i);
+  }
 
   function go(next: number) {
     setIndex((next + images.length) % images.length);

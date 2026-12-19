@@ -3,14 +3,21 @@ import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { apiError } from "@/lib/apiError";
 import { sanitizeRichText } from "@/lib/richText";
+import { COLOR_IMAGES_PREFIX, colorImagesKey, parseColorImages } from "@/lib/colorImages";
 import { guard } from "@/lib/adminSession";
 
 export async function GET(req: Request) {
   const denied = await guard(req);
   if (denied) return denied;
   try {
-    const products = await prisma.product.findMany({ orderBy: [{ group: "asc" }, { sortOrder: "asc" }] });
-    return NextResponse.json({ products });
+    const [products, rows] = await Promise.all([
+      prisma.product.findMany({ orderBy: [{ group: "asc" }, { sortOrder: "asc" }] }),
+      prisma.siteSetting.findMany({ where: { key: { startsWith: COLOR_IMAGES_PREFIX } } }),
+    ]);
+    const maps = new Map(rows.map((r) => [r.key, r.value]));
+    return NextResponse.json({
+      products: products.map((p) => ({ ...p, colorImages: parseColorImages(maps.get(colorImagesKey(p.id))) })),
+    });
   } catch (err) {
     return apiError(err, "Could not load products");
   }

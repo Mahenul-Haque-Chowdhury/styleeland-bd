@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useColorPhoto } from "@/components/ColorPhotoProvider";
 import { ProductImage } from "@/components/ProductImage";
 
 // Auto-advance cadence, and how long to hold after the user interacts
@@ -22,6 +23,15 @@ const RESUME_AFTER_INTERACTION_MS = 7000;
 export function LandingGallery({ images, alt }: { images: string[]; alt: string }) {
   const [index, setIndex] = useState(0);
   const count = images.length;
+
+  // A colour was chosen: show its photo.
+  const { photo } = useColorPhoto();
+  const [shown, setShown] = useState(photo);
+  if (photo !== shown) {
+    setShown(photo);
+    const i = photo ? images.indexOf(photo.url) : -1;
+    if (i >= 0) setIndex(i);
+  }
   // While > Date.now(), auto-advance is suspended (set on manual interaction).
   const pausedUntil = useRef(0);
 
@@ -39,14 +49,14 @@ export function LandingGallery({ images, alt }: { images: string[]; alt: string 
   // when not paused, so a manual interaction can push `pausedUntil` forward
   // without needing to tear down and recreate the timer.
   useEffect(() => {
-    if (count < 2) return;
+    if (count < 2 || photo) return; // stay on the chosen colour
     const id = setInterval(() => {
       if (document.hidden) return;
       if (Date.now() < pausedUntil.current) return;
       setIndex((i) => (i + 1) % count);
     }, AUTOPLAY_MS);
     return () => clearInterval(id);
-  }, [count]);
+  }, [count, photo]);
 
   if (count === 0) return null;
 

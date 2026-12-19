@@ -7,6 +7,7 @@ import { priceToNumber, formatTk } from "@/lib/products";
 import { useCart } from "./CartProvider";
 import { mpTrackDedup } from "@/lib/metaPixel";
 import { waLink, normalizeBdNumber, DEFAULT_WHATSAPP_NUMBER } from "@/lib/whatsapp";
+import { useColorPhoto } from "./ColorPhotoProvider";
 import { ColorPicker, SizeChartButton } from "./ProductOptions";
 
 const NO_SIZE = "One Size";
@@ -23,6 +24,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
   const colors = product.colors ?? [];
   // One colour: implied. Several: the customer must pick.
   const [color, setColor] = useState<string>(colors.length === 1 ? colors[0] : "");
+  const { showColor } = useColorPhoto();
   const needColor = colors.length > 1 && !color;
 
   const selectedIsOutOfStock = hasSizes && outOfStock.has(size);
@@ -99,7 +101,7 @@ export function ProductPageActions({ product, whatsappNumber }: { product: Produ
 
   return (
     <div className="@container flex flex-col gap-5">
-      <ColorPicker colors={colors} value={color} onChange={setColor} warn={sizeWarn} />
+      <ColorPicker colors={colors} value={color} onChange={(c) => { setColor(c); showColor(c); }} warn={sizeWarn} />
 
       {hasSizes && (
         <div className="flex flex-col gap-2.5">

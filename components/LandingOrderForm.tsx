@@ -9,6 +9,8 @@ import { type DeliveryZone, DELIVERY_FEES } from "@/lib/deliveryZone";
 import { waLink } from "@/lib/whatsapp";
 import { normalizePhoneInput, isValidBdPhone } from "@/lib/phoneInput";
 import { useCheckoutTracking } from "@/lib/useCheckoutTracking";
+import { useColorPhoto } from "./ColorPhotoProvider";
+import { ProductImage } from "./ProductImage";
 import { ColorPicker, SizeChartButton } from "./ProductOptions";
 
 const tk = (n: number) => "৳" + n.toLocaleString("en-US");
@@ -47,6 +49,7 @@ export function LandingOrderForm({
   const [size, setSize] = useState<string>("");
   const colors = product.colors ?? [];
   const [color, setColor] = useState<string>(colors.length === 1 ? colors[0] : "");
+  const { photo, showColor } = useColorPhoto();
   const [name, setName] = useState(() => readDraft().name ?? "");
   const [phone, setPhone] = useState(() => normalizePhoneInput(readDraft().phone ?? ""));
   const [addr, setAddr] = useState(() => readDraft().addr ?? "");
@@ -290,7 +293,19 @@ export function LandingOrderForm({
         />
       </div>
 
-      <ColorPicker colors={colors} value={color} onChange={setColor} warn={touched} />
+      <ColorPicker colors={colors} value={color} onChange={(c) => { setColor(c); showColor(c); }} warn={touched} />
+      {/* The gallery is far above the form, so show the chosen colour here too. */}
+      {photo && color && (
+        <div className="flex items-center gap-3 rounded-md border border-hairline-2 bg-paper p-2.5" aria-live="polite">
+          <div className="relative h-32 w-32 flex-none overflow-hidden rounded bg-white">
+            <ProductImage key={photo.url} src={photo.url} alt={`${product.name}, ${color}`} label="" />
+          </div>
+          <p className="m-0 text-[13px] text-muted">
+            আপনার পছন্দের কালার
+            <span className="mt-0.5 block text-[15px] font-bold text-ink">{color}</span>
+          </p>
+        </div>
+      )}
 
       {hasSizes && (
         <div className="flex flex-col gap-2.25">

@@ -5,6 +5,7 @@ import { deleteFromR2, keyFromUrl } from "@/lib/r2";
 import { variantUrls } from "@/lib/heroImage";
 import { apiError } from "@/lib/apiError";
 import { sanitizeRichText } from "@/lib/richText";
+import { cleanColorImages, colorImagesKey } from "@/lib/colorImages";
 import { guard } from "@/lib/adminSession";
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -19,7 +20,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { group, cat, name, price, was, off, description, sizes, colors, sizeChart, outOfStockSizes, image, images, active, sortOrder, lpHeadline, lpMeasurementImage, lpDetails, freeDelivery, countdownStrip } = body;
+  const { group, cat, name, price, was, off, description, sizes, colors, sizeChart, outOfStockSizes, image, images, active, sortOrder, lpHeadline, lpMeasurementImage, lpDetails, freeDelivery, countdownStrip, colorImages } = body;
 
   const data: Record<string, unknown> = {};
   if (group !== undefined) data.group = typeof group === "string" && group.trim().length > 0 ? group.trim() : null;
@@ -45,6 +46,13 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
   try {
     const product = await prisma.product.update({ where: { id }, data });
+    if (colorImages !== undefined) {
+      const key = colorImagesKey(id);
+      const map = cleanColorImages(colorImages, product.colors, product.images);
+      const value = JSON.stringify(map);
+      if (Object.keys(map).length === 0) await prisma.siteSetting.deleteMany({ where: { key } });
+      else await prisma.siteSetting.upsert({ where: { key }, create: { key, value }, update: { value } });
+    }
     revalidateTag("products", { expire: 0 });
     return NextResponse.json({ product });
   } catch (err) {
@@ -78,6 +86,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     }
 
     await prisma.product.delete({ where: { id } });
+    await prisma.siteSetting.deleteMany({ where: { key: colorImagesKey(id) } });
     revalidateTag("products", { expire: 0 });
     return NextResponse.json({ ok: true });
   } catch (err) {
