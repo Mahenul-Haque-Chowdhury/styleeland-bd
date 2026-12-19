@@ -29,6 +29,7 @@
  * previous hashes exactly for every input format we accept.
  */
 
+import { forwardedFor } from "@/lib/visitorIp";
 import "server-only";
 import { ParamBuilder, PII_DATA_TYPE } from "capi-param-builder-nodejs";
 
@@ -101,7 +102,7 @@ export function deriveParams(req: Request, pageUrl?: string): DerivedParams {
       queries,
       cookies,
       req.headers.get("referer"),
-      req.headers.get("x-forwarded-for"),
+      forwardedFor(req.headers), // the shopper, not Cloudflare
       null
     );
 

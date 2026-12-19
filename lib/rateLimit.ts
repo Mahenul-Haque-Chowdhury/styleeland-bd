@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { forwardedFor } from "@/lib/visitorIp";
 
 // Durable, DB-backed rate limiting so limits survive restarts/redeploys and
 // stay correct across multiple server instances (an in-memory Map doesn't).
@@ -46,6 +47,6 @@ export async function rateLimit(key: string, limit: number, windowMs: number): P
 }
 
 export function clientIp(req: Request): string {
-  const fwd = req.headers.get("x-forwarded-for");
+  const fwd = forwardedFor(req.headers);
   return fwd?.split(",")[0]?.trim() ?? "unknown";
 }
